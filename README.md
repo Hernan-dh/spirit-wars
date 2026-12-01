@@ -103,7 +103,7 @@ file. No external asset tools are required.
 - Defeating a team's last surviving unit ends the battle and displays the winner. Choose **Restart Encounter** (or press Enter with the button focused) to restore both rosters at full health, Jade's first turn, and the opening camera.
 
 Each team fields a Lantern Spirit, a Celestial Kitsune, a Lotus Guardian, and a
-Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Units start at their maximum health, which persists between turns. Their roles determine health and movement: Lantern Spirit **3 HP / 3 hexes**, Celestial Kitsune **2 HP / 4 hexes**, Lotus Guardian **4 HP / 2 hexes**, and Shadow Naga **5 HP / 3 hexes**. The selected-unit panel shows current and maximum health and movement range. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
+Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Units start at their maximum health, which persists between turns. Their roles determine health and movement: Lantern Spirit **4 HP / 3 hexes**, Celestial Kitsune **3 HP / 4 hexes**, Lotus Guardian **5 HP / 2 hexes**, and Shadow Naga **6 HP / 3 hexes**. The selected-unit panel shows current and maximum health and movement range. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
 ring and overhead pointer, while the top-right panel names the selected unit.
 Only one unit is selected at a time; both teams can be inspected. Only the active
 team can act. Each unit can move once and use either a basic attack or a special,

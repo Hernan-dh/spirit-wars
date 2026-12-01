@@ -10,7 +10,7 @@ height = 2.50
 
 [node name="ShadowNaga" instance=ExtResource("1_base")]
 script = ExtResource("2_naga")
-max_health = 5
+max_health = 6
 movement_range = 3
 
 [node name="Body" parent="." index="0"]
