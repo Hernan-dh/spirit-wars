@@ -6,11 +6,8 @@ signal state_changed
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
-
-const ATTACK_RANGE := 3
-const FORMATION_SPACING := 4.88
-const FRONT_RANK_OFFSET := 4.95
-const BACK_RANK_GAP := 1.41
+const GridRules = preload("res://scripts/skirmish_grid.gd")
+const DEFAULT_TUNING = preload("res://scenes/units/skirmish_tuning.tres")
 
 enum Action { NONE, BASIC, SPECIAL }
 
@@ -27,6 +24,7 @@ const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 
 @export_node_path("Node3D") var battlefield_path: NodePath = ^"../BattlefieldGrid"
 @export var roster: Array[PackedScene]
+@export var tuning: SkirmishTuning = DEFAULT_TUNING
 
 var combat_rules := CombatRules.new(self)
 var selected_unit: PlaceholderUnit
@@ -101,19 +99,7 @@ func _spawn_roster(center: Vector3) -> void:
 		slot += 1
 
 func _deployment_cells(center: Vector3, slot: int, side: float) -> Array[Vector2i]:
-	var offset_x := (float(slot % 2) - .5) * FORMATION_SPACING
-	var rank := floori(slot * .5)
-	var offset_z := FRONT_RANK_OFFSET + float(1 - rank) * BACK_RANK_GAP
-	var desired := center + Vector3(offset_x * side, 0, offset_z * side)
-	var cells: Array[Vector2i] = []
-	var occupied := unit_tiles.values()
-	for cell in tiles:
-		if (tile_position(cell).z - center.z) * side > 0.0 and cell not in occupied:
-			cells.append(cell)
-	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return tile_position(a).distance_squared_to(desired) < tile_position(b).distance_squared_to(desired)
-	)
-	return cells
+	return GridRules.deployment_cells(tiles, unit_tiles.values(), center, slot, side, tuning)
 
 func _deploy(unit: PlaceholderUnit, team: PlaceholderUnit.Team, slot: int, cell: Vector2i) -> void:
 	unit.team = team
@@ -215,7 +201,7 @@ func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> 
 			continue
 		if (ally and target.warded) or (mark and target.marked):
 			continue
-		if hex_distance(unit_tiles[unit], unit_tiles[target]) <= ATTACK_RANGE:
+		if hex_distance(unit_tiles[unit], unit_tiles[target]) <= tuning.attack_range:
 			result.append(target)
 	return result
 
@@ -227,7 +213,7 @@ func try_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) 
 		return false
 	if target not in available_targets(unit, action):
 		feedback = "Choose a highlighted %s within %d hexes." % [
-			"ally" if targets_ally(unit, action) else "enemy", ATTACK_RANGE]
+			"ally" if targets_ally(unit, action) else "enemy", tuning.attack_range]
 		state_changed.emit()
 		return false
 	unit.action_used = true
@@ -242,9 +228,9 @@ func _resolve_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Act
 	if special:
 		feedback = await combat_rules.resolve_special(unit, target)
 	else:
-		var bonus := CombatRules.MARK_BONUS if target.marked else 0
+		var bonus := tuning.mark_bonus if target.marked else 0
 		target.marked = false
-		var damage := _damage_unit(target, CombatRules.ATTACK_DAMAGE + bonus)
+		var damage := _damage_unit(target, tuning.attack_damage + bonus)
 		feedback = "%s: %s." % [unit.basic_attack_name(), damage]
 	_finish_animation()
 
@@ -282,29 +268,9 @@ func available_moves(unit: PlaceholderUnit) -> Array[Vector2i]:
 	return routes.keys()
 
 func _move_routes(unit: PlaceholderUnit) -> Dictionary[Vector2i, Vector2i]:
-	var previous: Dictionary[Vector2i, Vector2i] = {}
 	if not can_act(unit) or unit.has_moved:
-		return previous
-	# Breadth-first search counts the shortest walk around occupied hexes.
-	var origin := unit_tiles[unit]
-	var frontier: Array[Vector2i] = [origin]
-	var distances: Dictionary[Vector2i, int] = {origin: 0}
-	previous[origin] = origin
-	var occupied := unit_tiles.values()
-	var index := 0
-	while index < frontier.size():
-		var current := frontier[index]
-		index += 1
-		if distances[current] >= unit.movement_range:
-			continue
-		for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
-			var cell := current + offset
-			if not tiles.has(cell) or cell in occupied or distances.has(cell):
-				continue
-			distances[cell] = distances[current] + 1
-			frontier.append(cell)
-			previous[cell] = current
-	return previous
+		return {}
+	return GridRules.move_routes(tiles, unit_tiles.values(), unit_tiles[unit], unit.movement_range)
 
 func tile_position(cell: Vector2i) -> Vector3:
 	return HexGrid.tile_position(tiles[cell])
@@ -349,14 +315,14 @@ func aim_selected_action(action: Action) -> bool:
 		var ally := targets_ally(selected_unit, action)
 		feedback = "Click a cyan-ringed ally (including self)." if ally else "Click a red-ringed enemy."
 		if available_targets(selected_unit, action).is_empty():
-			feedback = "No valid targets within %d hexes. Cancel to move." % ATTACK_RANGE
+			feedback = "No valid targets within %d hexes. Cancel to move." % tuning.attack_range
 	else:
 		feedback = "Targeting cancelled. Choose a move or action."
 	_refresh()
 	return true
 
 func action_description(unit: PlaceholderUnit, action: Action) -> String:
-	return combat_rules.description(unit, action == Action.BASIC, ATTACK_RANGE)
+	return combat_rules.description(unit, action == Action.BASIC, tuning.attack_range)
 
 func end_turn() -> void:
 	if battle_over or animating:

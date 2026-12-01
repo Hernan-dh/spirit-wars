@@ -4,8 +4,6 @@ extends RefCounted
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
-const ATTACK_DAMAGE := 1
-const MARK_BONUS := 1
 
 var controller: Node3D
 
@@ -22,7 +20,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var feedback := ""
 	match unit.special_kind():
 		PlaceholderUnit.Special.KNOCKBACK:
-			var damage: String = controller._damage_unit(target, ATTACK_DAMAGE)
+			var damage: String = controller._damage_unit(target, controller.tuning.attack_damage)
 			feedback = "%s: %s." % [unit.ability_name(), damage]
 			if target.health > 0:
 				var cell: Vector2i = _knockback_cell(controller.unit_tiles[unit], controller.unit_tiles[target])
@@ -34,7 +32,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 					feedback += " Knockback blocked."
 		PlaceholderUnit.Special.MARK:
 			target.marked = true
-			feedback = "%s marked. The next allied basic attack this turn deals +%d damage." % [target.display_name(), MARK_BONUS]
+			feedback = "%s marked. The next allied basic attack this turn deals +%d damage." % [target.display_name(), controller.tuning.mark_bonus]
 		PlaceholderUnit.Special.WARD:
 			target.warded = true
 			feedback = "%s is warded against 1 damage." % target.display_name()
@@ -43,7 +41,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 			for victim in _splash_targets(target):
 				if victim != target:
 					CombatEffects.play_impact_ring(controller, victim.global_position, SpiritPalette.MIASMA)
-				hits.append(controller._damage_unit(victim, ATTACK_DAMAGE))
+				hits.append(controller._damage_unit(victim, controller.tuning.attack_damage))
 			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
 
 	return feedback
@@ -72,14 +70,14 @@ func _knockback_cell(origin: Vector2i, destination: Vector2i) -> Vector2i:
 func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> String:
 	var range_note := " Range: %d hexes." % attack_range
 	if basic:
-		return "Deal %d damage to one enemy." % ATTACK_DAMAGE + range_note
+		return "Deal %d damage to one enemy." % controller.tuning.attack_damage + range_note
 	match unit.special_kind():
 		PlaceholderUnit.Special.KNOCKBACK:
-			return "Deal %d damage and push the enemy one hex if clear." % ATTACK_DAMAGE + range_note
+			return "Deal %d damage and push the enemy one hex if clear." % controller.tuning.attack_damage + range_note
 		PlaceholderUnit.Special.MARK:
-			return "Mark an enemy for +%d damage on the next allied basic attack this turn." % MARK_BONUS + range_note
+			return "Mark an enemy for +%d damage on the next allied basic attack this turn." % controller.tuning.mark_bonus + range_note
 		PlaceholderUnit.Special.WARD:
 			return "Shield an ally from 1 damage until your next turn." + range_note
 		PlaceholderUnit.Special.SPLASH:
-			return "Deal %d damage to an enemy and adjacent enemies." % ATTACK_DAMAGE + range_note
+			return "Deal %d damage to an enemy and adjacent enemies." % controller.tuning.attack_damage + range_note
 	return ""
