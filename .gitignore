@@ -4,3 +4,6 @@
 
 # Disposable local probes and previews
 tmp/
+
+# Local micro1 reference document
+/micro1 Gamedev - Guidelines.docx
