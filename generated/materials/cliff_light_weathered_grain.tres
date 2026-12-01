@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_kyf1b"]
+[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_3jlaq"]
 
 [resource]
 resource_name = "CliffLight weathered grain"
 render_priority = 0
-shader = ExtResource("1_kyf1b")
+shader = ExtResource("1_3jlaq")
 shader_parameter/base_color = Color(0.39215687, 0.46666667, 0.50980395, 1)
 shader_parameter/moss_amount = 0.7
 shader_parameter/grain_scale = 9.0

@@ -596,7 +596,7 @@ lighting = {
 "moon_color": Color(0.72156864, 0.84705883, 0.9607843, 1),
 "moon_energy": 0.7,
 "moon_rotation": Vector3(-52, -28, 0),
-"moon_shadow_distance": 100.0,
+"moon_shadow_distance": 141.0,
 "ssao_enabled": true,
 "ssao_intensity": 1.4,
 "ssao_radius": 1.2

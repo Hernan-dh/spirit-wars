@@ -553,7 +553,7 @@ static func make_sanctuary_details(ctx: AuthoringContext, root: Node3D) -> void:
 			continue
 		if p.x > float(wetland_clear["x_min"]) and p.z < float(wetland_clear["z_max"]):
 			continue # Wetland water remains clear.
-		if GroundZones.is_within_paving_margin(Vector2(p.x,p.z), GroundZones.VEGETATION_CLEARANCE):
+		if GroundZones.path_distance_reference(Vector2(p.x,p.z)) < GroundZones.VEGETATION_CLEARANCE:
 			continue
 		if sin(p.x*float(data["grass_frequency_x"]))+cos(p.z*float(data["grass_frequency_z"]))<float(data["grass_density_threshold"]):
 			continue

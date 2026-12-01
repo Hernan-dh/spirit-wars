@@ -186,10 +186,39 @@ static func _update_signature_value(ctx: HashingContext, property_name: String, 
 
 static func cleanup_scene(scene_path: String) -> void:
 	var scene_base := scene_path.get_file().get_basename().to_snake_case()
-	_cleanup_directory(MESH_DIR, scene_base)
-	_cleanup_directory(MATERIAL_DIR, scene_base)
+	# A shorter scene base can prefix a different scene's resources (for example
+	# the "lotus" prop and the "lotus_guardian_visual" unit). Leave those alone.
+	var foreign_bases := _foreign_scene_bases(scene_base)
+	_cleanup_directory(MESH_DIR, scene_base, foreign_bases)
+	_cleanup_directory(MATERIAL_DIR, scene_base, foreign_bases)
 
-static func _cleanup_directory(directory: String, scene_base: String) -> void:
+static var _scene_bases: Array[String] = []
+
+static func _foreign_scene_bases(own_base: String) -> Array[String]:
+	if _scene_bases.is_empty():
+		_collect_scene_bases("res://scenes")
+	var result: Array[String] = []
+	for base in _scene_bases:
+		if base.length() > own_base.length() and base != own_base:
+			result.append(base)
+	return result
+
+static func _collect_scene_bases(directory: String) -> void:
+	var dir := DirAccess.open(directory)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var entry := dir.get_next()
+	while not entry.is_empty():
+		var path := directory.path_join(entry)
+		if dir.current_is_dir():
+			_collect_scene_bases(path)
+		elif entry.get_extension() == "tscn":
+			_scene_bases.append(entry.get_basename().to_snake_case())
+		entry = dir.get_next()
+	dir.list_dir_end()
+
+static func _cleanup_directory(directory: String, scene_base: String, foreign_bases: Array[String]) -> void:
 	var stale: Array[String] = []
 	var dir := DirAccess.open(directory)
 	if dir == null:
@@ -200,10 +229,16 @@ static func _cleanup_directory(directory: String, scene_base: String) -> void:
 		if not dir.current_is_dir():
 			var stem := entry.get_basename()
 			var path := directory.path_join(entry)
-			if (stem == scene_base or stem.begins_with(scene_base + "_")) and not _used_paths.has(path):
+			if (stem == scene_base or stem.begins_with(scene_base + "_")) and not _used_paths.has(path) and not _belongs_to_foreign_scene(stem, foreign_bases):
 				stale.append(entry)
 		entry = dir.get_next()
 	dir.list_dir_end()
 	for stale_entry in stale:
 		var error := dir.remove(stale_entry)
 		assert(error == OK, "Could not remove stale generated resource " + directory.path_join(stale_entry))
+
+static func _belongs_to_foreign_scene(stem: String, foreign_bases: Array[String]) -> bool:
+	for base in foreign_bases:
+		if stem == base or stem.begins_with(base + "_"):
+			return true
+	return false

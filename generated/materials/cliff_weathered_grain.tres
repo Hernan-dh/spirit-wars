@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_8pi56"]
+[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_hnwe2"]
 
 [resource]
 resource_name = "Cliff weathered grain"
 render_priority = 0
-shader = ExtResource("1_8pi56")
+shader = ExtResource("1_hnwe2")
 shader_parameter/base_color = Color(0.24313726, 0.32156864, 0.38431373, 1)
 shader_parameter/moss_amount = 0.7
 shader_parameter/grain_scale = 9.0

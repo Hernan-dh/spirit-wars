@@ -13,8 +13,8 @@ The scene is the project's main scene and uses the configured Compatibility rend
 Everything in the environment is saved in the scene, so it is visible without
 running the game or an editor tool. Generated meshes and materials are saved as
 external resources and referenced from the scene, so geometry is not inlined as
-base64 text. `BattlefieldGrid` contains exactly 196 individually
-editable ground hexes in a 14×14 layout, named `Hex_row_column` with one-based
+base64 text. `BattlefieldGrid` contains exactly 400 individually
+editable ground hexes in a 20×20 layout, named `Hex_row_column` with one-based
 display names. Their
 `row` and `column` metadata are zero-based; `axial_q` / `axial_r` provide axial
 coordinates for future tactics logic. The pointy-top hexes use an odd-row offset
@@ -25,17 +25,18 @@ used by unit placement and movement highlights. Moving a tile node also moves it
 mesh, collision, and destination. `terrain` metadata identifies approximate authored terrain zones; the shared ground
 shader determines the blended appearance. Surface types have equal movement cost.
 
-The landscape footprint is approximately **37.4 × 36.2 units**, twice the original
-width and depth (four times its ground area). The playable field now spans
-approximately 23.6 × 20.2 units inside it,
+The landscape footprint is approximately **52.9 × 51.2 units**, enlarged together
+with the field so the gardens keep their margins. The playable field now spans
+approximately 33.4 × 28.7 units inside it,
 using the original hex radius. The grid has no slab sides, bevels, raised board foundation, or outer border.
 A shared world-space material blends irregular weathered flagstones, earth, and moss
 across the full ground, including the surrounding landscape. Faint, interrupted
 etchings mark internal hex boundaries; selection still reveals gold destination rings.
-Low grass, fallen petals, and buried rubble blend the field into the gardens. All 196 cells are walkable;
+Low grass, fallen petals, and buried rubble blend the field into the gardens. All 400 cells are walkable;
 water, cliffs, trees, and structures sit outside the playable footprint.
 
-Named groups organize the surroundings:
+The surrounding groups are scaled about the field center, so their margins and
+silhouettes stay proportional. Named groups organize the surroundings:
 
 - `HighlandTerraces`: five individually editable moss-capped landforms, eroded rock buttresses, hanging vines, and a rear mountain ridge.
 - `HighlandShrines`: hilltop temple, tea pavilion, pilgrim staircase, prayer silks, and offering braziers. Roofs have overlapping curved ceramic tiles, timber brackets, and lattice screens.
@@ -78,7 +79,7 @@ indices before batching, so its lower-detail mesh survives in both the reusable
 prop and the saved battlefield. The `lod_error` value in the level plan's
 `prop_templates.blossom_tree.crown` section tunes the screen-size transition; there
 is no runtime mesh generation or swap script.
-All 196 tile roots, metadata, collisions, and gameplay nodes remain
+All 400 tile roots, metadata, collisions, and gameplay nodes remain
 independent. Tile seals and static lines are combined meshes, with no segment nodes.
 Meshes and materials are native Godot resources saved under
 `generated/meshes/` (binary `.res`) and `generated/materials/` (text `.tres`);
@@ -118,8 +119,8 @@ assignments. `scenes/units/lantern_spirit.tscn`,
 their bases and labels in the editor. Selection
 uses 3D collision picking on physics layer 2, with hex ground picking on layer 1.
 
-Panning stays within 18 world units of the opening focus on each ground axis.
-The opening orthographic size is 39 units; zoom spans 10–58 units so you can
+Panning stays within 25.5 world units of the opening focus on each ground axis.
+The opening orthographic size is 55 units; zoom spans 14–82 units so you can
 inspect the field closely or see the whole expanded landscape.
 Zoom and tilt are limited to keep the view usable and above the battlefield.
 Speeds, pan limits, and zoom limits are adjustable on `CameraRig` in the inspector;
@@ -151,7 +152,10 @@ game/editor use does no conversion.
 Grid dimensions, `grid_position()`, axial coordinates and neighbors live in
 `scripts/hex_grid.gd`, shared by `tools/battlefield/field.gd` and the runtime movement
 controller. `ground_material()` reads `ground_zones.gd`, whose parameters are applied
-to the shader as uniforms. Team, highlight and effect colors live in
+to the shader as uniforms. `hex_grid.gd` also derives the environment scale from the
+field size and its authored reference size; scene assembly applies it to the landscape
+groups, and the ground shader uses it to grow the paths and plaza with the field. Team,
+highlight and effect colors live in
 `scripts/spirit_palette.gd`.
 `materials/sanctuary_ground.gdshader` defines continuous paths, stone joints, and
 moss coverage in world coordinates. `materials/weathered_surface.gdshader` controls

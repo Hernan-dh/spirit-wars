@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_eon0r"]
+[ext_resource type="Shader" path="res://materials/weathered_surface.gdshader" id="1_7qn1h"]
 
 [resource]
 resource_name = "Foundation weathered grain"
 render_priority = 0
-shader = ExtResource("1_eon0r")
+shader = ExtResource("1_7qn1h")
 shader_parameter/base_color = Color(0.13725491, 0.21960784, 0.27450982, 1)
 shader_parameter/moss_amount = 0.15
 shader_parameter/grain_scale = 9.0

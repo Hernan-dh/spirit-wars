@@ -100,6 +100,7 @@ static func build(ctx: AuthoringContext) -> void:
 		ctx.box(margins,"WestPath%d"%i,path_start+path_step*i,margins_data["west_path_size"],"MossPaving")
 	Landscape.make_expanded_landscape(ctx,root)
 	Landscape.make_sanctuary_details(ctx,root)
+	scale_surroundings(root)
 	StaticGeometry.optimize_details(root)
 	make_atmosphere(ctx,root)
 	make_camera(ctx,root)
@@ -107,6 +108,23 @@ static func build(ctx: AuthoringContext) -> void:
 	root.add_child(skirmish)
 	ctx.save_scene(root,"res://scenes/battlefields/moonwell_courtyard.tscn")
 	print(SAVED_MESSAGE % cell_count)
+
+static func scale_surroundings(root: Node3D) -> void:
+	# The level plan describes the surroundings around a reference field. Scaling
+	# each landscape group about the field center keeps their margins and
+	# silhouettes proportional while leaving the playable grid unscaled.
+	var expansion := HexGrid.environment_scale()
+	var placement := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * expansion), Vector3(0, 0, HexGrid.CENTER_Z * (1.0 - expansion)))
+	for group_name in [
+		"IslandFoundation", "NorthernSanctuary", "LotusPools", "GardenBridge",
+		"GroundMargins", "HighlandTerraces", "HighlandShrines", "EasternWetlands",
+		"OuterGardens", "PilgrimApproach", "WesternRuins", "SanctuaryDetails",
+	]:
+		var group := root.get_node_or_null(group_name) as Node3D
+		if group == null:
+			continue
+		group.transform = placement * group.transform
+		group.set_meta("field_scale", expansion)
 
 static func make_atmosphere(ctx: AuthoringContext, root: Node3D) -> void:
 	var plan := LevelPlan.load_default()

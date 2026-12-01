@@ -1,11 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://materials/sanctuary_ground.gdshader" id="1_1ysa1"]
+[ext_resource type="Shader" path="res://materials/sanctuary_ground.gdshader" id="1_pni4b"]
 
 [resource]
 resource_name = "Continuous sanctuary earth and flagstone"
 render_priority = 0
-shader = ExtResource("1_1ysa1")
+shader = ExtResource("1_pni4b")
+shader_parameter/field_scale = 1.4137931034482758
 shader_parameter/pilgrim_amplitude = 1.3
 shader_parameter/pilgrim_frequency = 0.25
 shader_parameter/pilgrim_half_width = 2.5

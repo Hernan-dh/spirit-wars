@@ -19,7 +19,7 @@ static var _validated := false
 static var _schema: Dictionary = {}
 
 @export var island_rim := PackedVector2Array()
-@export var moonwell_cell := Vector2i(6, 6)
+@export var moonwell_cell := Vector2i(9, 9)
 @export var landscape_scale := 2.0
 @export var foundation: Dictionary = {}
 @export var bridge: Dictionary = {}

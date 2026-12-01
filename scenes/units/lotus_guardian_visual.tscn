@@ -69,334 +69,334 @@
 [ext_resource type="ArrayMesh" path="res://generated/meshes/lotus_guardian_visual_floating_lotus_blossom_0_combined_material_0.res" id="67_6vmni"]
 [ext_resource type="ArrayMesh" path="res://generated/meshes/lotus_guardian_visual_floating_lotus_blossom_0_combined_material_1.res" id="68_8dkel"]
 
-[node name="LotusGuardianVisual" type="Node3D" unique_id=1754330631]
+[node name="LotusGuardianVisual" type="Node3D" unique_id=409841204]
 
-[node name="LotusBase" type="Node3D" parent="." unique_id=397320550]
+[node name="LotusBase" type="Node3D" parent="." unique_id=1267362234]
 
-[node name="StonePlinth" type="MeshInstance3D" parent="LotusBase" unique_id=1158828849]
+[node name="StonePlinth" type="MeshInstance3D" parent="LotusBase" unique_id=413710240]
 material_override = ExtResource("1_hvkwg")
 mesh = ExtResource("2_np434")
 
-[node name="RimStone0" type="MeshInstance3D" parent="LotusBase" unique_id=1842377511]
+[node name="RimStone0" type="MeshInstance3D" parent="LotusBase" unique_id=78404646]
 transform = Transform3D(0.084045544, 0, -0.009713479, 0, 0.045, 0, 0.0127022425, 0, 0.06427012, 0.46966627, 0.075, 0.07098311)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone1" type="MeshInstance3D" parent="LotusBase" unique_id=2012790944]
+[node name="RimStone1" type="MeshInstance3D" parent="LotusBase" unique_id=1103281336]
 transform = Transform3D(0.06643446, 0, -0.04054718, 0, 0.045, 0, 0.053023238, 0, 0.050802816, 0.37125134, 0.075, 0.2963063)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone2" type="MeshInstance3D" parent="LotusBase" unique_id=1807551949]
+[node name="RimStone2" type="MeshInstance3D" parent="LotusBase" unique_id=209957867]
 transform = Transform3D(0.031022308, 0, -0.060516294, 0, 0.045, 0, 0.0791367, 0, 0.023722941, 0.17335995, 0.075, 0.44223446)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone3" type="MeshInstance3D" parent="LotusBase" unique_id=2076417000]
+[node name="RimStone3" type="MeshInstance3D" parent="LotusBase" unique_id=1065313274]
 transform = Transform3D(-0.012702243, 0, -0.06427012, 0, 0.045, 0, 0.084045544, 0, -0.00971348, -0.07098311, 0.075, 0.46966627)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone4" type="MeshInstance3D" parent="LotusBase" unique_id=159698454]
+[node name="RimStone4" type="MeshInstance3D" parent="LotusBase" unique_id=930371437]
 transform = Transform3D(-0.05302323, 0, -0.05080282, 0, 0.045, 0, 0.06643446, 0, -0.040547177, -0.2963063, 0.075, 0.37125134)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone5" type="MeshInstance3D" parent="LotusBase" unique_id=1786452668]
+[node name="RimStone5" type="MeshInstance3D" parent="LotusBase" unique_id=855882125]
 transform = Transform3D(-0.0791367, 0, -0.023722937, 0, 0.045, 0, 0.031022303, 0, -0.060516294, -0.44223446, 0.075, 0.17335995)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone6" type="MeshInstance3D" parent="LotusBase" unique_id=1597046027]
+[node name="RimStone6" type="MeshInstance3D" parent="LotusBase" unique_id=1270506290]
 transform = Transform3D(-0.084045544, 0, 0.009713475, 0, 0.045, 0, -0.012702237, 0, -0.06427012, -0.46966627, 0.075, -0.07098311)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone7" type="MeshInstance3D" parent="LotusBase" unique_id=969498294]
+[node name="RimStone7" type="MeshInstance3D" parent="LotusBase" unique_id=871331056]
 transform = Transform3D(-0.06643445, 0, 0.040547185, 0, 0.045, 0, -0.05302324, 0, -0.050802812, -0.37125134, 0.075, -0.2963063)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone8" type="MeshInstance3D" parent="LotusBase" unique_id=1827510640]
+[node name="RimStone8" type="MeshInstance3D" parent="LotusBase" unique_id=1968870491]
 transform = Transform3D(-0.03102229, 0, 0.060516298, 0, 0.045, 0, -0.0791367, 0, -0.023722926, -0.17335995, 0.075, -0.44223446)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone9" type="MeshInstance3D" parent="LotusBase" unique_id=88414461]
+[node name="RimStone9" type="MeshInstance3D" parent="LotusBase" unique_id=789182549]
 transform = Transform3D(0.01270225, 0, 0.06427012, 0, 0.045, 0, -0.084045544, 0, 0.009713485, 0.07098311, 0.075, -0.46966627)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone10" type="MeshInstance3D" parent="LotusBase" unique_id=1592186796]
+[node name="RimStone10" type="MeshInstance3D" parent="LotusBase" unique_id=519404619]
 transform = Transform3D(0.053023238, 0, 0.050802816, 0, 0.045, 0, -0.06643446, 0, 0.04054718, 0.2963063, 0.075, -0.37125134)
 material_override = ExtResource("3_i504d")
 mesh = ExtResource("4_me4fr")
 
-[node name="RimStone11" type="MeshInstance3D" parent="LotusBase" unique_id=852277019]
+[node name="RimStone11" type="MeshInstance3D" parent="LotusBase" unique_id=1846513459]
 transform = Transform3D(0.07913669, 0, 0.023722947, 0, 0.045, 0, -0.031022316, 0, 0.06051629, 0.44223446, 0.075, -0.17335995)
 material_override = ExtResource("5_8bn1q")
 mesh = ExtResource("4_me4fr")
 
-[node name="StillWater" type="MeshInstance3D" parent="LotusBase" unique_id=56344452]
+[node name="StillWater" type="MeshInstance3D" parent="LotusBase" unique_id=1923312194]
 material_override = ExtResource("6_r1tec")
 mesh = ExtResource("7_q2av6")
 
-[node name="WaterRipple0" type="MeshInstance3D" parent="LotusBase" unique_id=506860888]
+[node name="WaterRipple0" type="MeshInstance3D" parent="LotusBase" unique_id=551414106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("9_257k1")
 
-[node name="WaterRipple1" type="MeshInstance3D" parent="LotusBase" unique_id=2049492246]
+[node name="WaterRipple1" type="MeshInstance3D" parent="LotusBase" unique_id=1217172766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 material_override = ExtResource("10_72bg1")
 mesh = ExtResource("11_q4oev")
 
-[node name="LilyPad" type="MeshInstance3D" parent="LotusBase" unique_id=746594189]
+[node name="LilyPad" type="MeshInstance3D" parent="LotusBase" unique_id=1851123503]
 material_override = ExtResource("12_5cseq")
 mesh = ExtResource("13_ipxmn")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="LotusBase" unique_id=244711653]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="LotusBase" unique_id=1671121991]
 material_override = ExtResource("14_hs065")
 mesh = ExtResource("15_ciu8v")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="LotusBase" unique_id=123876020]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="LotusBase" unique_id=733452577]
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("17_361wj")
 
-[node name="Combined_Material_2" type="MeshInstance3D" parent="LotusBase" unique_id=2031753706]
+[node name="Combined_Material_2" type="MeshInstance3D" parent="LotusBase" unique_id=947671577]
 material_override = ExtResource("18_x87oe")
 mesh = ExtResource("19_qb5lc")
 
-[node name="Combined_Material_3" type="MeshInstance3D" parent="LotusBase" unique_id=432078993]
+[node name="Combined_Material_3" type="MeshInstance3D" parent="LotusBase" unique_id=1357938963]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("21_b2eb7")
 
-[node name="Combined_Material_4" type="MeshInstance3D" parent="LotusBase" unique_id=502138120]
+[node name="Combined_Material_4" type="MeshInstance3D" parent="LotusBase" unique_id=1639874777]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("23_pt103")
 
-[node name="GuardianBody" type="Node3D" parent="." unique_id=1386125068]
+[node name="GuardianBody" type="Node3D" parent="." unique_id=1335624299]
 
-[node name="Nose" type="MeshInstance3D" parent="GuardianBody" unique_id=1699949871]
+[node name="Nose" type="MeshInstance3D" parent="GuardianBody" unique_id=286983966]
 transform = Transform3D(0.011, 0, 0, 0, 0.018, 0, 0, 0, 0.012, 0, 1.818, -0.104)
 material_override = ExtResource("24_v4biv")
 mesh = ExtResource("4_me4fr")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="GuardianBody" unique_id=60840500]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="GuardianBody" unique_id=159607724]
 material_override = ExtResource("25_lmfq8")
 mesh = ExtResource("26_e17i0")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="GuardianBody" unique_id=556009203]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="GuardianBody" unique_id=101214064]
 material_override = ExtResource("27_rr1m8")
 mesh = ExtResource("28_343fm")
 
-[node name="Combined_Material_2" type="MeshInstance3D" parent="GuardianBody" unique_id=1653113771]
+[node name="Combined_Material_2" type="MeshInstance3D" parent="GuardianBody" unique_id=1187351014]
 material_override = ExtResource("29_l1s3l")
 mesh = ExtResource("30_l7jx8")
 
-[node name="Combined_Material_3" type="MeshInstance3D" parent="GuardianBody" unique_id=182876026]
+[node name="Combined_Material_3" type="MeshInstance3D" parent="GuardianBody" unique_id=295994942]
 material_override = ExtResource("31_ixqtf")
 mesh = ExtResource("32_7rgqx")
 
-[node name="Combined_Material_4" type="MeshInstance3D" parent="GuardianBody" unique_id=2037207063]
+[node name="Combined_Material_4" type="MeshInstance3D" parent="GuardianBody" unique_id=656127204]
 material_override = ExtResource("33_2j7l3")
 mesh = ExtResource("34_acckh")
 
-[node name="Combined_Material_5" type="MeshInstance3D" parent="GuardianBody" unique_id=1795598395]
+[node name="Combined_Material_5" type="MeshInstance3D" parent="GuardianBody" unique_id=1617112352]
 material_override = ExtResource("35_741nx")
 mesh = ExtResource("36_jbv2k")
 
-[node name="Combined_Material_6" type="MeshInstance3D" parent="GuardianBody" unique_id=760747514]
+[node name="Combined_Material_6" type="MeshInstance3D" parent="GuardianBody" unique_id=349093447]
 material_override = ExtResource("37_a3xfk")
 mesh = ExtResource("38_3dg5r")
 
-[node name="Combined_Material_7" type="MeshInstance3D" parent="GuardianBody" unique_id=64972599]
+[node name="Combined_Material_7" type="MeshInstance3D" parent="GuardianBody" unique_id=312902202]
 material_override = ExtResource("10_72bg1")
 mesh = ExtResource("39_mvt4y")
 
-[node name="Combined_Material_8" type="MeshInstance3D" parent="GuardianBody" unique_id=43460853]
+[node name="Combined_Material_8" type="MeshInstance3D" parent="GuardianBody" unique_id=658706532]
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("40_qmvue")
 
-[node name="Combined_Material_9" type="MeshInstance3D" parent="GuardianBody" unique_id=2092114068]
+[node name="Combined_Material_9" type="MeshInstance3D" parent="GuardianBody" unique_id=1928224323]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("41_bjuhe")
 
-[node name="Combined_Material_10" type="MeshInstance3D" parent="GuardianBody" unique_id=1313064850]
+[node name="Combined_Material_10" type="MeshInstance3D" parent="GuardianBody" unique_id=93856733]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("42_c3xhp")
 
-[node name="Combined_Material_11" type="MeshInstance3D" parent="GuardianBody" unique_id=340737728]
+[node name="Combined_Material_11" type="MeshInstance3D" parent="GuardianBody" unique_id=2146865808]
 material_override = ExtResource("43_ikyfd")
 mesh = ExtResource("44_v52cc")
 
-[node name="Combined_Material_12" type="MeshInstance3D" parent="GuardianBody" unique_id=1617606575]
+[node name="Combined_Material_12" type="MeshInstance3D" parent="GuardianBody" unique_id=1569949253]
 material_override = ExtResource("45_uxjb7")
 mesh = ExtResource("46_sttek")
 
-[node name="Combined_Material_13" type="MeshInstance3D" parent="GuardianBody" unique_id=239627700]
+[node name="Combined_Material_13" type="MeshInstance3D" parent="GuardianBody" unique_id=1402106640]
 material_override = ExtResource("47_7ceqt")
 mesh = ExtResource("48_m38jf")
 
-[node name="Combined_Material_14" type="MeshInstance3D" parent="GuardianBody" unique_id=107444432]
+[node name="Combined_Material_14" type="MeshInstance3D" parent="GuardianBody" unique_id=1891362597]
 material_override = ExtResource("49_382iq")
 mesh = ExtResource("50_igevb")
 
-[node name="Combined_Material_15" type="MeshInstance3D" parent="GuardianBody" unique_id=1335280245]
+[node name="Combined_Material_15" type="MeshInstance3D" parent="GuardianBody" unique_id=129811946]
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("51_b177j")
 
-[node name="Combined_Material_16" type="MeshInstance3D" parent="GuardianBody" unique_id=2102063794]
+[node name="Combined_Material_16" type="MeshInstance3D" parent="GuardianBody" unique_id=1239421157]
 material_override = ExtResource("52_1xkys")
 mesh = ExtResource("53_t08f6")
 
-[node name="Combined_Material_17" type="MeshInstance3D" parent="GuardianBody" unique_id=1324693643]
+[node name="Combined_Material_17" type="MeshInstance3D" parent="GuardianBody" unique_id=1629598373]
 material_override = ExtResource("54_diren")
 mesh = ExtResource("55_aimap")
 
-[node name="Hair" type="Node3D" parent="." unique_id=1560962784]
+[node name="Hair" type="Node3D" parent="." unique_id=1738570115]
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Hair" unique_id=926490258]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Hair" unique_id=1240681879]
 material_override = ExtResource("52_1xkys")
 mesh = ExtResource("56_0cfmf")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="Hair" unique_id=1413828743]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="Hair" unique_id=1353565184]
 material_override = ExtResource("57_kr6bf")
 mesh = ExtResource("58_w1xxq")
 
-[node name="Ribbons" type="Node3D" parent="." unique_id=152874220]
+[node name="Ribbons" type="Node3D" parent="." unique_id=1832483589]
 
-[node name="Sash-1_0" type="Node3D" parent="Ribbons" unique_id=1746197855]
+[node name="Sash-1_0" type="Node3D" parent="Ribbons" unique_id=1143613737]
 
-[node name="OuterSilk" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=844922468]
+[node name="OuterSilk" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=1140679248]
 material_override = ExtResource("27_rr1m8")
 mesh = ExtResource("59_4xngv")
 
-[node name="InnerSilk" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=1673843118]
+[node name="InnerSilk" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=997722673]
 material_override = ExtResource("35_741nx")
 mesh = ExtResource("60_ver3g")
 
-[node name="GoldEdge" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=945336300]
+[node name="GoldEdge" type="MeshInstance3D" parent="Ribbons/Sash-1_0" unique_id=311387292]
 material_override = ExtResource("31_ixqtf")
 mesh = ExtResource("61_r1e7s")
 
-[node name="Sash1_0" type="Node3D" parent="Ribbons" unique_id=199484886]
+[node name="Sash1_0" type="Node3D" parent="Ribbons" unique_id=1939349098]
 
-[node name="OuterSilk" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=1499987980]
+[node name="OuterSilk" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=2059747374]
 material_override = ExtResource("33_2j7l3")
 mesh = ExtResource("62_4f88f")
 
-[node name="InnerSilk" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=565269275]
+[node name="InnerSilk" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=180579451]
 material_override = ExtResource("35_741nx")
 mesh = ExtResource("63_orav2")
 
-[node name="GoldEdge" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=897934610]
+[node name="GoldEdge" type="MeshInstance3D" parent="Ribbons/Sash1_0" unique_id=226948287]
 material_override = ExtResource("31_ixqtf")
 mesh = ExtResource("64_jnyby")
 
-[node name="BackVeil" type="MeshInstance3D" parent="Ribbons" unique_id=269065471]
+[node name="BackVeil" type="MeshInstance3D" parent="Ribbons" unique_id=552804879]
 material_override = ExtResource("35_741nx")
 mesh = ExtResource("65_o22b4")
 
-[node name="BackVeilTrim" type="MeshInstance3D" parent="Ribbons" unique_id=899330052]
+[node name="BackVeilTrim" type="MeshInstance3D" parent="Ribbons" unique_id=1627239816]
 material_override = ExtResource("31_ixqtf")
 mesh = ExtResource("66_evurr")
 
-[node name="FloatingLotus" type="Node3D" parent="." unique_id=743401735]
+[node name="FloatingLotus" type="Node3D" parent="." unique_id=1887674303]
 
-[node name="Blossom0" type="Node3D" parent="FloatingLotus" unique_id=331264854]
+[node name="Blossom0" type="Node3D" parent="FloatingLotus" unique_id=1151490724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.58, 0.14)
 
-[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom0" unique_id=47316514]
+[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom0" unique_id=145068246]
 
-[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom0/Flower" unique_id=456532764]
+[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom0/Flower" unique_id=1057202666]
 transform = Transform3D(0.045, 0, 0, 0, 0.03, 0, 0, 0, 0.045, 0, 0.02, 0)
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("4_me4fr")
 
-[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=145952525]
+[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=1901635967]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0.185, 0)
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("4_me4fr")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=245533075]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=604878291]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("67_6vmni")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=1364265972]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom0" unique_id=1391717753]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("68_8dkel")
 
-[node name="Blossom1" type="Node3D" parent="FloatingLotus" unique_id=752826835]
+[node name="Blossom1" type="Node3D" parent="FloatingLotus" unique_id=1246795790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0.72, 0.24)
 
-[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom1" unique_id=739116534]
+[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom1" unique_id=1737276185]
 
-[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom1/Flower" unique_id=305052381]
+[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom1/Flower" unique_id=68865710]
 transform = Transform3D(0.045, 0, 0, 0, 0.03, 0, 0, 0, 0.045, 0, 0.02, 0)
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("4_me4fr")
 
-[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=2074418338]
+[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=1300164792]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0.185, 0)
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("4_me4fr")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=317529035]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=1913559539]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("67_6vmni")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=499960785]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom1" unique_id=1579205784]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("68_8dkel")
 
-[node name="Blossom2" type="Node3D" parent="FloatingLotus" unique_id=399375351]
+[node name="Blossom2" type="Node3D" parent="FloatingLotus" unique_id=399470093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.02, 0.56)
 
-[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom2" unique_id=823351986]
+[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom2" unique_id=2113054264]
 
-[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom2/Flower" unique_id=1244693927]
+[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom2/Flower" unique_id=328543765]
 transform = Transform3D(0.045, 0, 0, 0, 0.03, 0, 0, 0, 0.045, 0, 0.02, 0)
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("4_me4fr")
 
-[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=1619084239]
+[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=1503883728]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0.185, 0)
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("4_me4fr")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=419983911]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=649230090]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("67_6vmni")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=1565108243]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom2" unique_id=220494793]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("68_8dkel")
 
-[node name="Blossom3" type="Node3D" parent="FloatingLotus" unique_id=512319498]
+[node name="Blossom3" type="Node3D" parent="FloatingLotus" unique_id=1947019774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.92, -0.52)
 
-[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom3" unique_id=2126553160]
+[node name="Flower" type="Node3D" parent="FloatingLotus/Blossom3" unique_id=366939676]
 
-[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom3/Flower" unique_id=1179737687]
+[node name="Heart" type="MeshInstance3D" parent="FloatingLotus/Blossom3/Flower" unique_id=624538555]
 transform = Transform3D(0.045, 0, 0, 0, 0.03, 0, 0, 0, 0.045, 0, 0.02, 0)
 material_override = ExtResource("16_2rny3")
 mesh = ExtResource("4_me4fr")
 
-[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=1242949768]
+[node name="Mote" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=865728436]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0.185, 0)
 material_override = ExtResource("8_nyytr")
 mesh = ExtResource("4_me4fr")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=2140134741]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=1141753983]
 material_override = ExtResource("20_tclip")
 mesh = ExtResource("67_6vmni")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=1632077805]
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FloatingLotus/Blossom3" unique_id=1252718007]
 material_override = ExtResource("22_78bhn")
 mesh = ExtResource("68_8dkel")
 
-[node name="LotusLight" type="OmniLight3D" parent="." unique_id=705079384]
+[node name="LotusLight" type="OmniLight3D" parent="." unique_id=827370578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.1)
 light_color = Color(0.56078434, 0.9098039, 0.89411765, 1)
 light_energy = 0.42

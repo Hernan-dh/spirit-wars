@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_burley;
 
 // Authored zone parameters are applied from tools/battlefield/ground_zones.gd.
+uniform float field_scale;
 uniform float pilgrim_amplitude;
 uniform float pilgrim_frequency;
 uniform float pilgrim_half_width;
@@ -32,16 +33,18 @@ void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
-	vec2 p = world_position.xz;
-	float broad = noise(p * .31) * .65 + noise(p * .91) * .35;
-	float grain = noise(p * 22.0);
-	float wear = noise(p * 4.5);
+	vec2 w = world_position.xz;
+	// Zones grow with the field; detail textures keep their world-space size.
+	vec2 p = plaza_center + (w - plaza_center) / field_scale;
+	float broad = noise(w * .31) * .65 + noise(w * .91) * .35;
+	float grain = noise(w * 22.0);
+	float wear = noise(w * 4.5);
 	float path = min(abs(p.x - sin(p.y * pilgrim_frequency) * pilgrim_amplitude) - pilgrim_half_width,
 		abs(p.y + cross_offset - sin(p.x * cross_frequency) * cross_amplitude) - cross_half_width);
 	path = min(path, length(p - plaza_center) - plaza_radius);
 	float meadow = smoothstep(path_blend_start, path_blend_end, path + (broad - .5) * path_noise_strength);
 	// Irregular flagstones, independent of the tactical grid.
-	vec2 q = p * 1.17 + vec2(noise(p * 2.0), noise(p * 2.0 + 8.0)) * .15;
+	vec2 q = w * 1.17 + vec2(noise(w * 2.0), noise(w * 2.0 + 8.0)) * .15;
 	vec2 cell = floor(q);
 	vec2 f = fract(q);
 	float first = 8.0;

@@ -3,12 +3,16 @@ extends RefCounted
 ## Authoring tools and the runtime controller both read these values so the
 ## saved grid and the movement rules cannot drift apart.
 
-const SIZE := 14
+const SIZE := 20
 const RADIUS := 0.94
 const CENTER_Z := 1.4
 const SIDES := 6
 const TILE_ROOT_Y := -0.35
 const SURFACE_HEIGHT := 0.35
+# The level plan's surroundings were authored around this field size. The
+# surrounding environment is scaled by the ratio of the current field width to
+# this reference width so the gardens keep their margins as the field grows.
+const ENVIRONMENT_REFERENCE_SIZE := 14
 
 const AXIAL_Q_META := "axial_q"
 const AXIAL_R_META := "axial_r"
@@ -25,6 +29,10 @@ const AXIAL_NEIGHBORS := [
 
 static func cell_count() -> int:
 	return SIZE * SIZE
+
+static func environment_scale() -> float:
+	# Pointy-top rows add a half-hex offset, so the field spans SIZE + 0.5 pitches.
+	return (SIZE + 0.5) / (ENVIRONMENT_REFERENCE_SIZE + 0.5)
 
 static func grid_position(row: int, column: int) -> Vector3:
 	var midpoint := (SIZE - 1) * .5
