@@ -199,7 +199,7 @@ func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> 
 	for target in units:
 		if (target.team == unit.team) != ally or target.health <= 0:
 			continue
-		if (ally and target.warded) or (mark and target.marked):
+		if (ally and target.warded) or (mark and target.marked) or not combat_rules.can_target(unit, target, action == Action.SPECIAL):
 			continue
 		if hex_distance(unit_tiles[unit], unit_tiles[target]) <= tuning.attack_range:
 			result.append(target)
@@ -268,7 +268,7 @@ func available_moves(unit: PlaceholderUnit) -> Array[Vector2i]:
 	return routes.keys()
 
 func _move_routes(unit: PlaceholderUnit) -> Dictionary[Vector2i, Vector2i]:
-	if not can_act(unit) or unit.has_moved:
+	if not can_act(unit) or unit.has_moved or unit.bound:
 		return {}
 	return GridRules.move_routes(tiles, unit_tiles.values(), unit_tiles[unit], unit.movement_range)
 
@@ -283,6 +283,8 @@ func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
 	if not routes.has(cell) or cell == origin:
 		if not can_act(unit):
 			feedback = "Select a %s unit to act." % active_team_name()
+		elif unit.bound:
+			feedback = "%s is bound and cannot move this turn." % unit.display_name()
 		elif unit.has_moved:
 			feedback = "%s has already moved this turn." % unit.display_name()
 		else:
@@ -329,10 +331,13 @@ func end_turn() -> void:
 		return
 	# Discard clicks queued before the handoff so they cannot act for the new team.
 	_pending_clicks.clear()
+	var outgoing_team := active_team
 	active_team = PlaceholderUnit.other_team(active_team)
 	turn_number += 1
 	for unit in units:
 		unit.marked = false
+		if unit.team == outgoing_team:
+			unit.bound = false
 		if unit.team == active_team:
 			unit.reset_actions()
 			unit.warded = false
@@ -404,6 +409,8 @@ func select_unit(unit: PlaceholderUnit) -> void:
 	if unit != null:
 		if not can_act(unit):
 			feedback = "This unit is waiting for its team's turn."
+		elif unit.bound:
+			feedback = "Bound for this turn. Attacks and specials are still available if unused."
 		elif unit.has_moved and unit.action_used:
 			feedback = "All actions used. Select another unit or end turn."
 		elif unit.has_moved:

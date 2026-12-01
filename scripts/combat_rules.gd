@@ -16,9 +16,19 @@ func targets_ally(unit: PlaceholderUnit, special: bool) -> bool:
 func targets_marked_enemy(unit: PlaceholderUnit, special: bool) -> bool:
 	return special and unit.special_kind() == PlaceholderUnit.Special.MARK
 
+func can_target(unit: PlaceholderUnit, target: PlaceholderUnit, special: bool) -> bool:
+	return not (special and unit.special_kind() == PlaceholderUnit.Special.BIND and target.bound)
+
 func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var feedback := ""
 	match unit.special_kind():
+		PlaceholderUnit.Special.BIND:
+			var removed_ward := target.warded
+			target.warded = false
+			target.bound = true
+			feedback = "%s cannot move next turn." % target.display_name()
+			if removed_ward:
+				feedback += " Ward removed."
 		PlaceholderUnit.Special.KNOCKBACK:
 			var damage: String = controller._damage_unit(target, controller.tuning.attack_damage)
 			feedback = "%s: %s." % [unit.ability_name(), damage]
@@ -72,6 +82,8 @@ func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> Strin
 	if basic:
 		return "Deal %d damage to one enemy." % controller.tuning.attack_damage + range_note
 	match unit.special_kind():
+		PlaceholderUnit.Special.BIND:
+			return "Remove an enemy ward and prevent movement on its next turn." + range_note
 		PlaceholderUnit.Special.KNOCKBACK:
 			return "Deal %d damage and push the enemy one hex if clear." % controller.tuning.attack_damage + range_note
 		PlaceholderUnit.Special.MARK:

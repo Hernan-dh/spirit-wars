@@ -186,13 +186,18 @@ func _refresh_status() -> void:
 	elif unit.team != skirmish.active_team:
 		actions_label.text = HudStyle.WAITING_HELP % unit.team_name()
 	else:
-		actions_label.text = HudStyle.ACTION_STATUS % [HudStyle.USED_STATE_TEXT if unit.has_moved else HudStyle.READY_TEXT, HudStyle.USED_STATE_TEXT if unit.action_used else HudStyle.READY_TEXT]
-	if unit_valid and (unit.warded or unit.marked):
+		var move_status := HudStyle.USED_STATE_TEXT if unit.has_moved else HudStyle.READY_TEXT
+		if unit.bound:
+			move_status = "bound"
+		actions_label.text = HudStyle.ACTION_STATUS % [move_status, HudStyle.USED_STATE_TEXT if unit.action_used else HudStyle.READY_TEXT]
+	if unit_valid and (unit.warded or unit.marked or unit.bound):
 		var statuses: PackedStringArray = []
 		if unit.warded:
 			statuses.append("Warded")
 		if unit.marked:
 			statuses.append("Marked")
+		if unit.bound:
+			statuses.append("Bound")
 		selection_label.text += "\n" + " · ".join(statuses)
 	feedback_label.text = skirmish.feedback
 

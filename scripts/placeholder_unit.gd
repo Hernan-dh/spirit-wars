@@ -8,7 +8,7 @@ const CombatEffects = preload("res://scripts/combat_effects.gd")
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
-enum Special { KNOCKBACK, MARK, WARD, SPLASH }
+enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND }
 
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS
@@ -55,6 +55,10 @@ var health := 0
 var warded := false:
 	set(value):
 		warded = value
+		_update_health()
+var bound := false:
+	set(value):
+		bound = value
 		_update_health()
 var marked := false:
 	set(value):
@@ -144,6 +148,8 @@ func _update_health() -> void:
 		status += " W"
 	if marked:
 		status += " M"
+	if bound:
+		status += " B"
 	$Badge.text = "%s %d%s" % [TEAM_SIGILS[team], health, status]
 
 func _material_for_team(value: Team) -> StandardMaterial3D:

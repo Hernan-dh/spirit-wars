@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_underskirt_material.tres" id="1_iipcj"]
+[ext_resource type="CylinderMesh" path="res://generated/meshes/exorcist_visual_body_rig_underskirt.res" id="2_pn6dt"]
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_robe_panel_1_ivory_silk_material.tres" id="3_3qe3o"]
+[ext_resource type="SphereMesh" path="res://generated/meshes/exorcist_visual_body_rig_robe_panel_1_ivory_silk.res" id="4_usa7n"]
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_robe_panel_1_combined_material_0_material.tres" id="5_qserc"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/exorcist_visual_body_rig_robe_panel_1_combined_material_0.res" id="6_wgr8y"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/exorcist_visual_body_rig_robe_panel_1_combined_material_0_2.res" id="7_5fkd1"]
+[ext_resource type="CylinderMesh" path="res://generated/meshes/exorcist_visual_body_rig_sleeve_1_silk.res" id="8_mwct2"]
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_sleeve_1_lining_material.tres" id="9_u1o2u"]
+[ext_resource type="CylinderMesh" path="res://generated/meshes/exorcist_visual_body_rig_sleeve_1_lining.res" id="10_l8ktw"]
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_sleeve_1_hand_material.tres" id="11_jhsmp"]
+[ext_resource type="Material" path="res://generated/materials/exorcist_visual_body_rig_gold_knot_material.tres" id="12_t1huo"]
+[ext_resource type="CylinderMesh" path="res://generated/meshes/exorcist_visual_body_rig_hat_conical_crown.res" id="13_fpwxd"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/exorcist_visual_body_rig_hat_combined_material_0.res" id="14_kxbd1"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/exorcist_visual_body_rig_ribbon_1_trailing_silk.res" id="15_ghrio"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/exorcist_visual_body_rig_ribbon_1_trailing_silk_2.res" id="16_d1630"]
+
+[node name="ExorcistVisual" type="Node3D" unique_id=679041097]
+
+[node name="BodyRig" type="Node3D" parent="." unique_id=718631290]
+
+[node name="Underskirt" type="MeshInstance3D" parent="BodyRig" unique_id=1964993116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0.61, 0)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("2_pn6dt")
+
+[node name="RobePanel-1" type="Node3D" parent="BodyRig" unique_id=366567303]
+transform = Transform3D(0.98722726, 0.15931821, 0, -0.15931821, 0.98722726, 0, 0, 0, 1, -0.22, 0.67, -0.11)
+
+[node name="IvorySilk" type="MeshInstance3D" parent="BodyRig/RobePanel-1" unique_id=1292832396]
+transform = Transform3D(0.22, 0, 0, 0, 0.53, 0, 0, 0, 0.23, 0, 0, 0)
+material_override = ExtResource("3_3qe3o")
+mesh = ExtResource("4_usa7n")
+
+[node name="Boot" type="MeshInstance3D" parent="BodyRig/RobePanel-1" unique_id=1082799465]
+transform = Transform3D(0.14, 0, 0, 0, 0.095, 0, 0, 0, 0.23, 0, -0.55, -0.02)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="BodyRig/RobePanel-1" unique_id=1481061603]
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("6_wgr8y")
+
+[node name="RobePanel1" type="Node3D" parent="BodyRig" unique_id=1774483521]
+transform = Transform3D(0.98722726, -0.15931821, 0, 0.15931821, 0.98722726, 0, 0, 0, 1, 0.22, 0.67, -0.11)
+
+[node name="IvorySilk" type="MeshInstance3D" parent="BodyRig/RobePanel1" unique_id=677594592]
+transform = Transform3D(0.22, 0, 0, 0, 0.53, 0, 0, 0, 0.23, 0, 0, 0)
+material_override = ExtResource("3_3qe3o")
+mesh = ExtResource("4_usa7n")
+
+[node name="Boot" type="MeshInstance3D" parent="BodyRig/RobePanel1" unique_id=1762850234]
+transform = Transform3D(0.14, 0, 0, 0, 0.095, 0, 0, 0, 0.23, 0, -0.55, -0.02)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="BodyRig/RobePanel1" unique_id=1996432325]
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("7_5fkd1")
+
+[node name="Jacket" type="MeshInstance3D" parent="BodyRig" unique_id=845765710]
+transform = Transform3D(0.32, 0, 0, 0, 0.39, 0, 0, 0, 0.23, 0, 1.43, 0)
+material_override = ExtResource("3_3qe3o")
+mesh = ExtResource("4_usa7n")
+
+[node name="Lapel-1" type="MeshInstance3D" parent="BodyRig" unique_id=65213150]
+transform = Transform3D(0.028383838, -0.10620921, 0, 0.014776934, 0.20400883, 0, 0, 0, 0.018, -0.097, 1.46, -0.213)
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("4_usa7n")
+
+[node name="Sleeve-1" type="Node3D" parent="BodyRig" unique_id=2061320559]
+transform = Transform3D(0.8869949, 0.46177918, 0, -0.46177918, 0.8869949, 0, 0, 0, 1, -0.34, 1.42, 0)
+
+[node name="Silk" type="MeshInstance3D" parent="BodyRig/Sleeve-1" unique_id=730713028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, -0.19, 0)
+material_override = ExtResource("3_3qe3o")
+mesh = ExtResource("8_mwct2")
+
+[node name="Lining" type="MeshInstance3D" parent="BodyRig/Sleeve-1" unique_id=929536880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, -0.4, 0)
+material_override = ExtResource("9_u1o2u")
+mesh = ExtResource("10_l8ktw")
+
+[node name="Hand" type="MeshInstance3D" parent="BodyRig/Sleeve-1" unique_id=1324828738]
+transform = Transform3D(0.085, 0, 0, 0, 0.1, 0, 0, 0, 0.079, 0, -0.4, -0.11)
+material_override = ExtResource("11_jhsmp")
+mesh = ExtResource("4_usa7n")
+
+[node name="Lapel1" type="MeshInstance3D" parent="BodyRig" unique_id=909002705]
+transform = Transform3D(0.028383838, 0.10620921, 0, -0.014776934, 0.20400883, 0, 0, 0, 0.018, 0.097, 1.46, -0.213)
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("4_usa7n")
+
+[node name="Sleeve1" type="Node3D" parent="BodyRig" unique_id=1699089438]
+transform = Transform3D(0.8869949, -0.46177918, 0, 0.46177918, 0.8869949, 0, 0, 0, 1, 0.34, 1.42, 0)
+
+[node name="Silk" type="MeshInstance3D" parent="BodyRig/Sleeve1" unique_id=1340506193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, -0.19, 0)
+material_override = ExtResource("3_3qe3o")
+mesh = ExtResource("8_mwct2")
+
+[node name="Lining" type="MeshInstance3D" parent="BodyRig/Sleeve1" unique_id=870653128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, -0.4, 0)
+material_override = ExtResource("9_u1o2u")
+mesh = ExtResource("10_l8ktw")
+
+[node name="Hand" type="MeshInstance3D" parent="BodyRig/Sleeve1" unique_id=1287599638]
+transform = Transform3D(0.085, 0, 0, 0, 0.1, 0, 0, 0, 0.079, 0, -0.4, -0.11)
+material_override = ExtResource("11_jhsmp")
+mesh = ExtResource("4_usa7n")
+
+[node name="Sash" type="MeshInstance3D" parent="BodyRig" unique_id=1178089422]
+transform = Transform3D(0.33, 0, 0, 0, 0.105, 0, 0, 0, 0.26, 0, 1.16, 0)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="GoldKnot" type="MeshInstance3D" parent="BodyRig" unique_id=1829762791]
+transform = Transform3D(0.085, 0, 0, 0, 0.065, 0, 0, 0, 0.036, 0, 1.15, -0.251)
+material_override = ExtResource("12_t1huo")
+mesh = ExtResource("4_usa7n")
+
+[node name="Hair" type="MeshInstance3D" parent="BodyRig" unique_id=821959959]
+transform = Transform3D(0.194, 0, 0, 0, 0.26, 0, 0, 0, 0.169, 0, 1.83, 0.045)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="Face" type="MeshInstance3D" parent="BodyRig" unique_id=1715837274]
+transform = Transform3D(0.154, 0, 0, 0, 0.19, 0, 0, 0, 0.137, 0, 1.82, -0.079)
+material_override = ExtResource("11_jhsmp")
+mesh = ExtResource("4_usa7n")
+
+[node name="Eye-1" type="MeshInstance3D" parent="BodyRig" unique_id=1661687035]
+transform = Transform3D(0.029, 0, 0, 0, 0.012, 0, 0, 0, 0.015, -0.052, 1.831, -0.203)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="HairLock-1" type="MeshInstance3D" parent="BodyRig" unique_id=650513132]
+transform = Transform3D(0.059493713, 0.030204754, 0, -0.0077780485, 0.23103392, 0, 0, 0, 0.093, -0.132, 1.75, -0.042)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="Eye1" type="MeshInstance3D" parent="BodyRig" unique_id=1644046181]
+transform = Transform3D(0.029, 0, 0, 0, 0.012, 0, 0, 0, 0.015, 0.052, 1.831, -0.203)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="HairLock1" type="MeshInstance3D" parent="BodyRig" unique_id=1168218234]
+transform = Transform3D(0.059493713, -0.030204754, 0, 0.0077780485, 0.23103392, 0, 0, 0, 0.093, 0.132, 1.75, -0.042)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("4_usa7n")
+
+[node name="Hat" type="Node3D" parent="BodyRig" unique_id=670763723]
+transform = Transform3D(1, 0, 0, 0, 0.9963897, 0.08489768, 0, -0.08489768, 0.9963897, 0, 2.08, 0)
+
+[node name="ConicalCrown" type="MeshInstance3D" parent="BodyRig/Hat" unique_id=2033447724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.092, 0)
+material_override = ExtResource("1_iipcj")
+mesh = ExtResource("13_fpwxd")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="BodyRig/Hat" unique_id=365744985]
+material_override = ExtResource("12_t1huo")
+mesh = ExtResource("14_kxbd1")
+
+[node name="Ribbon-1" type="Node3D" parent="BodyRig" unique_id=1651740032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.19, 0.16)
+
+[node name="TrailingSilk" type="MeshInstance3D" parent="BodyRig/Ribbon-1" unique_id=82973829]
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("15_ghrio")
+
+[node name="Ribbon1" type="Node3D" parent="BodyRig" unique_id=112380362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.19, 0.16)
+
+[node name="TrailingSilk" type="MeshInstance3D" parent="BodyRig/Ribbon1" unique_id=1511311613]
+material_override = ExtResource("5_qserc")
+mesh = ExtResource("16_d1630")

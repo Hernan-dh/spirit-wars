@@ -102,8 +102,8 @@ file. No external asset tools are required.
 - **End Turn** hands local control to the other team, even if actions remain. Jade starts.
 - Defeating a team's last surviving unit ends the battle and displays the winner. Choose **Restart Encounter** (or press Enter with the button focused) to restore both rosters at full health, Jade's first turn, and the opening camera.
 
-Each team fields a Lantern Spirit, a Celestial Kitsune, a Lotus Guardian, and a
-Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Units start at their maximum health, which persists between turns. Their roles determine health and movement: Lantern Spirit **4 HP / 3 hexes**, Celestial Kitsune **3 HP / 4 hexes**, Lotus Guardian **5 HP / 2 hexes**, and Shadow Naga **6 HP / 3 hexes**. The selected-unit panel shows current and maximum health and movement range. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
+Each team fields a Lantern Spirit, a Celestial Kitsune, a Lotus Guardian, a
+Shadow Naga, and a Talisman Exorcist across three starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Units start at their maximum health, which persists between turns. Their roles determine health and movement: Lantern Spirit **4 HP / 3 hexes**, Celestial Kitsune **3 HP / 4 hexes**, Lotus Guardian **5 HP / 2 hexes**, Shadow Naga **6 HP / 3 hexes**, and Talisman Exorcist **4 HP / 3 hexes**. The selected-unit panel shows current and maximum health and movement range. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
 ring and overhead pointer, while the top-right panel names the selected unit.
 Only one unit is selected at a time; both teams can be inspected. Only the active
 team can act. Each unit can move once and use either a basic attack or a special,
@@ -322,3 +322,17 @@ godot --headless --path . --script tools/build_shadow_naga.gd
 
 This overwrites only `scenes/units/shadow_naga_visual.tscn` and its generated external
 resources. No rebuild is needed to play.
+
+## Talisman Exorcist
+
+The Talisman Exorcist follows the lower-right design in
+`references/sw_concept_2.png`. The broad conical hat, red-trimmed ivory robes,
+trailing silk, and floating paper charms distinguish both teams' seal casters.
+
+**Talisman Bolt** throws a paper charm at an enemy. **Binding Seal** places
+three charms and a glowing circle around an enemy, removes any active ward,
+and prevents voluntary movement on that enemy's next turn. The enemy can
+still attack or use its special. A **B** on its badge indicates the bind.
+
+Rebuild the baked model with
+`godot --headless --path . --script tools/build_talisman_exorcist.gd`.
