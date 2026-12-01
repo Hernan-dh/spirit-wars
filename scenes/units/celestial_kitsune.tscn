@@ -10,6 +10,8 @@ height = 2.45
 
 [node name="CelestialKitsune" instance=ExtResource("1_base")]
 script = ExtResource("2_kitsune")
+max_health = 2
+movement_range = 4
 
 [node name="Body" parent="." index="0"]
 visible = false

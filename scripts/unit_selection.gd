@@ -7,7 +7,6 @@ const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
 
-const MOVE_RANGE := 3
 const ATTACK_RANGE := 3
 const FORMATION_SPACING := 4.88
 const FRONT_RANK_OFFSET := 4.95
@@ -296,7 +295,7 @@ func _move_routes(unit: PlaceholderUnit) -> Dictionary[Vector2i, Vector2i]:
 	while index < frontier.size():
 		var current := frontier[index]
 		index += 1
-		if distances[current] >= MOVE_RANGE:
+		if distances[current] >= unit.movement_range:
 			continue
 		for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
 			var cell := current + offset
@@ -321,7 +320,7 @@ func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
 		elif unit.has_moved:
 			feedback = "%s has already moved this turn." % unit.display_name()
 		else:
-			feedback = "Choose a highlighted hex within %d steps." % MOVE_RANGE
+			feedback = "Choose a highlighted hex within %d steps." % unit.movement_range
 		state_changed.emit()
 		return false
 	var route := PackedVector3Array()
@@ -446,7 +445,7 @@ func select_unit(unit: PlaceholderUnit) -> void:
 		elif available_moves(unit).is_empty():
 			feedback = "No reachable empty hexes to move to."
 		else:
-			feedback = "Click a highlighted hex to move up to %d steps." % MOVE_RANGE
+			feedback = "Click a highlighted hex to move up to %d steps." % unit.movement_range
 	_refresh()
 
 func _refresh() -> void:

@@ -97,13 +97,13 @@ file. No external asset tools are required.
 - **Mouse wheel** zooms in and out.
 - **R** restores the opening position, angle, and zoom.
 - **Left click** a unit from either team to select or inspect it. Click empty space or press **Esc** to clear selection.
-- During the active team's turn, **click a gold-ringed hex** to move the selected unit up to three hexes in one move. Gold rings mark every empty destination reachable within three steps; units cannot move through occupied hexes or off the field.
+- During the active team's turn, **click a gold-ringed hex** to move the selected unit up to its movement range in one move. Gold rings mark every empty destination reachable within that range; units cannot move through occupied hexes or off the field.
 - **Basic** and **Special** enter targeting mode. Click a red-ringed enemy, or a cyan-ringed ally for Lotus Ward. Click the same button again to cancel, switch to the other action, or press **Esc** to clear the selection. Invalid targets spend no action.
 - **End Turn** hands local control to the other team, even if actions remain. Jade starts.
 - Defeating a team's last surviving unit ends the battle and displays the winner. Choose **Restart Encounter** (or press Enter with the button focused) to restore both rosters at full health, Jade's first turn, and the opening camera.
 
 Each team fields a Lantern Spirit, a Celestial Kitsune, a Lotus Guardian, and a
-Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Every unit starts with **3 HP**; health persists between turns. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
+Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Units start at their maximum health, which persists between turns. Their roles determine health and movement: Lantern Spirit **3 HP / 3 hexes**, Celestial Kitsune **2 HP / 4 hexes**, Lotus Guardian **4 HP / 2 hexes**, and Shadow Naga **5 HP / 3 hexes**. The selected-unit panel shows current and maximum health and movement range. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
 ring and overhead pointer, while the top-right panel names the selected unit.
 Only one unit is selected at a time; both teams can be inspected. Only the active
 team can act. Each unit can move once and use either a basic attack or a special,

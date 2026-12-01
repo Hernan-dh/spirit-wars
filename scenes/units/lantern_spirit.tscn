@@ -10,6 +10,8 @@ height = 2.55
 
 [node name="LanternSpirit" instance=ExtResource("1_base")]
 script = ExtResource("2_spirit")
+max_health = 3
+movement_range = 3
 
 [node name="Body" parent="." index="0"]
 visible = false

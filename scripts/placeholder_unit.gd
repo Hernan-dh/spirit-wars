@@ -10,7 +10,6 @@ const BASIC_IMPACT_HEIGHT := 1.0
 enum Team { JADE, EMBER }
 enum Special { KNOCKBACK, MARK, WARD, SPLASH }
 
-const MAX_HEALTH := 3
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS
 const TEAM_SIGILS := ["◆", "▲"]
@@ -46,10 +45,13 @@ static func other_team(value: Team) -> Team:
 		if is_node_ready():
 			_update_identity()
 
+@export_range(1, 99) var max_health := 3
+@export_range(1, 20) var movement_range := 3
+
 var selected := false
 var has_moved := false
 var action_used := false
-var health := MAX_HEALTH
+var health := 0
 var warded := false:
 	set(value):
 		warded = value
@@ -67,6 +69,7 @@ var attack_pose := 0.0
 var casting_special := false
 
 func _ready() -> void:
+	health = max_health
 	_update_identity()
 	set_selected(false)
 

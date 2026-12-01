@@ -103,7 +103,7 @@ func _build_status_panel() -> void:
 	feedback_label = _add_status_row(rows, "", HudStyle.FEEDBACK_SIZE, HudStyle.COLOR_GOLD)
 	feedback_label.custom_minimum_size = HudStyle.FEEDBACK_MIN_SIZE
 	feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_add_status_row(rows, HudStyle.FIELD_HELP % SkirmishController.MOVE_RANGE, HudStyle.HINT_SIZE, HudStyle.COLOR_HINT)
+	_add_status_row(rows, HudStyle.FIELD_HELP, HudStyle.HINT_SIZE, HudStyle.COLOR_HINT)
 
 func _add_action_button(parent: Control, title: String, action: SkirmishController.Action) -> Button:
 	var button := Button.new()
@@ -174,7 +174,7 @@ func _refresh_status() -> void:
 	end_turn_button.text = HudStyle.END_TURN_FORMAT % PlaceholderUnit.name_for(PlaceholderUnit.other_team(skirmish.active_team))
 	var unit := skirmish.selected_unit
 	var unit_valid := is_instance_valid(unit)
-	selection_label.text = HudStyle.SELECTION_FORMAT % [unit.display_name(), unit.health, PlaceholderUnit.MAX_HEALTH] if unit_valid else HudStyle.NO_UNIT_TEXT
+	selection_label.text = HudStyle.SELECTION_FORMAT % [unit.display_name(), unit.health, unit.max_health, unit.movement_range] if unit_valid else HudStyle.NO_UNIT_TEXT
 	_refresh_action_button(attack_button, unit, SkirmishController.Action.BASIC, HudStyle.ATTACK_TEXT)
 	_refresh_action_button(ability_button, unit, SkirmishController.Action.SPECIAL, HudStyle.SPECIAL_TEXT)
 	if unit_valid and skirmish.targeting != SkirmishController.Action.NONE:
@@ -182,7 +182,7 @@ func _refresh_status() -> void:
 	else:
 		action_hint.text = HudStyle.ACTION_HINT
 	if not unit_valid:
-		actions_label.text = HudStyle.ACTIONS_HELP % PlaceholderUnit.MAX_HEALTH
+		actions_label.text = HudStyle.ACTIONS_HELP
 	elif unit.team != skirmish.active_team:
 		actions_label.text = HudStyle.WAITING_HELP % unit.team_name()
 	else:
