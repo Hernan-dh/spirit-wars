@@ -1,0 +1,85 @@
+extends RefCounted
+## Ability rules and presentation text; the controller owns encounter state.
+
+const HexGrid = preload("res://scripts/hex_grid.gd")
+const CombatEffects = preload("res://scripts/combat_effects.gd")
+const SpiritPalette = preload("res://scripts/spirit_palette.gd")
+const ATTACK_DAMAGE := 1
+const MARK_BONUS := 1
+
+var controller: Node3D
+
+func _init(encounter: Node3D) -> void:
+	controller = encounter
+
+func targets_ally(unit: PlaceholderUnit, special: bool) -> bool:
+	return special and unit.special_kind() == PlaceholderUnit.Special.WARD
+
+func targets_marked_enemy(unit: PlaceholderUnit, special: bool) -> bool:
+	return special and unit.special_kind() == PlaceholderUnit.Special.MARK
+
+func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
+	var feedback := ""
+	match unit.special_kind():
+		PlaceholderUnit.Special.KNOCKBACK:
+			var damage: String = controller._damage_unit(target, ATTACK_DAMAGE)
+			feedback = "%s: %s." % [unit.ability_name(), damage]
+			if target.health > 0:
+				var cell: Vector2i = _knockback_cell(controller.unit_tiles[unit], controller.unit_tiles[target])
+				if controller.tiles.has(cell) and cell not in controller.unit_tiles.values():
+					controller.unit_tiles[target] = cell
+					await target.play_move(PackedVector3Array([controller.tile_position(cell)]))
+					feedback += " Pushed back one hex."
+				else:
+					feedback += " Knockback blocked."
+		PlaceholderUnit.Special.MARK:
+			target.marked = true
+			feedback = "%s marked. The next allied basic attack this turn deals +%d damage." % [target.display_name(), MARK_BONUS]
+		PlaceholderUnit.Special.WARD:
+			target.warded = true
+			feedback = "%s is warded against 1 damage." % target.display_name()
+		PlaceholderUnit.Special.SPLASH:
+			var hits: PackedStringArray = []
+			for victim in _splash_targets(target):
+				if victim != target:
+					CombatEffects.play_impact_ring(controller, victim.global_position, SpiritPalette.MIASMA)
+				hits.append(controller._damage_unit(victim, ATTACK_DAMAGE))
+			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
+
+	return feedback
+
+func _splash_targets(target: PlaceholderUnit) -> Array[PlaceholderUnit]:
+	var result: Array[PlaceholderUnit] = []
+	var center: Vector2i = controller.unit_tiles[target]
+	for unit in controller.units:
+		if unit.team == target.team and controller.hex_distance(center, controller.unit_tiles[unit]) <= 1:
+			result.append(unit)
+	return result
+
+func _knockback_cell(origin: Vector2i, destination: Vector2i) -> Vector2i:
+	var direction: Vector3 = controller.tile_position(destination) - controller.tile_position(origin)
+	var facing := Vector2(direction.x, direction.z).normalized()
+	var best_dot := -INF
+	var best_cell := destination
+	for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
+		var candidate := Vector2(offset.x + offset.y * .5, offset.y * sqrt(3.0) * .5)
+		var alignment := candidate.dot(facing)
+		if alignment > best_dot:
+			best_dot = alignment
+			best_cell = destination + offset
+	return best_cell
+
+func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> String:
+	var range_note := " Range: %d hexes." % attack_range
+	if basic:
+		return "Deal %d damage to one enemy." % ATTACK_DAMAGE + range_note
+	match unit.special_kind():
+		PlaceholderUnit.Special.KNOCKBACK:
+			return "Deal %d damage and push the enemy one hex if clear." % ATTACK_DAMAGE + range_note
+		PlaceholderUnit.Special.MARK:
+			return "Mark an enemy for +%d damage on the next allied basic attack this turn." % MARK_BONUS + range_note
+		PlaceholderUnit.Special.WARD:
+			return "Shield an ally from 1 damage until your next turn." + range_note
+		PlaceholderUnit.Special.SPLASH:
+			return "Deal %d damage to an enemy and adjacent enemies." % ATTACK_DAMAGE + range_note
+	return ""

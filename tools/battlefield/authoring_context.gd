@@ -5,6 +5,7 @@ extends RefCounted
 
 const StaticGeometry = preload("res://tools/static_geometry.gd")
 const GeneratedResources = preload("res://tools/generated_resources.gd")
+const AuthoringMaterial = preload("res://tools/authoring_material.gd")
 
 const PROP_SCENE_DIR := "res://scenes/props/"
 const BATCHED_PROP_KEYS := ["tree", "bamboo", "lotus"]
@@ -31,15 +32,8 @@ var fern_geometry: Mesh
 var two_sided_materials: Dictionary = {}
 
 func material(key: String, color: String, emission := 0.0, metallic := 0.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
+	var m := AuthoringMaterial.material(color, 0.84, emission, metallic)
 	m.resource_name = key
-	m.albedo_color = Color(color)
-	m.roughness = 0.84
-	m.metallic = metallic
-	if emission > 0.0:
-		m.emission_enabled = true
-		m.emission = Color(color)
-		m.emission_energy_multiplier = emission
 	palette[key] = m
 	return m
 

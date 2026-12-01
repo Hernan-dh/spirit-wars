@@ -144,7 +144,10 @@ cache, RNG and primitive mesh helpers, then runs the modules in order:
 
 `tools/static_geometry.gd` merges static surfaces and
 batches repeated scenery during authoring; `tools/generated_resources.gd` saves the
-resulting meshes and materials as shared external resources. Resource paths are
+resulting meshes and materials as shared external resources. Mesh resources are saved
+with Godot compression. The Web preset excludes authoring tools and concept references.
+Combat ability rules and descriptions live in `scripts/combat_rules.gd`, while the
+controller retains turn flow, selection, and encounter state. Resource paths are
 refreshed during authoring so stored paths always match their actual folders. Normal
 game/editor use does no conversion.
 Grid dimensions, `grid_position()`, axial coordinates and neighbors live in

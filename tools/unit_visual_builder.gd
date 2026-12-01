@@ -4,6 +4,7 @@ extends SceneTree
 ## resources in the shared generated/ folders.
 
 const GeneratedResources = preload("res://tools/generated_resources.gd")
+const AuthoringMaterial = preload("res://tools/authoring_material.gd")
 
 var visual: Node3D
 var material_roughness := 0.5
@@ -14,14 +15,7 @@ func begin_visual(title: String) -> void:
 	visual.name = title
 
 func material(color: String, emission := 0.0, metallic := 0.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(color)
-	m.roughness = material_roughness
-	m.metallic = metallic
-	if emission > 0.0:
-		m.emission_enabled = true
-		m.emission = Color(color)
-		m.emission_energy_multiplier = emission
+	var m := AuthoringMaterial.material(color, material_roughness, emission, metallic)
 	return m
 
 func node(parent: Node, label: String, pos := Vector3.ZERO) -> Node3D:

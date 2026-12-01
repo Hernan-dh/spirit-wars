@@ -5,15 +5,13 @@ signal state_changed
 
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
-const CombatEffects = preload("res://scripts/combat_effects.gd")
+const CombatRules = preload("res://scripts/combat_rules.gd")
 
 const MOVE_RANGE := 3
 const ATTACK_RANGE := 3
-const ATTACK_DAMAGE := 1
 const FORMATION_SPACING := 4.88
 const FRONT_RANK_OFFSET := 4.95
 const BACK_RANK_GAP := 1.41
-const MARK_BONUS := 1
 
 enum Action { NONE, BASIC, SPECIAL }
 
@@ -31,6 +29,7 @@ const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 @export_node_path("Node3D") var battlefield_path: NodePath = ^"../BattlefieldGrid"
 @export var roster: Array[PackedScene]
 
+var combat_rules := CombatRules.new(self)
 var selected_unit: PlaceholderUnit
 var active_team: PlaceholderUnit.Team = PlaceholderUnit.Team.JADE
 var turn_number := 1
@@ -204,14 +203,14 @@ func hex_distance(a: Vector2i, b: Vector2i) -> int:
 	return HexGrid.distance(a, b)
 
 func targets_ally(unit: PlaceholderUnit, action: Action) -> bool:
-	return action == Action.SPECIAL and unit.special_kind() == PlaceholderUnit.Special.WARD
+	return combat_rules.targets_ally(unit, action == Action.SPECIAL)
 
 func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> Array[PlaceholderUnit]:
 	var result: Array[PlaceholderUnit] = []
 	if not can_use_action(unit) or action == Action.NONE:
 		return result
 	var ally := targets_ally(unit, action)
-	var mark := action == Action.SPECIAL and unit.special_kind() == PlaceholderUnit.Special.MARK
+	var mark := combat_rules.targets_marked_enemy(unit, action == Action.SPECIAL)
 	for target in units:
 		if (target.team == unit.team) != ally or target.health <= 0:
 			continue
@@ -242,61 +241,13 @@ func _resolve_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Act
 	var special := action == Action.SPECIAL
 	await unit.play_attack(target.global_position, special)
 	if special:
-		await _resolve_special(unit, target)
+		feedback = await combat_rules.resolve_special(unit, target)
 	else:
-		var bonus := MARK_BONUS if target.marked else 0
+		var bonus := CombatRules.MARK_BONUS if target.marked else 0
 		target.marked = false
-		var damage := _damage_unit(target, ATTACK_DAMAGE + bonus)
+		var damage := _damage_unit(target, CombatRules.ATTACK_DAMAGE + bonus)
 		feedback = "%s: %s." % [unit.basic_attack_name(), damage]
 	_finish_animation()
-
-func _resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> void:
-	match unit.special_kind():
-		PlaceholderUnit.Special.KNOCKBACK:
-			var damage := _damage_unit(target, ATTACK_DAMAGE)
-			feedback = "%s: %s." % [unit.ability_name(), damage]
-			if target.health > 0:
-				var cell := _knockback_cell(unit_tiles[unit], unit_tiles[target])
-				if tiles.has(cell) and cell not in unit_tiles.values():
-					unit_tiles[target] = cell
-					await target.play_move(PackedVector3Array([tile_position(cell)]))
-					feedback += " Pushed back one hex."
-				else:
-					feedback += " Knockback blocked."
-		PlaceholderUnit.Special.MARK:
-			target.marked = true
-			feedback = "%s marked. The next allied basic attack this turn deals +%d damage." % [target.display_name(), MARK_BONUS]
-		PlaceholderUnit.Special.WARD:
-			target.warded = true
-			feedback = "%s is warded against 1 damage." % target.display_name()
-		PlaceholderUnit.Special.SPLASH:
-			var hits: PackedStringArray = []
-			for victim in _splash_targets(target):
-				if victim != target:
-					CombatEffects.play_impact_ring(self, victim.global_position, SpiritPalette.MIASMA)
-				hits.append(_damage_unit(victim, ATTACK_DAMAGE))
-			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
-
-func _splash_targets(target: PlaceholderUnit) -> Array[PlaceholderUnit]:
-	var result: Array[PlaceholderUnit] = []
-	var center := unit_tiles[target]
-	for unit in units:
-		if unit.team == target.team and hex_distance(center, unit_tiles[unit]) <= 1:
-			result.append(unit)
-	return result
-
-func _knockback_cell(origin: Vector2i, destination: Vector2i) -> Vector2i:
-	var direction := tile_position(destination) - tile_position(origin)
-	var facing := Vector2(direction.x, direction.z).normalized()
-	var best_dot := -INF
-	var best_cell := destination
-	for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
-		var candidate := Vector2(offset.x + offset.y * .5, offset.y * sqrt(3.0) * .5)
-		var alignment := candidate.dot(facing)
-		if alignment > best_dot:
-			best_dot = alignment
-			best_cell = destination + offset
-	return best_cell
 
 func _damage_unit(target: PlaceholderUnit, damage: int) -> String:
 	var warded := target.warded
@@ -406,19 +357,7 @@ func aim_selected_action(action: Action) -> bool:
 	return true
 
 func action_description(unit: PlaceholderUnit, action: Action) -> String:
-	var range_note := " Range: %d hexes." % ATTACK_RANGE
-	if action == Action.BASIC:
-		return "Deal %d damage to one enemy." % ATTACK_DAMAGE + range_note
-	match unit.special_kind():
-		PlaceholderUnit.Special.KNOCKBACK:
-			return "Deal 1 damage and push the enemy one hex if clear." + range_note
-		PlaceholderUnit.Special.MARK:
-			return "Mark an enemy for +%d damage on the next allied basic attack this turn." % MARK_BONUS + range_note
-		PlaceholderUnit.Special.WARD:
-			return "Shield an ally from 1 damage until your next turn." + range_note
-		PlaceholderUnit.Special.SPLASH:
-			return "Deal 1 damage to an enemy and adjacent enemies." + range_note
-	return ""
+	return combat_rules.description(unit, action == Action.BASIC, ATTACK_RANGE)
 
 func end_turn() -> void:
 	if battle_over or animating:

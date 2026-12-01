@@ -7,7 +7,7 @@ const OUTPUT := "res://generated/meshes/kitsune_mirage_echo.res"
 func _initialize() -> void:
 	var mesh := _build_mesh()
 	mesh.resource_name = "kitsune_mirage_echo"
-	var error := ResourceSaver.save(mesh, OUTPUT, ResourceSaver.FLAG_CHANGE_PATH)
+	var error := ResourceSaver.save(mesh, OUTPUT, ResourceSaver.FLAG_CHANGE_PATH | ResourceSaver.FLAG_COMPRESS)
 	print("Saved kitsune echo mesh: %d" % error)
 	quit(0 if error == OK else 1)
 

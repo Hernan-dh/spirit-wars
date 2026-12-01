@@ -115,7 +115,8 @@ static func _externalize_resource(resource: Resource, kind: String, directory: S
 	var base := _resource_base(resource.resource_name, fallback_name)
 	var path := _unique_path(directory, base, extension, resource)
 	resource.resource_path = path
-	var error := ResourceSaver.save(resource, path, ResourceSaver.FLAG_CHANGE_PATH)
+	var flags := ResourceSaver.FLAG_CHANGE_PATH | (ResourceSaver.FLAG_COMPRESS if kind == RESOURCE_KIND_MESH else 0)
+	var error := ResourceSaver.save(resource, path, flags)
 	assert(error == OK, "Could not save %s %s" % [kind, path])
 	_resource_paths[resource] = resource
 	_used_paths[path] = resource
