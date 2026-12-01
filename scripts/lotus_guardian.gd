@@ -24,9 +24,12 @@ const IMPACT_SCALE := Vector3(2.9, 1, 2.9)
 
 var _time := 0.0
 var _flare := 0.0
-var _move_tween: Tween
 var _visual: Node3D
 var _body: Node3D
+var _bloom: Node3D
+var _arms: Node3D
+var _left_arm: Node3D
+var _right_arm: Node3D
 var _hair: Node3D
 var _ribbons: Node3D
 var _lotuses: Array[Node3D] = []
@@ -41,11 +44,28 @@ func display_name() -> String:
 func ability_name() -> String:
 	return "Lotus Ward"
 
+func basic_attack_name() -> String:
+	return "Petal Dart"
+
+func basic_attack_color() -> Color:
+	return SpiritPalette.LOTUS_PETAL
+
+func basic_cast_origin() -> Vector3:
+	return _left_arm.to_global(Vector3(-.125, -.68, -.09))
+
+func special_kind() -> Special:
+	return Special.WARD
+
 func _ready() -> void:
 	super._ready()
 	_time = unit_number * 1.4 + float(team) * 2.0
 	_visual = $LotusGuardianVisual as Node3D
+	motion_root = _visual
 	_body = _visual.get_node("GuardianBody") as Node3D
+	_bloom = _visual.get_node("LotusBloom") as Node3D
+	_arms = _visual.get_node("Arms") as Node3D
+	_left_arm = _arms.get_node("LeftSleeve") as Node3D
+	_right_arm = _arms.get_node("RightSleeve") as Node3D
 	_hair = _visual.get_node("Hair") as Node3D
 	_ribbons = _visual.get_node("Ribbons") as Node3D
 	_light = _visual.get_node("LotusLight") as OmniLight3D
@@ -58,34 +78,34 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_flare = move_toward(_flare, 0.0, delta * 2.2)
-	_body.position.y = sin(_time * 1.6) * .018
+	var lift := move_weight * (.15 + .045 * sin(move_phase)) + attack_pose * .10
+	_body.position.y = sin(_time * 1.6) * .018 + lift
+	_body.position.z = -attack_pose * .09
 	_body.scale = Vector3(1.0, 1.0 + sin(_time * 1.9) * .006, 1.0)
-	_body.rotation.z = sin(_time * 1.1) * .010
+	_body.rotation.z = sin(_time * 1.1) * .010 + sin(move_phase) * move_weight * .045
+	_bloom.position.y = lift * .84
+	_bloom.rotation.z = sin(move_phase) * move_weight * .07
+	_bloom.scale = Vector3.ONE * (1.0 + absf(attack_pose) * (.16 if casting_special else .06))
+	_arms.position = _body.position
+	_arms.rotation.z = _body.rotation.z
+	_left_arm.rotation.x = -.18 * move_weight - attack_pose * (.90 if casting_special else .70)
+	_right_arm.rotation.x = -.18 * move_weight - attack_pose * (.90 if casting_special else .18)
+	_left_arm.rotation.z = attack_pose * .32
+	_right_arm.rotation.z = -attack_pose * .32
+	_hair.position = _body.position
 	_hair.rotation.z = sin(_time * .9) * .028
-	_hair.rotation.x = sin(_time * .7 + 1.1) * .012
+	_hair.rotation.x = sin(_time * .7 + 1.1) * .012 + move_weight * .045
+	_ribbons.position = _body.position
 	_ribbons.rotation.z = sin(_time * 1.35) * .035
-	_ribbons.rotation.x = sin(_time * .8 + .6) * .018
+	_ribbons.rotation.x = sin(_time * .8 + .6) * .018 + move_weight * .17 - attack_pose * .10
 	for i in _lotuses.size():
 		var blossom := _lotuses[i]
 		blossom.position.y = _lotus_base_y[i] + sin(_time * 1.7 + i * 1.4) * .045
 		blossom.rotation.y = _time * (.32 + i * .09) * (1.0 if i % 2 == 0 else -1.0)
 		blossom.rotation.z = sin(_time * 1.2 + i) * .09
-	_light.light_energy = .42 + sin(_time * 2.3) * .05 + _flare
+	_light.light_energy = .42 + sin(_time * 2.3) * .05 + _flare + absf(attack_pose) * .55
 
-func play_move(origin: Vector3) -> void:
-	if _move_tween and _move_tween.is_valid():
-		_move_tween.kill()
-	var direction := global_position - origin
-	if direction.length_squared() > .001:
-		_visual.rotation.y = atan2(-direction.x, -direction.z)
-	_visual.position = origin - global_position + Vector3(0, .04, 0)
-	var start := _visual.position
-	_move_tween = create_tween()
-	_move_tween.tween_method(func(t: float) -> void:
-		_visual.position = start.lerp(Vector3(0, .04, 0), t) + Vector3.UP * sin(t * PI) * .17
-	, 0.0, 1.0, .30)
-
-func play_spirit_pulse(target_position: Vector3) -> void:
+func play_special_effect(target_position: Vector3) -> float:
 	_flare = .9
 	var direction := target_position - global_position
 	if direction.length_squared() > .001:
@@ -96,7 +116,7 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 	if side.length_squared() < .01:
 		side = Vector3.RIGHT
 	side = side.normalized()
-	var origin := global_position + Vector3.UP * 1.14
+	var origin := basic_cast_origin()
 	var target := target_position + Vector3.UP * .62
 	# Petals spiral from the guardian's hands toward the warded hex.
 	for i in PETAL_COUNT:
@@ -146,6 +166,7 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 		IMPACT_SCALE,
 		"LotusWardImpact"
 	)
+	return WARD_DELAY
 
 func _bloom_ward(target_position: Vector3) -> void:
 	var dome := MeshInstance3D.new()

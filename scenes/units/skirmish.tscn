@@ -8,37 +8,4 @@
 
 [node name="Skirmish" type="Node3D"]
 script = ExtResource("1_selection")
-
-[node name="Jade01" parent="." instance=ExtResource("2_unit")]
-position = Vector3(-2.0351597, 0, 7.7450000)
-
-[node name="Jade02" parent="." instance=ExtResource("3_kitsune")]
-position = Vector3(2.8492236, 0, 7.7450000)
-unit_number = 2
-
-[node name="Jade03" parent="." instance=ExtResource("4_lotus")]
-position = Vector3(0.4070319, 0, 6.3350000)
-unit_number = 3
-
-[node name="Jade04" parent="." instance=ExtResource("5_naga")]
-position = Vector3(-2.8492236, 0, 6.3350000)
-unit_number = 4
-
-[node name="Ember01" parent="." instance=ExtResource("2_unit")]
-position = Vector3(-2.8492236, 0, -4.9450000)
-team = 1
-
-[node name="Ember02" parent="." instance=ExtResource("3_kitsune")]
-position = Vector3(2.0351597, 0, -4.9450000)
-team = 1
-unit_number = 2
-
-[node name="Ember03" parent="." instance=ExtResource("4_lotus")]
-position = Vector3(-0.4070319, 0, -3.5350000)
-team = 1
-unit_number = 3
-
-[node name="Ember04" parent="." instance=ExtResource("5_naga")]
-position = Vector3(2.8492236, 0, -3.5350000)
-team = 1
-unit_number = 4
+roster = Array[PackedScene]([ExtResource("2_unit"), ExtResource("3_kitsune"), ExtResource("4_lotus"), ExtResource("5_naga")])

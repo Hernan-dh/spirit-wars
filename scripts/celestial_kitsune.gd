@@ -25,10 +25,11 @@ const IMPACT_SCALE := Vector3(3, 1, 3)
 
 var _time := 0.0
 var _flare := 0.0
-var _move_tween: Tween
 var _visual: Node3D
 var _body: Node3D
+var _legs: Array[Node3D] = []
 var _tails: Array[Node3D] = []
+var _tail_rig: Node3D
 var _motes: Node3D
 var _spirit_light: OmniLight3D
 var _echo_material: StandardMaterial3D
@@ -39,14 +40,30 @@ func display_name() -> String:
 func ability_name() -> String:
 	return "Mirage Rush"
 
+func basic_attack_name() -> String:
+	return "Foxfire"
+
+func basic_attack_color() -> Color:
+	return SpiritPalette.KITSUNE_ECHO_PRIMARY
+
+func basic_cast_origin() -> Vector3:
+	return _body.to_global(Vector3(0, 1.58, -.91))
+
+func special_kind() -> Special:
+	return Special.MARK
+
 func _ready() -> void:
 	super._ready()
 	_time = unit_number * 1.3 + float(team) * 2.1
 	_visual = $KitsuneVisual as Node3D
+	motion_root = _visual
 	_body = _visual.get_node("FoxBody") as Node3D
+	for leg_name in ["ForeLeftLeg", "RearRightLeg", "ForeRightLeg", "RearLeftLeg"]:
+		_legs.append(_body.get_node(leg_name) as Node3D)
 	_motes = _visual.get_node("Motes") as Node3D
 	_spirit_light = _visual.get_node("SpiritLight") as OmniLight3D
-	for child in _visual.get_node("Tails").get_children():
+	_tail_rig = _visual.get_node("Tails") as Node3D
+	for child in _tail_rig.get_children():
 		if child is Node3D:
 			_tails.append(child)
 	_visual.rotation.y = -FACING_OFFSET if team == Team.JADE else PI - FACING_OFFSET
@@ -54,27 +71,26 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_flare = move_toward(_flare, 0.0, delta * 2.0)
-	_body.scale = Vector3(1.0, 1.0 + sin(_time * 1.8) * .012, 1.0)
+	var stride := sin(move_phase) * move_weight
+	var leap := sin(move_phase * .5) * move_weight
+	_body.position.y = leap * .22 + attack_pose * .13
+	_body.position.z = -attack_pose * (.34 if casting_special else .26)
+	_body.rotation.x = stride * .11 + attack_pose * .15
+	_body.scale = Vector3(1.0, 1.0 + sin(_time * 1.8) * .012 + attack_pose * .08, 1.0)
+	for i in _legs.size():
+		var diagonal := 1.0 if i < 2 else -1.0
+		var front := i % 2 == 0
+		_legs[i].rotation.x = stride * diagonal * .55 + attack_pose * (.34 if front else -.17)
 	for i in _tails.size():
 		var tail := _tails[i]
-		tail.rotation.z = sin(_time * 1.5 + i * .65) * .045
-		tail.rotation.y = sin(_time * 1.2 + i * .8) * .055
+		tail.rotation.z = sin(_time * 1.5 + i * .65) * .045 + stride * .09
+		tail.rotation.y = sin(_time * 1.2 + i * .8) * .055 + attack_pose * (.13 if casting_special else .04) * (i - 4)
+		tail.rotation.x = leap * .18 - attack_pose * .16
+	_tail_rig.position = _body.position
 	_motes.rotation.y = sin(_time * .5) * .16
 	_spirit_light.light_energy = .35 + sin(_time * 2.4) * .06 + _flare
 
-func play_move(origin: Vector3) -> void:
-	if _move_tween and _move_tween.is_valid():
-		_move_tween.kill()
-	var direction := global_position - origin
-	_visual.rotation.y = atan2(-direction.x, -direction.z)
-	_visual.position = origin - global_position + Vector3(0,.04,0)
-	var start := _visual.position
-	_move_tween = create_tween()
-	_move_tween.tween_method(func(t: float) -> void:
-		_visual.position = start.lerp(Vector3(0,.04,0), t) + Vector3.UP * sin(t * PI) * .22
-	, 0.0, 1.0, .28)
-
-func play_spirit_pulse(target_position: Vector3) -> void:
+func play_special_effect(target_position: Vector3) -> float:
 	_flare = .7
 	var direction := (target_position - global_position).normalized()
 	var side := direction.cross(Vector3.UP)
@@ -118,6 +134,7 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 		IMPACT_SCALE,
 		"MirageImpact"
 	)
+	return IMPACT_DELAY
 
 func _ensure_echo_assets() -> void:
 	if _echo_material != null:

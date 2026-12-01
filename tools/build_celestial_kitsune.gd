@@ -116,7 +116,8 @@ func ear(parent: Node3D, side: float) -> void:
 func leg(parent: Node3D, side: float, rear: bool) -> void:
 	var z := .43 if rear else -.43
 	var x := side * .23
-	var n := node(parent, ("Rear" if rear else "Fore") + ("LeftLeg" if side < 0 else "RightLeg"))
+	var pivot := node(parent, ("Rear" if rear else "Fore") + ("LeftLeg" if side < 0 else "RightLeg"), Vector3(x, .99, z))
+	var n := node(pivot, "LegGeometry", -pivot.position)
 	# Digitigrade hocks and slender wrists; one forepaw is lifted.
 	var lift := .15 if not rear and side > 0 else 0.0
 	var points: Array[Vector3] = [Vector3(x,.99,z),Vector3(x*1.2,.70,z + (.16 if rear else .02)),Vector3(x*1.15,.39 + lift,z + (.24 if rear else -.02)),Vector3(x*1.12,.17 + lift,z - .09)]
@@ -134,6 +135,7 @@ func leg(parent: Node3D, side: float, rear: bool) -> void:
 		strand(n,"Toe%d" % toe,[Vector3(x*1.12+toe*.033,.14+lift,z-.248),Vector3(x*1.12+toe*.033,.11+lift,z-.255)],.008,red)
 	if not rear:
 		strand(n,"GoldAnklet",[Vector3(x-.047,.26+lift,z-.09),Vector3(x,.245+lift,z-.15),Vector3(x+.047,.26+lift,z-.09)],.014,gold)
+	merge_children(pivot)
 
 func tail(parent: Node3D, index: int, controls: Array[Vector3], tint: Color) -> void:
 	var n := node(parent,"Tail%d" % index,Vector3(0,.92,.51))
@@ -205,9 +207,6 @@ func _initialize() -> void:
 		strand(head,"Smile%s" % side,[Vector3(side*.035,1.535,-.99),Vector3(side*.10,1.52,-.86),Vector3(side*.15,1.55,-.77)],.006,dark)
 		tuft(head,"CheekTuft%s" % side,[Vector3(side*.15,1.60,-.55),Vector3(side*.29,1.57,-.48),Vector3(side*.37,1.63,-.36)],.105,fur)
 	tuft(head,"ForeheadSeal",[Vector3(0,1.89,-.681),Vector3(0,1.82,-.798),Vector3(0,1.75,-.831)],.032,red)
-	for side in [-1.0,1.0]:
-		leg(body,side,true)
-		leg(body,side,false)
 	# Vermilion braided collar, gilded bells, central sacred mirror, hanging ties.
 	var collar: Array[Vector3] = []
 	for i in 17:
@@ -229,6 +228,9 @@ func _initialize() -> void:
 		for i in 4:
 			strand(body,"Tassel%s_%d" % [side,i],[Vector3(side*.18,.84,-.60),Vector3(side*(.18+i*.013),.70,-.57)],.009,red)
 	merge_children(body)
+	for side in [-1.0, 1.0]:
+		leg(body, side, true)
+		leg(body, side, false)
 	var tails := node(visual,"Tails")
 	# Nine separate plumes form an asymmetrical, ascending fan behind the fox.
 	tail(tails,0,[Vector3.ZERO,Vector3(-.35,.10,.33),Vector3(-.95,.05,.45),Vector3(-1.12,.39,.46),Vector3(-.98,.55,.48)],Color("ed73b9"))

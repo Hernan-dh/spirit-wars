@@ -23,9 +23,6 @@ var bloom_pink: StandardMaterial3D
 var bloom_light: StandardMaterial3D
 var bloom_deep: StandardMaterial3D
 var stamen: StandardMaterial3D
-var stone: StandardMaterial3D
-var stone_light: StandardMaterial3D
-var moss: StandardMaterial3D
 var smoke: StandardMaterial3D
 var smoke_deep: StandardMaterial3D
 var glow: StandardMaterial3D
@@ -66,21 +63,6 @@ func torus(parent: Node3D, label: String, pos: Vector3, radius: float, thickness
 	var n := mesh(parent, label, mesh_resource, mat)
 	n.position = pos
 	return n
-
-func lathe(parent: Node3D, label: String, profile: Array[Vector2], mat: Material, segments := 28) -> MeshInstance3D:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for row in range(profile.size() - 1):
-		for i in segments:
-			var a := TAU * i / segments
-			var b := TAU * (i + 1) / segments
-			var p := profile[row]
-			var q := profile[row + 1]
-			var points := [Vector3(p.x * cos(a), p.y, p.x * sin(a)), Vector3(q.x * cos(a), q.y, q.x * sin(a)), Vector3(q.x * cos(b), q.y, q.x * sin(b)), Vector3(p.x * cos(b), p.y, p.x * sin(b))]
-			for index in [0, 2, 1, 0, 3, 2]:
-				st.add_vertex(points[index])
-	st.generate_normals()
-	return mesh(parent, label, st.commit(), mat)
 
 func smooth_path(points: Array[Vector3], steps := 4) -> Array[Vector3]:
 	var result: Array[Vector3] = []
@@ -241,35 +223,10 @@ func _initialize() -> void:
 	bloom_light = cull_disabled(material("ffc0e0", .16))
 	bloom_deep = cull_disabled(material("c23d8b", .08))
 	stamen = material("ffd66f", .38)
-	stone = material("586765", .01)
-	stone_light = material("6f7f6a", .02)
-	moss = material("4f7a4a", .02)
 	smoke = smoke_material("c58cff", .18, .55)
 	smoke_deep = smoke_material("8f4fd6", .13, .30)
 	glow = material("e6c6ff", .9)
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-
-	# --- Jungle-stone base with paving, moss, petals and a lotus ----------
-	var base := node(visual, "StoneBase")
-	lathe(base, "StonePlinth", [Vector2(.50, .00), Vector2(.545, .042), Vector2(.515, .088), Vector2(.40, .098)], cull_disabled(stone), 30)
-	for i in 10:
-		var angle := TAU * i / 10.0 + .12
-		var tile := oval(base, "PavingStone%d" % i, Vector3(cos(angle) * .405, .083, sin(angle) * .405), Vector3(.125, .038, .085), stone_light if i % 2 == 0 else stone)
-		tile.rotation.y = -angle
-	for i in 7:
-		var angle := .6 + TAU * i / 7.0
-		var patch := oval(base, "Moss%d" % i, Vector3(cos(angle) * .455, .105, sin(angle) * .455), Vector3(.075, .018, .052), moss)
-		patch.rotation.y = -angle
-	for i in 9:
-		var angle := .25 + TAU * i / 9.0
-		var fallen := petal(base, "FallenPetal%d" % i, .13, .045, .006, bloom_light if i % 2 == 0 else bloom_pink)
-		fallen.position = Vector3(cos(angle) * .31, .115, sin(angle) * .31)
-		fallen.rotation.y = -angle + .4
-		fallen.rotation.x = -.36
-	var base_lotus := small_lotus(base, "BaseLotus", .95)
-	base_lotus.position = Vector3(.285, .11, -.275)
-	base_lotus.rotation.y = -.4
-	merge_children(base)
 
 	# --- Coiled serpent body, belly plates and dorsal ridge --------------
 	var body := node(visual, "NagaBody")

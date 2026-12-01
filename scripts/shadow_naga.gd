@@ -25,7 +25,6 @@ const IMPACT_SCALE := Vector3(3.0, 1, 3.0)
 
 var _time := 0.0
 var _flare := 0.0
-var _move_tween: Tween
 var _visual: Node3D
 var _body: Node3D
 var _head: Node3D
@@ -48,10 +47,23 @@ func display_name() -> String:
 func ability_name() -> String:
 	return "Miasma Cloud"
 
+func basic_attack_name() -> String:
+	return "Venom Fang"
+
+func basic_attack_color() -> Color:
+	return SpiritPalette.MIASMA
+
+func basic_cast_origin() -> Vector3:
+	return _head.to_global(Vector3(0, -.02, -.30))
+
+func special_kind() -> Special:
+	return Special.SPLASH
+
 func _ready() -> void:
 	super._ready()
 	_time = unit_number * 1.6 + float(team) * 2.3
 	_visual = $ShadowNagaVisual as Node3D
+	motion_root = _visual
 	_body = _visual.get_node("NagaBody") as Node3D
 	_head = _visual.get_node("NagaHead") as Node3D
 	_mane = _visual.get_node("Mane") as Node3D
@@ -70,16 +82,23 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_flare = move_toward(_flare, 0.0, delta * 2.1)
+	var coil_wave := sin(move_phase) * move_weight
+	var head_wave := sin(move_phase - .90) * move_weight
 	_body.position.y = sin(_time * 1.4) * .012
-	_body.scale = Vector3(1.0, 1.0 + sin(_time * 1.7) * .007, 1.0)
-	_body.rotation.z = sin(_time * .8) * .012
-	_head.position = _head_base + Vector3(0, sin(_time * 1.3) * .010, sin(_time * .7) * .006)
-	_head.rotation.x = sin(_time * 1.15) * .045
-	_head.rotation.y = sin(_time * .55) * .020
+	_body.position.x = coil_wave * .09
+	_body.scale = Vector3(1.0 - absf(coil_wave) * .12, 1.0 + sin(_time * 1.7) * .007 + attack_pose * .10, 1.0 + absf(coil_wave) * .20)
+	_body.rotation.z = sin(_time * .8) * .012 + coil_wave * .10
+	_body.rotation.y = coil_wave * .30
+	_body.rotation.x = -attack_pose * .14
+	var strike := Vector3(0, attack_pose * .16, -attack_pose * (.30 if casting_special else .24))
+	var slither := Vector3(head_wave * .13, -absf(head_wave) * .045, 0)
+	_head.position = _head_base + slither + strike + Vector3(0, sin(_time * 1.3) * .010, sin(_time * .7) * .006)
+	_head.rotation.x = sin(_time * 1.15) * .045 + attack_pose * .32
+	_head.rotation.y = sin(_time * .55) * .020 + head_wave * .17
 	_head.rotation.z = sin(_time * .85 + 1.0) * .030
-	_mane.position = _mane_base + Vector3(0, sin(_time * .9 + .4) * .012, 0)
+	_mane.position = _mane_base + slither + strike + Vector3(0, sin(_time * .9 + .4) * .012, 0)
 	_mane.rotation.x = sin(_time * .75 + .6) * .030
-	_mane.rotation.z = sin(_time * .9) * .055
+	_mane.rotation.z = sin(_time * .9) * .055 + coil_wave * .18
 	_miasma.position.y = _miasma_base.y + sin(_time * .8) * .020
 	_miasma.rotation.y = _time * .11
 	_miasma.scale = Vector3.ONE * (1.0 + sin(_time * 1.1) * .015)
@@ -88,22 +107,9 @@ func _process(delta: float) -> void:
 		blossom.position.y = _blossom_base_y[i] + sin(_time * 1.6 + i * 1.3) * .030
 		blossom.rotation.y = _time * (.28 + i * .08) * (1.0 if i % 2 == 0 else -1.0)
 		blossom.rotation.z = sin(_time * 1.1 + i) * .07
-	_light.light_energy = .46 + sin(_time * 2.2) * .06 + _flare
+	_light.light_energy = .46 + sin(_time * 2.2) * .06 + _flare + absf(attack_pose) * .62
 
-func play_move(origin: Vector3) -> void:
-	if _move_tween and _move_tween.is_valid():
-		_move_tween.kill()
-	var direction := global_position - origin
-	if direction.length_squared() > .001:
-		_visual.rotation.y = atan2(-direction.x, -direction.z)
-	_visual.position = origin - global_position + Vector3(0, .04, 0)
-	var start := _visual.position
-	_move_tween = create_tween()
-	_move_tween.tween_method(func(t: float) -> void:
-		_visual.position = start.lerp(Vector3(0, .04, 0), t) + Vector3.UP * sin(t * PI) * .14
-	, 0.0, 1.0, .32)
-
-func play_spirit_pulse(target_position: Vector3) -> void:
+func play_special_effect(target_position: Vector3) -> float:
 	_flare = 1.0
 	var direction := target_position - global_position
 	if direction.length_squared() > .001:
@@ -113,7 +119,7 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 	if side.length_squared() < .01:
 		side = Vector3.RIGHT
 	side = side.normalized()
-	var mouth := _visual.to_global(Vector3(0, 1.50, -.34))
+	var mouth := basic_cast_origin()
 	var target := target_position + Vector3.UP * .46
 	# Venom motes arc from the maw before the cloud blooms.
 	for i in BOLT_COUNT:
@@ -161,6 +167,7 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 		IMPACT_SCALE,
 		"MiasmaImpact"
 	)
+	return CLOUD_DELAY
 
 func _bloom_cloud(target_position: Vector3) -> void:
 	var cloud := Node3D.new()

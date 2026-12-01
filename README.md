@@ -98,26 +98,24 @@ file. No external asset tools are required.
 - **R** restores the opening position, angle, and zoom.
 - **Left click** a unit from either team to select or inspect it. Click empty space or press **Esc** to clear selection.
 - During the active team's turn, **click a gold-ringed hex** to move the selected unit up to three hexes in one move. Gold rings mark every empty destination reachable within three steps; units cannot move through occupied hexes or off the field.
-- **Spirit Pulse / Attack** (Lantern), **Mirage Rush / Attack** (Kitsune), **Lotus Ward / Attack** (Lotus Guardian), or **Miasma Cloud / Attack** (Shadow Naga) enters targeting mode. Click a red-ringed enemy within three hexes to deal one damage. **Cancel Attack** exits targeting without spending the attack; **Esc** clears selection. Invalid targets spend no action.
+- **Basic** and **Special** enter targeting mode. Click a red-ringed enemy, or a cyan-ringed ally for Lotus Ward. Click the same button again to cancel, switch to the other action, or press **Esc** to clear the selection. Invalid targets spend no action.
 - **End Turn** hands local control to the other team, even if actions remain. Jade starts.
-- Defeating a team's last surviving unit ends the battle and displays the winner. Movement, attacks, selection, and turn changes stop. Choose **Restart Encounter** (or press Enter with the button focused) to restore the starting encounter, including all eight units at full health, Jade's first turn, and the opening camera.
+- Defeating a team's last surviving unit ends the battle and displays the winner. Choose **Restart Encounter** (or press Enter with the button focused) to restore both rosters at full health, Jade's first turn, and the opening camera.
 
 Each team fields a Lantern Spirit, a Celestial Kitsune, a Lotus Guardian, and a
-Shadow Naga across two starting ranks. Each has a team-colored base plus a team/name label and visible health. Every unit starts with **3 HP**; health persists between turns. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
+Shadow Naga across two starting ranks. Overhead badges show remaining health and identify Jade with a cyan diamond and Ember with an orange triangle. Every unit starts with **3 HP**; health persists between turns. A unit at zero health is removed and its hex becomes available. Selection adds a gold ground
 ring and overhead pointer, while the top-right panel names the selected unit.
 Only one unit is selected at a time; both teams can be inspected. Only the active
-team can act. Each unit can move once and attack once, in either order, per
-team turn. Selecting another unit does not reset those allowances. Ending the
+team can act. Each unit can move once and use either a basic attack or a special,
+in either order, per team turn. Selecting another unit does not reset those allowances. Ending the
 turn clears selection and refreshes only the incoming team's actions. The panel
 shows the turn, active team, and selected unit's remaining actions. Both teams
 are controlled locally; there is no AI or networking.
 
-`scenes/units/skirmish.tscn` holds the eight editable starting positions and team
-assignments. `scenes/units/lantern_spirit.tscn`,
-`scenes/units/celestial_kitsune.tscn`, `scenes/units/lotus_guardian.tscn`, and
-`scenes/units/shadow_naga.tscn` are the reusable units; their `team` and `unit_number` properties also update
-their bases and labels in the editor. Selection
-uses 3D collision picking on physics layer 2, with hex ground picking on layer 1.
+`scenes/units/skirmish.tscn` holds the shared roster. Register each new reusable
+unit scene there once. The encounter spawns one of each unit type on free hexes
+for both Jade and Ember. Selection uses 3D collision picking on physics layer 2,
+with hex ground picking on layer 1.
 
 Panning stays within 25.5 world units of the opening focus on each ground axis.
 The opening orthographic size is 55 units; zoom spans 14–82 units so you can
@@ -125,7 +123,7 @@ inspect the field closely or see the whole expanded landscape.
 Zoom and tilt are limited to keep the view usable and above the battlefield.
 Speeds, pan limits, and zoom limits are adjustable on `CameraRig` in the inspector;
 keyboard bindings live in Project Settings → Input Map. The small title and
-control legend appear only at runtime. Attacks use axial hex distance (at most three),
+control legend appear only at runtime. Actions use axial hex distance (at most three),
 including adjacent targets, and can pass over occupied hexes; no line-of-sight
 restriction is applied. The battle ends as soon as either team has no surviving units. Turn, victory, combat, and movement rules live in `scripts/unit_selection.gd`;
 pawns store their own action allowances in `scripts/placeholder_unit.gd`.
@@ -195,14 +193,14 @@ The encounter includes the Lantern Spirit from the unit sheet in
 pagoda roof, hanging hook, prayer seals, red tassel, streaming silks, and two flame
 wisps are native editable Godot meshes referenced from `scenes/units/lantern_visual.tscn`.
 The generated meshes and materials live in the shared external resource folders.
-The spirit hovers and sways, with gently flickering warm light. Jade and Ember
-retain their colored bases and labels; selection adds the gold ring and pointer.
-Spirit Pulse fires a small arcing firebolt and an expanding amber impact ring.
-The existing three HP, three-hex move/range, one-damage attack, and turn rules apply.
+The spirit sways at rest, rises and banks with trailing silk in motion, and leans
+into its attacks. **Ember Bolt** is its basic attack. **Spirit Pulse** fires a
+larger firebolt that deals one damage and pushes a surviving enemy one hex away
+when the destination is free.
 
 `lantern_spirit.tscn` inherits the shared pawn scene and replaces its visible body,
 head, pick shape, and label heights. `scripts/lantern_spirit.gd` extends the shared
-unit behavior with idle animation and the fire effect. To rebuild the visual mesh
+unit behavior with character motion and fire effects. To rebuild the visual mesh
 scene after editing its authoring source:
 
 ```sh
@@ -228,14 +226,11 @@ runtime mesh generation are needed.
 the project's Compatibility renderer. Attack effects share the projectile and ring
 helpers and named tuning in `scripts/combat_effects.gd`.
 
-Each team starts with one Kitsune in slot 02. It retains the shared three HP,
-three-hex movement and attack range, and one move plus one attack per turn. Movement
-turns the fox toward its destination and plays a short bounding hop. Its attack,
-**Mirage Rush**, sends three violet-blue fox silhouettes toward the selected enemy,
-followed by a sacred-light impact ring. The trio shares the saved
-`generated/meshes/kitsune_mirage_echo.res` silhouette and one material instead of
-cloning the full visual, and represents a single attack dealing one damage. The HUD displays the selected unit's ability name; the Lantern keeps
-Spirit Pulse. Effects clean themselves up even after a lethal hit.
+The Kitsune bounds with diagonal leg strides and crouches before releasing
+**Foxfire**, its basic attack. **Mirage Rush** fans the tails and sends three
+violet-blue fox silhouettes to mark an enemy. The next allied basic attack against
+that enemy deals one extra damage. The mark expires at the end of the turn.
+All three echoes share the saved `generated/meshes/kitsune_mirage_echo.res`.
 
 `celestial_kitsune.tscn` inherits the shared pawn scene with its own picking volume,
 label heights, and visual. `scripts/celestial_kitsune.gd` adds animation and effects;
@@ -258,21 +253,20 @@ No rebuild is needed to play.
 ## Lotus Guardian
 
 The Lotus Guardian follows the middle-right concept in `references/sw_concept_2.png`:
-a serene robed protector rising from a giant pink lotus on a lily pad and still pool.
+a serene robed protector rising from a giant pink lotus on a lily pad.
 Layered white, cyan, and teal robes flow from a gold sash, with wide draped sleeves,
 a lotus-crowned headdress, gold hairpins, long dark hair, and small blossoms drifting
-around her. The stone rim, lily pad, water ripples, layered petals, trailing sashes,
+around her. The lily pad, layered petals, trailing sashes,
 and floating flowers are native editable meshes referenced from
 `scenes/units/lotus_guardian_visual.tscn`; parts merge by material and each animated
 group stays a few saved meshes. The body breathes, the hair and ribbons sway, the
 blossoms orbit, and the guardian's light pulses. No imported textures or runtime mesh
 generation are needed.
 
-Each team starts with one Lotus Guardian in slot 03. It retains the shared three HP,
-three-hex movement and attack range, and one move plus one attack per turn. Its attack,
-**Lotus Ward**, sends glowing petals spiralling toward the selected enemy, then blooms
-a translucent teal ward dome with an opening ring of pink petals and a soft impact
-ring. The effect deals one damage and cleans itself up after a lethal hit.
+The Guardian glides with her lotus and raises a sleeve to fire **Petal Dart**, her
+basic attack. **Lotus Ward** raises both sleeves and sends petals to an ally or
+herself. The teal ward dome signals a shield that absorbs one damage and expires
+at the start of the Guardian's team's next turn.
 `materials/lotus_ward.gdshader` supplies the rim-lit dome in the project's
 Compatibility renderer.
 
@@ -294,20 +288,18 @@ The Shadow Naga follows the lower-left concept in `references/sw_concept_2.png`:
 a serpentine jungle spirit steeped in miasma. A deep indigo and violet scaled coil
 rises into an ivory-bellied dragon neck and horned head with glowing gold eyes, a
 swept purple mane, a gold collar and a crimson throat tassel. Pink lotus blossoms
-drift near the neck and over a mossy ring of paving stones, while translucent violet
+drift near the neck, while translucent violet
 miasma trails curl around the coil. All geometry is native editable meshes referenced
 from `scenes/units/shadow_naga_visual.tscn`; the body, head, mane, blossoms and miasma
 merge by material so each animated group stays a few saved meshes. The body breathes
 and sways, the head and mane move independently, the miasma drifts, the blossoms bob
 and the light pulses. No imported textures or runtime mesh generation are needed.
 
-Each team starts with one Shadow Naga in slot 04. It retains the shared three HP,
-three-hex movement and attack range, and one move plus one attack per turn. Its attack,
-**Miasma Cloud**, spits three venom motes toward the selected enemy, then blooms a low,
-churning green toxic cloud with rising spores, an impact ring and a green flash.
+The Naga slithers with a coil wave and strikes forward to release **Venom Fang**,
+its basic attack. **Miasma Cloud** spits three venom motes into a green cloud,
+dealing one damage to the selected enemy and to enemies on adjacent hexes.
 `materials/shadow_miasma.gdshader` supplies the animated translucent fog in the
-project's Compatibility renderer. The effect deals one damage and cleans itself up
-even after a lethal hit.
+project's Compatibility renderer.
 
 `shadow_naga.tscn` inherits the shared pawn scene with its own picking volume, label
 heights, and visual. `scripts/shadow_naga.gd` adds animation and the miasma effect;

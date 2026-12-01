@@ -29,10 +29,20 @@ var _inner_light: OmniLight3D
 func display_name() -> String:
 	return "%s Lantern %02d" % [team_name(), unit_number]
 
+func basic_attack_name() -> String:
+	return "Ember Bolt"
+
+func basic_attack_color() -> Color:
+	return SpiritPalette.LANTERN_FLAME
+
+func basic_cast_origin() -> Vector3:
+	return _body.to_global(PULSE_START)
+
 func _ready() -> void:
 	super._ready()
 	_time = unit_number * 1.7 + float(team) * 2.4
 	var visual := $LanternVisual as Node3D
+	motion_root = visual
 	_body = visual.get_node("FloatingBody") as Node3D
 	_tassel = _body.get_node("Tassel") as Node3D
 	_inner_light = _body.get_node("InnerLight") as OmniLight3D
@@ -43,23 +53,28 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_flare = move_toward(_flare, 0.0, delta * 3.0)
-	_body.position.y = sin(_time * 1.8) * .065
-	_body.rotation.z = sin(_time * 1.2) * .045
+	var charge := absf(attack_pose)
+	_body.position.y = sin(_time * 1.8) * .065 + move_weight * .18 + attack_pose * .15
+	_body.position.z = -attack_pose * (.34 if casting_special else .22)
+	_body.rotation.x = -.23 * move_weight + .24 * attack_pose
+	_body.rotation.z = sin(_time * 1.2) * .045 + sin(move_phase) * move_weight * .10
 	_body.rotation.y = sin(_time * .65) * .09
 	_tassel.rotation.z = sin(_time * 2.2) * .09
+	_tassel.rotation.x = move_weight * .44 - attack_pose * .26
 	for i in _wisps.size():
 		var wisp := _wisps[i]
 		wisp.position.y = WISP_BASE_HEIGHTS[i] + sin(_time * 2.8 + i * PI) * .10
 		wisp.rotation.y = _time * .5
 		_streamers[i].rotation.z = sin(_time * 1.9 + i) * .08
-	_inner_light.light_energy = .65 + sin(_time * 7.0) * .055 + _flare
+		_streamers[i].rotation.x = move_weight * .34 - attack_pose * .25
+	_inner_light.light_energy = .65 + sin(_time * 7.0) * .055 + _flare + charge * .75
 
-func play_spirit_pulse(target_position: Vector3) -> void:
+func play_special_effect(target_position: Vector3) -> float:
 	_flare = 1.5
 	# Effects live on the encounter so a lethal hit cannot delete their tweens.
 	CombatEffects.play_projectile(
 		get_parent(),
-		global_position + PULSE_START,
+		basic_cast_origin(),
 		target_position + PULSE_END,
 		SpiritPalette.LANTERN_FLAME,
 		PULSE_RADIUS,
@@ -83,3 +98,4 @@ func play_spirit_pulse(target_position: Vector3) -> void:
 		IMPACT_SCALE,
 		"LanternImpact"
 	)
+	return PULSE_FLIGHT_TIME

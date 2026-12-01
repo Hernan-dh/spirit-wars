@@ -1,203 +1,271 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_head_ear_left_ivory_pinna_material.tres" id="1_ibk84"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_left_ivory_pinna.res" id="2_40iwb"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_head_ear_left_rose_inner_ear_material.tres" id="3_jfbfo"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_left_rose_inner_ear.res" id="4_k703l"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_right_ivory_pinna.res" id="5_m66vo"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_right_rose_inner_ear.res" id="6_xxiea"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_sacred_amethyst_material.tres" id="7_bms6s"]
-[ext_resource type="SphereMesh" path="res://generated/meshes/kitsune_visual_fox_body_sacred_amethyst.res" id="8_jh43d"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_0_material.tres" id="9_iyn36"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_0.res" id="10_bkcna"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_1_material.tres" id="11_q2wmq"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_1.res" id="12_0o6jw"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_2_material.tres" id="13_k42su"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_2.res" id="14_t355e"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_3_material.tres" id="15_t5mwt"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_3.res" id="16_heqsk"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_4_material.tres" id="17_iql1o"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_4.res" id="18_7b16o"]
-[ext_resource type="Material" path="res://generated/materials/kitsune_visual_tails_tail_0_spirit_plume_material.tres" id="19_12poh"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_0_spirit_plume.res" id="20_mdvgb"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_0_combined_material_0.res" id="21_q87l5"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_1_spirit_plume.res" id="22_p5xr8"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_1_combined_material_0.res" id="23_aicf3"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_2_spirit_plume.res" id="24_ygiki"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_2_combined_material_0.res" id="25_qp2db"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_3_spirit_plume.res" id="26_7kv7c"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_3_combined_material_0.res" id="27_iwuf6"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_4_spirit_plume.res" id="28_62ped"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_4_combined_material_0.res" id="29_0286e"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_5_spirit_plume.res" id="30_44luy"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_5_combined_material_0.res" id="31_dd1xh"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_6_spirit_plume.res" id="32_c8lih"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_6_combined_material_0.res" id="33_saf0k"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_7_spirit_plume.res" id="34_hu5dk"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_7_combined_material_0.res" id="35_76cw3"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_8_spirit_plume.res" id="36_jf2gp"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_8_combined_material_0.res" id="37_qagvy"]
-[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_motes_combined_material_0.res" id="38_8mqks"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_head_ear_left_ivory_pinna_material.tres" id="1_q2wmq"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_left_ivory_pinna.res" id="2_0o6jw"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_head_ear_left_rose_inner_ear_material.tres" id="3_k42su"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_left_rose_inner_ear.res" id="4_t355e"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_right_ivory_pinna.res" id="5_t5mwt"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_head_ear_right_rose_inner_ear.res" id="6_heqsk"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_sacred_amethyst_material.tres" id="7_iql1o"]
+[ext_resource type="SphereMesh" path="res://generated/meshes/kitsune_visual_fox_body_sacred_amethyst.res" id="8_7b16o"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_0_material.tres" id="9_12poh"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_0.res" id="10_mdvgb"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_1_material.tres" id="11_q87l5"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_1.res" id="12_p5xr8"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_2_material.tres" id="13_aicf3"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_2.res" id="14_ygiki"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_3_material.tres" id="15_qp2db"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_3.res" id="16_7kv7c"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_fox_body_combined_material_4_material.tres" id="17_iwuf6"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_combined_material_4.res" id="18_62ped"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_rear_left_leg_combined_material_0.res" id="19_0286e"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_rear_left_leg_combined_material_1.res" id="20_44luy"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_left_leg_leg_geometry_gold_anklet.res" id="21_dd1xh"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_left_leg_combined_material_0.res" id="22_c8lih"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_left_leg_combined_material_1.res" id="23_saf0k"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_rear_right_leg_combined_material_0.res" id="24_hu5dk"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_rear_right_leg_combined_material_1.res" id="25_76cw3"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_right_leg_leg_geometry_gold_anklet.res" id="26_jf2gp"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_right_leg_combined_material_0.res" id="27_qagvy"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_fox_body_fore_right_leg_combined_material_1.res" id="28_8mqks"]
+[ext_resource type="Material" path="res://generated/materials/kitsune_visual_tails_tail_0_spirit_plume_material.tres" id="29_qf6ye"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_0_spirit_plume.res" id="30_tjupd"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_0_combined_material_0.res" id="31_1bl6f"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_1_spirit_plume.res" id="32_mvtlm"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_1_combined_material_0.res" id="33_wu7a2"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_2_spirit_plume.res" id="34_3wtdo"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_2_combined_material_0.res" id="35_eoina"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_3_spirit_plume.res" id="36_6jcgq"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_3_combined_material_0.res" id="37_mmfxe"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_4_spirit_plume.res" id="38_fwj2o"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_4_combined_material_0.res" id="39_ksgoa"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_5_spirit_plume.res" id="40_lkiog"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_5_combined_material_0.res" id="41_7w17d"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_6_spirit_plume.res" id="42_yfolc"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_6_combined_material_0.res" id="43_2r110"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_7_spirit_plume.res" id="44_rrx6t"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_7_combined_material_0.res" id="45_q2s6a"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_8_spirit_plume.res" id="46_ig21w"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_tails_tail_8_combined_material_0.res" id="47_x5p16"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/kitsune_visual_motes_combined_material_0.res" id="48_2g2kk"]
 
-[node name="KitsuneVisual" type="Node3D" unique_id=422173043]
+[node name="KitsuneVisual" type="Node3D" unique_id=1214916656]
 
-[node name="FoxBody" type="Node3D" parent="." unique_id=1722976915]
+[node name="FoxBody" type="Node3D" parent="." unique_id=1676174742]
 
-[node name="Head" type="Node3D" parent="FoxBody" unique_id=252901800]
+[node name="Head" type="Node3D" parent="FoxBody" unique_id=1386125017]
 
-[node name="EarLeft" type="Node3D" parent="FoxBody/Head" unique_id=31499743]
+[node name="EarLeft" type="Node3D" parent="FoxBody/Head" unique_id=1545152180]
 
-[node name="IvoryPinna" type="MeshInstance3D" parent="FoxBody/Head/EarLeft" unique_id=375891218]
-material_override = ExtResource("1_ibk84")
-mesh = ExtResource("2_40iwb")
+[node name="IvoryPinna" type="MeshInstance3D" parent="FoxBody/Head/EarLeft" unique_id=173689530]
+material_override = ExtResource("1_q2wmq")
+mesh = ExtResource("2_0o6jw")
 
-[node name="RoseInnerEar" type="MeshInstance3D" parent="FoxBody/Head/EarLeft" unique_id=120095936]
-material_override = ExtResource("3_jfbfo")
-mesh = ExtResource("4_k703l")
+[node name="RoseInnerEar" type="MeshInstance3D" parent="FoxBody/Head/EarLeft" unique_id=339753023]
+material_override = ExtResource("3_k42su")
+mesh = ExtResource("4_t355e")
 
-[node name="EarRight" type="Node3D" parent="FoxBody/Head" unique_id=1061934119]
+[node name="EarRight" type="Node3D" parent="FoxBody/Head" unique_id=545609088]
 
-[node name="IvoryPinna" type="MeshInstance3D" parent="FoxBody/Head/EarRight" unique_id=681964314]
-material_override = ExtResource("1_ibk84")
-mesh = ExtResource("5_m66vo")
+[node name="IvoryPinna" type="MeshInstance3D" parent="FoxBody/Head/EarRight" unique_id=256184831]
+material_override = ExtResource("1_q2wmq")
+mesh = ExtResource("5_t5mwt")
 
-[node name="RoseInnerEar" type="MeshInstance3D" parent="FoxBody/Head/EarRight" unique_id=1486838434]
-material_override = ExtResource("3_jfbfo")
-mesh = ExtResource("6_xxiea")
+[node name="RoseInnerEar" type="MeshInstance3D" parent="FoxBody/Head/EarRight" unique_id=1648832971]
+material_override = ExtResource("3_k42su")
+mesh = ExtResource("6_heqsk")
 
-[node name="SacredAmethyst" type="MeshInstance3D" parent="FoxBody" unique_id=543569233]
+[node name="SacredAmethyst" type="MeshInstance3D" parent="FoxBody" unique_id=2059983613]
 transform = Transform3D(0.065, 0, 0, 0, 0.09, 0, 0, 0, 0.022, 0, 1.18, -0.77)
-material_override = ExtResource("7_bms6s")
-mesh = ExtResource("8_jh43d")
+material_override = ExtResource("7_iql1o")
+mesh = ExtResource("8_7b16o")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody" unique_id=561291851]
-material_override = ExtResource("9_iyn36")
-mesh = ExtResource("10_bkcna")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody" unique_id=538057913]
+material_override = ExtResource("9_12poh")
+mesh = ExtResource("10_mdvgb")
 
-[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody" unique_id=1107976931]
-material_override = ExtResource("11_q2wmq")
-mesh = ExtResource("12_0o6jw")
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody" unique_id=701067387]
+material_override = ExtResource("11_q87l5")
+mesh = ExtResource("12_p5xr8")
 
-[node name="Combined_Material_2" type="MeshInstance3D" parent="FoxBody" unique_id=1075937411]
-material_override = ExtResource("13_k42su")
-mesh = ExtResource("14_t355e")
+[node name="Combined_Material_2" type="MeshInstance3D" parent="FoxBody" unique_id=1305191589]
+material_override = ExtResource("13_aicf3")
+mesh = ExtResource("14_ygiki")
 
-[node name="Combined_Material_3" type="MeshInstance3D" parent="FoxBody" unique_id=1876620960]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("16_heqsk")
+[node name="Combined_Material_3" type="MeshInstance3D" parent="FoxBody" unique_id=1740130155]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("16_7kv7c")
 
-[node name="Combined_Material_4" type="MeshInstance3D" parent="FoxBody" unique_id=896214775]
-material_override = ExtResource("17_iql1o")
-mesh = ExtResource("18_7b16o")
+[node name="Combined_Material_4" type="MeshInstance3D" parent="FoxBody" unique_id=1094452359]
+material_override = ExtResource("17_iwuf6")
+mesh = ExtResource("18_62ped")
 
-[node name="Tails" type="Node3D" parent="." unique_id=1731899712]
+[node name="RearLeftLeg" type="Node3D" parent="FoxBody" unique_id=793362213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0.99, 0.43)
 
-[node name="Tail0" type="Node3D" parent="Tails" unique_id=603384581]
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody/RearLeftLeg" unique_id=194614537]
+material_override = ExtResource("9_12poh")
+mesh = ExtResource("19_0286e")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody/RearLeftLeg" unique_id=364510601]
+material_override = ExtResource("17_iwuf6")
+mesh = ExtResource("20_44luy")
+
+[node name="ForeLeftLeg" type="Node3D" parent="FoxBody" unique_id=409263560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0.99, -0.43)
+
+[node name="LegGeometry" type="Node3D" parent="FoxBody/ForeLeftLeg" unique_id=2115578504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, -0.99, 0.43)
+
+[node name="GoldAnklet" type="MeshInstance3D" parent="FoxBody/ForeLeftLeg/LegGeometry" unique_id=2117295341]
+material_override = ExtResource("13_aicf3")
+mesh = ExtResource("21_dd1xh")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody/ForeLeftLeg" unique_id=1279497392]
+material_override = ExtResource("9_12poh")
+mesh = ExtResource("22_c8lih")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody/ForeLeftLeg" unique_id=179861306]
+material_override = ExtResource("17_iwuf6")
+mesh = ExtResource("23_saf0k")
+
+[node name="RearRightLeg" type="Node3D" parent="FoxBody" unique_id=1802128771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.99, 0.43)
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody/RearRightLeg" unique_id=2086604110]
+material_override = ExtResource("9_12poh")
+mesh = ExtResource("24_hu5dk")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody/RearRightLeg" unique_id=68724395]
+material_override = ExtResource("17_iwuf6")
+mesh = ExtResource("25_76cw3")
+
+[node name="ForeRightLeg" type="Node3D" parent="FoxBody" unique_id=1495363957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.99, -0.43)
+
+[node name="LegGeometry" type="Node3D" parent="FoxBody/ForeRightLeg" unique_id=1035593559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, -0.99, 0.43)
+
+[node name="GoldAnklet" type="MeshInstance3D" parent="FoxBody/ForeRightLeg/LegGeometry" unique_id=128656743]
+material_override = ExtResource("13_aicf3")
+mesh = ExtResource("26_jf2gp")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="FoxBody/ForeRightLeg" unique_id=1096499659]
+material_override = ExtResource("9_12poh")
+mesh = ExtResource("27_qagvy")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="FoxBody/ForeRightLeg" unique_id=206028075]
+material_override = ExtResource("17_iwuf6")
+mesh = ExtResource("28_8mqks")
+
+[node name="Tails" type="Node3D" parent="." unique_id=1248753634]
+
+[node name="Tail0" type="Node3D" parent="Tails" unique_id=1472800688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail0" unique_id=1983046922]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("20_mdvgb")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail0" unique_id=337819646]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("30_tjupd")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail0" unique_id=1257653705]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("21_q87l5")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail0" unique_id=178526567]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("31_1bl6f")
 
-[node name="Tail1" type="Node3D" parent="Tails" unique_id=502986761]
+[node name="Tail1" type="Node3D" parent="Tails" unique_id=1165658450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail1" unique_id=1701480783]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("22_p5xr8")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail1" unique_id=1012794376]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("32_mvtlm")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail1" unique_id=106870048]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("23_aicf3")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail1" unique_id=1436345644]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("33_wu7a2")
 
-[node name="Tail2" type="Node3D" parent="Tails" unique_id=1643113531]
+[node name="Tail2" type="Node3D" parent="Tails" unique_id=856112312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail2" unique_id=244230882]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("24_ygiki")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail2" unique_id=827535075]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("34_3wtdo")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail2" unique_id=38965872]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("25_qp2db")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail2" unique_id=1550192278]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("35_eoina")
 
-[node name="Tail3" type="Node3D" parent="Tails" unique_id=53543602]
+[node name="Tail3" type="Node3D" parent="Tails" unique_id=169284090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail3" unique_id=229296098]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("26_7kv7c")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail3" unique_id=878534233]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("36_6jcgq")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail3" unique_id=1947158700]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("27_iwuf6")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail3" unique_id=1591362263]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("37_mmfxe")
 
-[node name="Tail4" type="Node3D" parent="Tails" unique_id=2007792819]
+[node name="Tail4" type="Node3D" parent="Tails" unique_id=1354538509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail4" unique_id=2068346247]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("28_62ped")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail4" unique_id=1987843906]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("38_fwj2o")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail4" unique_id=1955906871]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("29_0286e")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail4" unique_id=2127406577]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("39_ksgoa")
 
-[node name="Tail5" type="Node3D" parent="Tails" unique_id=637832483]
+[node name="Tail5" type="Node3D" parent="Tails" unique_id=1276517817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail5" unique_id=725766857]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("30_44luy")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail5" unique_id=390949437]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("40_lkiog")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail5" unique_id=29981059]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("31_dd1xh")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail5" unique_id=127374956]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("41_7w17d")
 
-[node name="Tail6" type="Node3D" parent="Tails" unique_id=1478757009]
+[node name="Tail6" type="Node3D" parent="Tails" unique_id=192172546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail6" unique_id=618088841]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("32_c8lih")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail6" unique_id=6734415]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("42_yfolc")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail6" unique_id=657438218]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("33_saf0k")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail6" unique_id=1323671054]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("43_2r110")
 
-[node name="Tail7" type="Node3D" parent="Tails" unique_id=1075400121]
+[node name="Tail7" type="Node3D" parent="Tails" unique_id=1379632692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail7" unique_id=607582227]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("34_hu5dk")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail7" unique_id=1065385427]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("44_rrx6t")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail7" unique_id=1767290399]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("35_76cw3")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail7" unique_id=808739971]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("45_q2s6a")
 
-[node name="Tail8" type="Node3D" parent="Tails" unique_id=630603382]
+[node name="Tail8" type="Node3D" parent="Tails" unique_id=602125498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.51)
 
-[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail8" unique_id=1880938256]
-material_override = ExtResource("19_12poh")
-mesh = ExtResource("36_jf2gp")
+[node name="SpiritPlume" type="MeshInstance3D" parent="Tails/Tail8" unique_id=1666536305]
+material_override = ExtResource("29_qf6ye")
+mesh = ExtResource("46_ig21w")
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail8" unique_id=1020302925]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("37_qagvy")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Tails/Tail8" unique_id=340011588]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("47_x5p16")
 
-[node name="Motes" type="Node3D" parent="." unique_id=888493492]
+[node name="Motes" type="Node3D" parent="." unique_id=1448609124]
 
-[node name="Combined_Material_0" type="MeshInstance3D" parent="Motes" unique_id=2016953596]
-material_override = ExtResource("15_t5mwt")
-mesh = ExtResource("38_8mqks")
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Motes" unique_id=642672234]
+material_override = ExtResource("15_qp2db")
+mesh = ExtResource("48_2g2kk")
 
-[node name="SpiritLight" type="OmniLight3D" parent="." unique_id=1769275207]
+[node name="SpiritLight" type="OmniLight3D" parent="." unique_id=971703849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.7)
 light_color = Color(0.69411767, 0.5254902, 1, 1)
 light_energy = 0.35

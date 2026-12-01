@@ -5,10 +5,17 @@ signal state_changed
 
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
+const CombatEffects = preload("res://scripts/combat_effects.gd")
 
 const MOVE_RANGE := 3
 const ATTACK_RANGE := 3
 const ATTACK_DAMAGE := 1
+const FORMATION_SPACING := 4.88
+const FRONT_RANK_OFFSET := 4.95
+const BACK_RANK_GAP := 1.41
+const MARK_BONUS := 1
+
+enum Action { NONE, BASIC, SPECIAL }
 
 const NO_WINNER := -1
 const GROUND_LAYER := 1
@@ -22,6 +29,7 @@ const HIGHLIGHT_RING_SEGMENTS := 6
 const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 
 @export_node_path("Node3D") var battlefield_path: NodePath = ^"../BattlefieldGrid"
+@export var roster: Array[PackedScene]
 
 var selected_unit: PlaceholderUnit
 var active_team: PlaceholderUnit.Team = PlaceholderUnit.Team.JADE
@@ -34,8 +42,11 @@ var _highlights: Dictionary[Vector2i, MeshInstance3D] = {}
 var _highlight_mesh: TorusMesh
 var _highlight_move_material: StandardMaterial3D
 var _highlight_target_material: StandardMaterial3D
+var _highlight_ally_material: StandardMaterial3D
 var _pending_clicks: Array[Vector2] = []
-var targeting_attack := false
+var _badge_view_height := 0.0
+var targeting: Action = Action.NONE
+var animating := false
 var battle_over := false
 # NO_WINNER represents no winner (including an empty encounter).
 var winner := NO_WINNER
@@ -58,35 +69,62 @@ func _ready() -> void:
 	if tiles.is_empty():
 		push_error("SkirmishController found no hex tiles under %s." % battlefield_path)
 		return
-	var claimed_cells: Dictionary[Vector2i, PlaceholderUnit] = {}
-	for child in get_children():
-		if child is PlaceholderUnit:
-			var unit := child as PlaceholderUnit
-			units.append(unit)
-			var closest := _nearest_free_cell(unit, claimed_cells)
-			claimed_cells[closest] = unit
-			unit_tiles[unit] = closest
-			unit.global_position = tile_position(closest)
-			unit.reset_actions()
+	_spawn_roster(battlefield.global_position + Vector3.BACK * HexGrid.CENTER_Z)
+	_fit_team_badges()
 	_check_battle_result()
 	if not battle_over:
 		_refresh()
 
-func _nearest_free_cell(unit: PlaceholderUnit, claimed: Dictionary[Vector2i, PlaceholderUnit]) -> Vector2i:
-	var candidates: Array[Vector2i] = []
-	for cell: Vector2i in tiles:
-		candidates.append(cell)
-	candidates.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return unit.global_position.distance_squared_to(tile_position(a)) < unit.global_position.distance_squared_to(tile_position(b))
+func _spawn_roster(center: Vector3) -> void:
+	var seen: Dictionary[Script, bool] = {}
+	var slot := 0
+	for scene in roster:
+		if scene == null:
+			continue
+		var node := scene.instantiate()
+		var jade := node as PlaceholderUnit
+		if jade == null:
+			node.free()
+			push_error("Roster entries must be unit scenes: %s." % scene.resource_path)
+			continue
+		var unit_type := jade.get_script() as Script
+		if seen.has(unit_type):
+			jade.free()
+			continue
+		var jade_cells := _deployment_cells(center, slot, 1.0)
+		var ember_cells := _deployment_cells(center, slot, -1.0)
+		if jade_cells.is_empty() or ember_cells.is_empty():
+			jade.free()
+			push_error("The battlefield does not have a free deployment hex for both teams.")
+			break
+		seen[unit_type] = true
+		_deploy(jade, PlaceholderUnit.Team.JADE, slot, jade_cells[0])
+		_deploy(scene.instantiate() as PlaceholderUnit, PlaceholderUnit.Team.EMBER, slot, ember_cells[0])
+		slot += 1
+
+func _deployment_cells(center: Vector3, slot: int, side: float) -> Array[Vector2i]:
+	var offset_x := (float(slot % 2) - .5) * FORMATION_SPACING
+	var rank := floori(slot * .5)
+	var offset_z := FRONT_RANK_OFFSET + float(1 - rank) * BACK_RANK_GAP
+	var desired := center + Vector3(offset_x * side, 0, offset_z * side)
+	var cells: Array[Vector2i] = []
+	var occupied := unit_tiles.values()
+	for cell in tiles:
+		if (tile_position(cell).z - center.z) * side > 0.0 and cell not in occupied:
+			cells.append(cell)
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return tile_position(a).distance_squared_to(desired) < tile_position(b).distance_squared_to(desired)
 	)
-	var nearest := candidates[0]
-	if not claimed.has(nearest):
-		return nearest
-	push_error("Unit %s starts on the same hex as %s; using the next free tile." % [unit.display_name(), claimed[nearest].display_name()])
-	for cell in candidates:
-		if not claimed.has(cell):
-			return cell
-	return nearest
+	return cells
+
+func _deploy(unit: PlaceholderUnit, team: PlaceholderUnit.Team, slot: int, cell: Vector2i) -> void:
+	unit.team = team
+	unit.unit_number = slot + 1
+	unit.name = "%s%02d" % [PlaceholderUnit.name_for(team), slot + 1]
+	unit.position = to_local(tile_position(cell))
+	units.append(unit)
+	unit_tiles[unit] = cell
+	add_child(unit)
 
 func _build_highlight_resources() -> void:
 	_highlight_mesh = TorusMesh.new()
@@ -96,6 +134,7 @@ func _build_highlight_resources() -> void:
 	_highlight_mesh.ring_segments = HIGHLIGHT_RING_SEGMENTS
 	_highlight_move_material = _highlight_material(SpiritPalette.HIGHLIGHT_MOVE, "MoveHighlight")
 	_highlight_target_material = _highlight_material(SpiritPalette.HIGHLIGHT_TARGET, "TargetHighlight")
+	_highlight_ally_material = _highlight_material(SpiritPalette.LOTUS_WARD, "AllyHighlight")
 
 func _highlight_material(color: Color, title: String) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -118,7 +157,7 @@ func active_team_name() -> String:
 	return PlaceholderUnit.name_for(active_team)
 
 func can_act(unit: PlaceholderUnit) -> bool:
-	return not battle_over and is_instance_valid(unit) and unit in units and unit.health > 0 and unit.team == active_team
+	return not battle_over and not animating and is_instance_valid(unit) and unit in units and unit.health > 0 and unit.team == active_team
 
 func result_text() -> String:
 	if winner == NO_WINNER:
@@ -140,7 +179,7 @@ func _check_battle_result() -> void:
 		return
 	battle_over = true
 	winner = PlaceholderUnit.Team.JADE if jade_alive else (PlaceholderUnit.Team.EMBER if ember_alive else NO_WINNER)
-	targeting_attack = false
+	targeting = Action.NONE
 	_pending_clicks.clear()
 	if is_instance_valid(selected_unit):
 		selected_unit.set_selected(false)
@@ -158,54 +197,149 @@ func restart_encounter() -> void:
 		feedback = "Could not restart the encounter. Please try again."
 		state_changed.emit()
 
-func can_use_ability(unit: PlaceholderUnit) -> bool:
-	return can_act(unit) and not unit.ability_used
+func can_use_action(unit: PlaceholderUnit) -> bool:
+	return can_act(unit) and not unit.action_used
 
 func hex_distance(a: Vector2i, b: Vector2i) -> int:
 	return HexGrid.distance(a, b)
 
-func available_targets(unit: PlaceholderUnit) -> Array[PlaceholderUnit]:
+func targets_ally(unit: PlaceholderUnit, action: Action) -> bool:
+	return action == Action.SPECIAL and unit.special_kind() == PlaceholderUnit.Special.WARD
+
+func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> Array[PlaceholderUnit]:
 	var result: Array[PlaceholderUnit] = []
-	if not can_use_ability(unit):
+	if not can_use_action(unit) or action == Action.NONE:
 		return result
+	var ally := targets_ally(unit, action)
+	var mark := action == Action.SPECIAL and unit.special_kind() == PlaceholderUnit.Special.MARK
 	for target in units:
-		if target.team != unit.team and target.health > 0 and hex_distance(unit_tiles[unit], unit_tiles[target]) <= ATTACK_RANGE:
+		if (target.team == unit.team) != ally or target.health <= 0:
+			continue
+		if (ally and target.warded) or (mark and target.marked):
+			continue
+		if hex_distance(unit_tiles[unit], unit_tiles[target]) <= ATTACK_RANGE:
 			result.append(target)
 	return result
 
 func try_attack(unit: PlaceholderUnit, target: PlaceholderUnit) -> bool:
-	if battle_over:
+	return try_action(unit, target, Action.BASIC)
+
+func try_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) -> bool:
+	if not can_use_action(unit):
 		return false
-	if not target in available_targets(unit):
-		feedback = "Choose an enemy within %d hexes with an unused attack." % ATTACK_RANGE
+	if target not in available_targets(unit, action):
+		feedback = "Choose a highlighted %s within %d hexes." % [
+			"ally" if targets_ally(unit, action) else "enemy", ATTACK_RANGE]
 		state_changed.emit()
 		return false
-	unit.ability_used = true
-	unit.play_spirit_pulse(target.global_position)
-	target.take_damage(ATTACK_DAMAGE)
-	feedback = "%s hit %s for %d damage." % [unit.display_name(), target.display_name(), ATTACK_DAMAGE]
+	unit.action_used = true
+	feedback = "%s is attacking." % unit.display_name() if action == Action.BASIC else "%s is using %s." % [unit.display_name(), unit.ability_name()]
+	_begin_animation()
+	_resolve_action(unit, target, action)
+	return true
+
+func _resolve_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) -> void:
+	var special := action == Action.SPECIAL
+	await unit.play_attack(target.global_position, special)
+	if special:
+		await _resolve_special(unit, target)
+	else:
+		var bonus := MARK_BONUS if target.marked else 0
+		target.marked = false
+		var damage := _damage_unit(target, ATTACK_DAMAGE + bonus)
+		feedback = "%s: %s." % [unit.basic_attack_name(), damage]
+	_finish_animation()
+
+func _resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> void:
+	match unit.special_kind():
+		PlaceholderUnit.Special.KNOCKBACK:
+			var damage := _damage_unit(target, ATTACK_DAMAGE)
+			feedback = "%s: %s." % [unit.ability_name(), damage]
+			if target.health > 0:
+				var cell := _knockback_cell(unit_tiles[unit], unit_tiles[target])
+				if tiles.has(cell) and cell not in unit_tiles.values():
+					unit_tiles[target] = cell
+					await target.play_move(PackedVector3Array([tile_position(cell)]))
+					feedback += " Pushed back one hex."
+				else:
+					feedback += " Knockback blocked."
+		PlaceholderUnit.Special.MARK:
+			target.marked = true
+			feedback = "%s marked. The next allied basic attack this turn deals +%d damage." % [target.display_name(), MARK_BONUS]
+		PlaceholderUnit.Special.WARD:
+			target.warded = true
+			feedback = "%s is warded against 1 damage." % target.display_name()
+		PlaceholderUnit.Special.SPLASH:
+			var hits: PackedStringArray = []
+			for victim in _splash_targets(target):
+				if victim != target:
+					CombatEffects.play_impact_ring(self, victim.global_position, SpiritPalette.MIASMA)
+				hits.append(_damage_unit(victim, ATTACK_DAMAGE))
+			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
+
+func _splash_targets(target: PlaceholderUnit) -> Array[PlaceholderUnit]:
+	var result: Array[PlaceholderUnit] = []
+	var center := unit_tiles[target]
+	for unit in units:
+		if unit.team == target.team and hex_distance(center, unit_tiles[unit]) <= 1:
+			result.append(unit)
+	return result
+
+func _knockback_cell(origin: Vector2i, destination: Vector2i) -> Vector2i:
+	var direction := tile_position(destination) - tile_position(origin)
+	var facing := Vector2(direction.x, direction.z).normalized()
+	var best_dot := -INF
+	var best_cell := destination
+	for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
+		var candidate := Vector2(offset.x + offset.y * .5, offset.y * sqrt(3.0) * .5)
+		var alignment := candidate.dot(facing)
+		if alignment > best_dot:
+			best_dot = alignment
+			best_cell = destination + offset
+	return best_cell
+
+func _damage_unit(target: PlaceholderUnit, damage: int) -> String:
+	var warded := target.warded
+	var dealt := target.take_damage(damage)
+	var description := "%s took %d damage" % [target.display_name(), dealt]
+	if warded:
+		description += " (ward absorbed 1)"
 	if target.health == 0:
-		feedback += " Defeated!"
+		description += " and was defeated"
 		units.erase(target)
 		unit_tiles.erase(target)
 		if selected_unit == target:
 			target.set_selected(false)
 			selected_unit = null
 		target.queue_free()
-	targeting_attack = false
+	return description
+
+func _begin_animation() -> void:
+	animating = true
+	targeting = Action.NONE
+	_pending_clicks.clear()
+	_refresh()
+
+func _finish_animation() -> void:
+	animating = false
 	_check_battle_result()
 	if not battle_over:
 		_refresh()
-	return true
 
 func available_moves(unit: PlaceholderUnit) -> Array[Vector2i]:
-	var result: Array[Vector2i] = []
+	var routes := _move_routes(unit)
+	routes.erase(unit_tiles.get(unit, Vector2i.ZERO))
+	return routes.keys()
+
+func _move_routes(unit: PlaceholderUnit) -> Dictionary[Vector2i, Vector2i]:
+	var previous: Dictionary[Vector2i, Vector2i] = {}
 	if not can_act(unit) or unit.has_moved:
-		return result
+		return previous
 	# Breadth-first search counts the shortest walk around occupied hexes.
 	var origin := unit_tiles[unit]
 	var frontier: Array[Vector2i] = [origin]
 	var distances: Dictionary[Vector2i, int] = {origin: 0}
+	previous[origin] = origin
 	var occupied := unit_tiles.values()
 	var index := 0
 	while index < frontier.size():
@@ -219,16 +353,18 @@ func available_moves(unit: PlaceholderUnit) -> Array[Vector2i]:
 				continue
 			distances[cell] = distances[current] + 1
 			frontier.append(cell)
-			result.append(cell)
-	return result
+			previous[cell] = current
+	return previous
 
 func tile_position(cell: Vector2i) -> Vector3:
 	return HexGrid.tile_position(tiles[cell])
 
 func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
-	if battle_over:
+	if battle_over or animating:
 		return false
-	if not cell in available_moves(unit):
+	var routes := _move_routes(unit)
+	var origin: Vector2i = unit_tiles.get(unit, Vector2i.ZERO)
+	if not routes.has(cell) or cell == origin:
 		if not can_act(unit):
 			feedback = "Select a %s unit to act." % active_team_name()
 		elif unit.has_moved:
@@ -237,44 +373,71 @@ func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
 			feedback = "Choose a highlighted hex within %d steps." % MOVE_RANGE
 		state_changed.emit()
 		return false
-	var origin := unit.global_position
+	var route := PackedVector3Array()
+	var step := cell
+	while step != origin:
+		route.append(tile_position(step))
+		step = routes[step]
+	route.reverse()
 	unit_tiles[unit] = cell
-	unit.global_position = tile_position(cell)
-	unit.play_move(origin)
 	unit.has_moved = true
+	feedback = "%s is moving." % unit.display_name()
+	_begin_animation()
+	_animate_move(unit, route)
+	return true
+
+func _animate_move(unit: PlaceholderUnit, route: PackedVector3Array) -> void:
+	await unit.play_move(route)
 	feedback = "%s moved." % unit.display_name()
+	_finish_animation()
+
+func aim_selected_action(action: Action) -> bool:
+	if not can_use_action(selected_unit) or action == Action.NONE:
+		return false
+	targeting = Action.NONE if targeting == action else action
+	if targeting != Action.NONE:
+		var ally := targets_ally(selected_unit, action)
+		feedback = "Click a cyan-ringed ally (including self)." if ally else "Click a red-ringed enemy."
+		if available_targets(selected_unit, action).is_empty():
+			feedback = "No valid targets within %d hexes. Cancel to move." % ATTACK_RANGE
+	else:
+		feedback = "Targeting cancelled. Choose a move or action."
 	_refresh()
 	return true
 
-func use_selected_ability() -> bool:
-	if not can_use_ability(selected_unit):
-		return false
-	targeting_attack = not targeting_attack
-	if targeting_attack:
-		feedback = "Click a red-ringed enemy to deal %d damage." % ATTACK_DAMAGE
-		if available_targets(selected_unit).is_empty():
-			feedback = "No enemies within %d hexes. Cancel to move." % ATTACK_RANGE
-	else:
-		feedback = "Attack cancelled. Click a gold-ringed hex to move."
-	_refresh()
-	return true
+func action_description(unit: PlaceholderUnit, action: Action) -> String:
+	var range_note := " Range: %d hexes." % ATTACK_RANGE
+	if action == Action.BASIC:
+		return "Deal %d damage to one enemy." % ATTACK_DAMAGE + range_note
+	match unit.special_kind():
+		PlaceholderUnit.Special.KNOCKBACK:
+			return "Deal 1 damage and push the enemy one hex if clear." + range_note
+		PlaceholderUnit.Special.MARK:
+			return "Mark an enemy for +%d damage on the next allied basic attack this turn." % MARK_BONUS + range_note
+		PlaceholderUnit.Special.WARD:
+			return "Shield an ally from 1 damage until your next turn." + range_note
+		PlaceholderUnit.Special.SPLASH:
+			return "Deal 1 damage to an enemy and adjacent enemies." + range_note
+	return ""
 
 func end_turn() -> void:
-	if battle_over:
+	if battle_over or animating:
 		return
 	# Discard clicks queued before the handoff so they cannot act for the new team.
 	_pending_clicks.clear()
 	active_team = PlaceholderUnit.other_team(active_team)
 	turn_number += 1
 	for unit in units:
+		unit.marked = false
 		if unit.team == active_team:
 			unit.reset_actions()
+			unit.warded = false
 	select_unit(null)
 	feedback = "%s's turn. Select a unit." % active_team_name()
 	_refresh()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if battle_over:
+	if battle_over or animating:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_pending_clicks.append(event.position)
@@ -285,8 +448,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _physics_process(_delta: float) -> void:
+	_fit_team_badges()
 	# A lethal attack may clear the queue during this loop.
-	while not _pending_clicks.is_empty() and not battle_over:
+	while not _pending_clicks.is_empty() and not battle_over and not animating:
 		var screen_position: Vector2 = _pending_clicks.pop_front()
 		var camera := get_viewport().get_camera_3d()
 		if camera == null:
@@ -296,11 +460,11 @@ func _physics_process(_delta: float) -> void:
 		var query := PhysicsRayQueryParameters3D.create(origin, end, PICK_MASK)
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		var collider := hit.get("collider") as Node
-		if targeting_attack:
+		if targeting != Action.NONE:
 			if collider is PlaceholderUnit:
-				try_attack(selected_unit, collider)
+				try_action(selected_unit, collider, targeting)
 			else:
-				feedback = "Click a red-ringed enemy, or cancel the attack."
+				feedback = "Click a highlighted unit, or press Escape to clear targeting."
 				state_changed.emit()
 		elif collider is PlaceholderUnit:
 			select_unit(collider)
@@ -310,10 +474,18 @@ func _physics_process(_delta: float) -> void:
 			select_unit(null)
 	_pending_clicks.clear()
 
-func select_unit(unit: PlaceholderUnit) -> void:
-	if battle_over:
+func _fit_team_badges() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or is_equal_approx(camera.size, _badge_view_height):
 		return
-	targeting_attack = false
+	_badge_view_height = camera.size
+	for unit in units:
+		unit.fit_badge(_badge_view_height)
+
+func select_unit(unit: PlaceholderUnit) -> void:
+	if battle_over or animating:
+		return
+	targeting = Action.NONE
 	if is_instance_valid(unit) and (not unit in units or unit.health <= 0):
 		unit = null
 	if selected_unit == unit:
@@ -328,10 +500,10 @@ func select_unit(unit: PlaceholderUnit) -> void:
 	if unit != null:
 		if not can_act(unit):
 			feedback = "This unit is waiting for its team's turn."
-		elif unit.has_moved and unit.ability_used:
+		elif unit.has_moved and unit.action_used:
 			feedback = "All actions used. Select another unit or end turn."
 		elif unit.has_moved:
-			feedback = "Move used. %s attack is still available." % unit.ability_name()
+			feedback = "Move used. Choose a basic attack or a special."
 		elif available_moves(unit).is_empty():
 			feedback = "No reachable empty hexes to move to."
 		else:
@@ -341,12 +513,14 @@ func select_unit(unit: PlaceholderUnit) -> void:
 func _refresh() -> void:
 	var moves := available_moves(selected_unit)
 	var target_cells: Array[Vector2i] = []
-	if targeting_attack:
-		for target in available_targets(selected_unit):
+	if targeting != Action.NONE:
+		for target in available_targets(selected_unit, targeting):
 			target_cells.append(unit_tiles[target])
-	var highlight_material := _highlight_target_material if targeting_attack else _highlight_move_material
+	var highlight_material := _highlight_move_material
+	if targeting != Action.NONE:
+		highlight_material = _highlight_ally_material if targets_ally(selected_unit, targeting) else _highlight_target_material
 	for cell: Vector2i in _highlights:
 		var marker := _highlights[cell]
-		marker.visible = cell in target_cells if targeting_attack else cell in moves
+		marker.visible = cell in target_cells if targeting != Action.NONE else cell in moves
 		marker.material_override = highlight_material
 	state_changed.emit()

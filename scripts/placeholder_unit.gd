@@ -5,13 +5,19 @@ extends StaticBody3D
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 
-const PULSE_START_HEIGHT := 1.0
-const PULSE_END_HEIGHT := 1.0
+const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
+enum Special { KNOCKBACK, MARK, WARD, SPLASH }
+
 const MAX_HEALTH := 3
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS
+const TEAM_SIGILS := ["◆", "▲"]
+const BADGE_PIXEL_RATIO := .00070
+const MOVE_STEP_TIME := .23
+const WINDUP_TIME := .15
+const RELEASE_TIME := .10
 
 var _team_material: StandardMaterial3D
 var _team_material_team := -1
@@ -42,8 +48,23 @@ static func other_team(value: Team) -> Team:
 
 var selected := false
 var has_moved := false
-var ability_used := false
+var action_used := false
 var health := MAX_HEALTH
+var warded := false:
+	set(value):
+		warded = value
+		_update_health()
+var marked := false:
+	set(value):
+		marked = value
+		_update_health()
+
+# The board moves the pawn along valid cells; each character poses its own rig.
+var motion_root: Node3D
+var move_phase := 0.0
+var move_weight := 0.0
+var attack_pose := 0.0
+var casting_special := false
 
 func _ready() -> void:
 	_update_identity()
@@ -61,16 +82,66 @@ func display_name() -> String:
 func ability_name() -> String:
 	return "Spirit Pulse"
 
-func play_move(_origin: Vector3) -> void:
-	pass
+func basic_attack_name() -> String:
+	return "Spirit Bolt"
+
+func basic_attack_color() -> Color:
+	return team_color()
+
+func special_kind() -> Special:
+	return Special.KNOCKBACK
+
+func play_move(route: PackedVector3Array) -> void:
+	var travel := create_tween()
+	var origin := global_position
+	for destination in route:
+		travel.tween_callback(_face.bind(destination - origin))
+		travel.tween_method(_move_step.bind(origin, destination), 0.0, 1.0, MOVE_STEP_TIME)
+		origin = destination
+	await travel.finished
+	move_weight = 0.0
+	move_phase = 0.0
+
+func _move_step(progress: float, origin: Vector3, destination: Vector3) -> void:
+	global_position = origin.lerp(destination, progress)
+	move_phase = progress * TAU
+	move_weight = sin(progress * PI)
+
+func play_attack(target_position: Vector3, special: bool) -> void:
+	_face(target_position - global_position)
+	casting_special = special
+	var strike := create_tween()
+	strike.tween_property(self, "attack_pose", -1.0, WINDUP_TIME).set_trans(Tween.TRANS_SINE)
+	strike.tween_property(self, "attack_pose", 1.0, RELEASE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await strike.finished
+	var impact_delay := play_special_effect(target_position) if special else _play_basic_effect(target_position)
+	var recover := create_tween()
+	recover.tween_property(self, "attack_pose", 0.0, impact_delay).set_trans(Tween.TRANS_SINE)
+	await recover.finished
+	casting_special = false
+
+func _face(direction: Vector3) -> void:
+	if motion_root != null and Vector2(direction.x, direction.z).length_squared() > .001:
+		motion_root.rotation.y = atan2(-direction.x, -direction.z)
 
 func _update_identity() -> void:
 	var material := _material_for_team(team)
 	$Body.material_override = material
-	$TeamBase.material_override = material
-	$Badge.text = display_name().to_upper()
 	$Badge.modulate = team_color()
-	$Health.text = "%d / %d HP" % [health, MAX_HEALTH]
+	_update_health()
+
+func fit_badge(view_height: float) -> void:
+	$Badge.pixel_size = view_height * BADGE_PIXEL_RATIO
+
+func _update_health() -> void:
+	if not is_node_ready():
+		return
+	var status := ""
+	if warded:
+		status += " W"
+	if marked:
+		status += " M"
+	$Badge.text = "%s %d%s" % [TEAM_SIGILS[team], health, status]
 
 func _material_for_team(value: Team) -> StandardMaterial3D:
 	if _team_material == null or _team_material_team != value:
@@ -84,12 +155,17 @@ func _material_for_team(value: Team) -> StandardMaterial3D:
 		_team_material_team = value
 	return _team_material
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int) -> int:
+	if warded and amount > 0:
+		warded = false
+		amount -= 1
+	var previous_health := health
 	health = maxi(0, health - maxi(0, amount))
-	$Health.text = "%d / %d HP" % [health, MAX_HEALTH]
+	_update_health()
 	if health == 0:
 		collision_layer = 0
 		hide()
+	return previous_health - health
 
 func set_selected(value: bool) -> void:
 	selected = value
@@ -98,10 +174,20 @@ func set_selected(value: bool) -> void:
 
 func reset_actions() -> void:
 	has_moved = false
-	ability_used = false
+	action_used = false
 
-func play_spirit_pulse(target_position: Vector3) -> void:
-	var start := global_position + Vector3.UP * PULSE_START_HEIGHT
-	var end := target_position + Vector3.UP * PULSE_END_HEIGHT
-	CombatEffects.play_projectile(get_parent(), start, end, team_color())
-	CombatEffects.play_impact_ring(get_parent(), target_position, team_color())
+func _play_basic_effect(target_position: Vector3) -> float:
+	var start := basic_cast_origin()
+	var end := target_position + Vector3.UP * BASIC_IMPACT_HEIGHT
+	var color := basic_attack_color()
+	const FLIGHT_TIME := .20
+	CombatEffects.play_projectile(get_parent(), start, end, color, .10, .26, FLIGHT_TIME, .08, 0.0, "BasicAttackBolt")
+	CombatEffects.play_impact_ring(get_parent(), target_position, color, .22, .27,
+		CombatEffects.IMPACT_RINGS, CombatEffects.IMPACT_RING_SEGMENTS, .08, FLIGHT_TIME, .25, Vector3(2, 1, 2), "BasicAttackHit")
+	return FLIGHT_TIME
+
+func basic_cast_origin() -> Vector3:
+	return global_position + Vector3.UP * BASIC_IMPACT_HEIGHT
+
+func play_special_effect(target_position: Vector3) -> float:
+	return _play_basic_effect(target_position)

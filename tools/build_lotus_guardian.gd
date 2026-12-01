@@ -19,7 +19,6 @@ var petal_light_mat: StandardMaterial3D
 var petal_deep_mat: StandardMaterial3D
 var pad: StandardMaterial3D
 var pad_light: StandardMaterial3D
-var water: StandardMaterial3D
 var glow: StandardMaterial3D
 var ink: StandardMaterial3D
 var lip: StandardMaterial3D
@@ -223,22 +222,13 @@ func _initialize() -> void:
 	petal_deep_mat = cull_disabled(material("d95594", .08))
 	pad = cull_disabled(material("3f8f5e", .02))
 	pad_light = material("7bc788", .05)
-	water = material("54b8c7", .22, .05)
 	glow = material("d9fff7", .9)
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ink = material("161a2c", .01)
 	lip = material("c45d78", .04)
 
-	# --- Sacred lotus base: stone rim, water, lily pad and bloom -----------
-	var base := node(visual, "LotusBase")
-	lathe(base, "StonePlinth", [Vector2(.49, .00), Vector2(.53, .045), Vector2(.51, .082), Vector2(.43, .096)], cull_disabled(material("4b5c5d", .01)), 30)
-	for i in 12:
-		var angle := TAU * i / 12.0 + .15
-		var stone := oval(base, "RimStone%d" % i, Vector3(cos(angle) * .475, .075, sin(angle) * .475), Vector3(.085, .045, .065), material("5a6a67") if i % 2 == 0 else material("6f7f63", .02))
-		stone.rotation.y = -angle
-	lathe(base, "StillWater", [Vector2(.02, .088), Vector2(.44, .088), Vector2(.45, .103)], water, 36)
-	torus(base, "WaterRipple0", Vector3(0, .105, 0), .36, .010, glow)
-	torus(base, "WaterRipple1", Vector3(0, .105, 0), .23, .008, robe_cyan)
+	# The living bloom and its lily pad travel with the guardian.
+	var base := node(visual, "LotusBloom")
 	lily_pad(base, "LilyPad", .405, pad)
 	for i in 9:
 		var angle := .78 + (TAU - .78) * i / 9.0
@@ -289,7 +279,10 @@ func _initialize() -> void:
 	oval(body, "SashKnot", Vector3(0, 1.33, -.165), Vector3(.045, .040, .022), gold)
 	small_lotus(body, "SashLotus", .42).position = Vector3(0, 1.275, -.180)
 
+	var arms := node(visual, "Arms")
 	for side in [-1.0, 1.0]:
+		var pivot := node(arms, "LeftSleeve" if side < 0 else "RightSleeve", Vector3(side * .145, 1.605, -.005))
+		var sleeve := node(pivot, "SleeveGeometry", -pivot.position)
 		var sleeve_path: Array[Vector3] = [Vector3(side * .145, 1.605, -.005), Vector3(side * .265, 1.485, .005), Vector3(side * .345, 1.285, .035), Vector3(side * .375, 1.075, .010), Vector3(side * .320, .955, -.030)]
 		var path := smooth_path(sleeve_path, 5)
 		var widths: Array[float] = []
@@ -298,15 +291,17 @@ func _initialize() -> void:
 			var t := float(i) / (path.size() - 1)
 			widths.append(lerpf(.075, .155, sin(t * PI * .85)))
 			depths.append(lerpf(.090, .175, sin(t * PI * .85)))
-		sweep(body, "Sleeve%s" % side, path, widths, depths, robe_cyan if side < 0 else robe_teal, 10)
-		oval(body, "Shoulder%s" % side, Vector3(side * .150, 1.585, -.005), Vector3(.085, .105, .090), robe_white)
-		strand(body, "CuffBand%s" % side, [Vector3(side * .300, .990, -.020), Vector3(side * .335, .985, .000), Vector3(side * .350, .955, .015), Vector3(side * .320, .935, -.025)], .012, gold)
-		var hand := oval(body, "Hand%s" % side, Vector3(side * .270, .925, -.095), Vector3(.038, .062, .032), skin)
+		sweep(sleeve, "SilkSleeve", path, widths, depths, robe_cyan if side < 0 else robe_teal, 10)
+		oval(sleeve, "Shoulder", Vector3(side * .150, 1.585, -.005), Vector3(.085, .105, .090), robe_white)
+		strand(sleeve, "CuffBand", [Vector3(side * .300, .990, -.020), Vector3(side * .335, .985, .000), Vector3(side * .350, .955, .015), Vector3(side * .320, .935, -.025)], .012, gold)
+		var hand := oval(sleeve, "Hand", Vector3(side * .270, .925, -.095), Vector3(.038, .062, .032), skin)
 		hand.rotation.z = side * .24
 		for finger in 3:
-			strand(body, "Finger%s%d" % [side, finger], [Vector3(side * (.255 + finger * .014), .905, -.105), Vector3(side * (.245 + finger * .016), .860, -.115), Vector3(side * (.245 + finger * .018), .835, -.120)], .006, skin)
-		strand(body, "WristBead%s" % side, [Vector3(side * .245, .945, -.070), Vector3(side * .285, .950, -.055), Vector3(side * .310, .940, -.070)], .008, jade)
-	small_lotus(body, "HandLotus", .48).position = Vector3(-.295, .965, -.140)
+			strand(sleeve, "Finger%d" % finger, [Vector3(side * (.255 + finger * .014), .905, -.105), Vector3(side * (.245 + finger * .016), .860, -.115), Vector3(side * (.245 + finger * .018), .835, -.120)], .006, skin)
+		strand(sleeve, "WristBead", [Vector3(side * .245, .945, -.070), Vector3(side * .285, .950, -.055), Vector3(side * .310, .940, -.070)], .008, jade)
+		if side < 0:
+			small_lotus(sleeve, "HandLotus", .48).position = Vector3(-.295, .965, -.140)
+		merge_children(pivot)
 
 	# --- Head, long hair, painted features and lotus headdress ------------
 	oval(body, "Neck", Vector3(0, 1.675, -.015), Vector3(.052, .075, .050), skin)

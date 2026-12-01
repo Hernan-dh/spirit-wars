@@ -11,29 +11,22 @@ height = 2.45
 [node name="CelestialKitsune" instance=ExtResource("1_base")]
 script = ExtResource("2_kitsune")
 
-[node name="Body" parent="." index="1"]
+[node name="Body" parent="." index="0"]
 visible = false
 
-[node name="Head" parent="." index="2"]
+[node name="Head" parent="." index="1"]
 visible = false
 
-[node name="PickShape" parent="." index="3"]
+[node name="PickShape" parent="." index="2"]
 position = Vector3(0, 1.22, 0.1)
 shape = SubResource("FoxPick")
 
-[node name="SelectionMarker" parent="." index="6"]
+[node name="SelectionMarker" parent="." index="4"]
 position = Vector3(0, 2.65, 0)
 
-[node name="Badge" parent="." index="7"]
-position = Vector3(0, 2.95, 0)
-font_size = 20
-pixel_size = 0.010
-
-[node name="Health" parent="." index="8"]
-position = Vector3(0, 3.22, 0)
-font_size = 20
-pixel_size = 0.010
+[node name="Badge" parent="." index="5"]
+position = Vector3(0, 3.15, 0)
 
 [node name="KitsuneVisual" parent="." instance=ExtResource("3_visual")]
-position = Vector3(0, 0.04, 0)
+position = Vector3(0, -0.052, 0)
 scale = Vector3(0.8, 0.8, 0.8)
