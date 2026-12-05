@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://generated/materials/storm_dragon_visual_dragon_body_serpentine_scales_material.tres" id="1_6emt8"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_serpentine_scales.res" id="2_ljasv"]
+[ext_resource type="Material" path="res://generated/materials/storm_dragon_visual_dragon_body_luminous_belly_material.tres" id="3_sygn0"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_luminous_belly.res" id="4_wga7q"]
+[ext_resource type="Material" path="res://generated/materials/storm_dragon_visual_dragon_body_dorsal_flame_5_material.tres" id="5_4s833"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_5.res" id="6_ybe64"]
+[ext_resource type="Material" path="res://generated/materials/storm_dragon_visual_dragon_body_electric_vein_5_material.tres" id="7_ito1x"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_5.res" id="8_3qix2"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_9.res" id="9_8sxd5"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_9.res" id="10_76d8k"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_13.res" id="11_8ehw0"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_13.res" id="12_1xw7f"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_17.res" id="13_3v1c5"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_17.res" id="14_3m85i"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_21.res" id="15_5pykr"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_21.res" id="16_v46nk"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_25.res" id="17_qfaej"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_25.res" id="18_iq67l"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_29.res" id="19_4tl1b"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_29.res" id="20_ixfsq"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_33.res" id="21_4geep"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_33.res" id="22_kdxb8"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dorsal_flame_37.res" id="23_77fms"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_electric_vein_37.res" id="24_lcu1w"]
+[ext_resource type="Material" path="res://generated/materials/storm_dragon_visual_dragon_body_dragon_head_open_mouth_material.tres" id="25_wivvn"]
+[ext_resource type="SphereMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dragon_head_open_mouth.res" id="26_vox77"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dragon_head_combined_material_0.res" id="27_cd34u"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dragon_head_combined_material_1.res" id="28_nigbn"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dragon_head_combined_material_2.res" id="29_h76de"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/storm_dragon_visual_dragon_body_dragon_head_combined_material_3.res" id="30_5me6b"]
+
+[node name="StormDragonVisual" type="Node3D" unique_id=1483504585]
+
+[node name="DragonBody" type="Node3D" parent="." unique_id=939333494]
+
+[node name="SerpentineScales" type="MeshInstance3D" parent="DragonBody" unique_id=1889243386]
+material_override = ExtResource("1_6emt8")
+mesh = ExtResource("2_ljasv")
+
+[node name="LuminousBelly" type="MeshInstance3D" parent="DragonBody" unique_id=26686113]
+material_override = ExtResource("3_sygn0")
+mesh = ExtResource("4_wga7q")
+
+[node name="DorsalFlame5" type="MeshInstance3D" parent="DragonBody" unique_id=1556684986]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("6_ybe64")
+
+[node name="ElectricVein5" type="MeshInstance3D" parent="DragonBody" unique_id=1983685051]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("8_3qix2")
+
+[node name="DorsalFlame9" type="MeshInstance3D" parent="DragonBody" unique_id=1757027810]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("9_8sxd5")
+
+[node name="ElectricVein9" type="MeshInstance3D" parent="DragonBody" unique_id=760266359]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("10_76d8k")
+
+[node name="DorsalFlame13" type="MeshInstance3D" parent="DragonBody" unique_id=699384940]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("11_8ehw0")
+
+[node name="ElectricVein13" type="MeshInstance3D" parent="DragonBody" unique_id=915527038]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("12_1xw7f")
+
+[node name="DorsalFlame17" type="MeshInstance3D" parent="DragonBody" unique_id=635481269]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("13_3v1c5")
+
+[node name="ElectricVein17" type="MeshInstance3D" parent="DragonBody" unique_id=1042565128]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("14_3m85i")
+
+[node name="DorsalFlame21" type="MeshInstance3D" parent="DragonBody" unique_id=1060629832]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("15_5pykr")
+
+[node name="ElectricVein21" type="MeshInstance3D" parent="DragonBody" unique_id=1084674519]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("16_v46nk")
+
+[node name="DorsalFlame25" type="MeshInstance3D" parent="DragonBody" unique_id=1481870425]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("17_qfaej")
+
+[node name="ElectricVein25" type="MeshInstance3D" parent="DragonBody" unique_id=1096410947]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("18_iq67l")
+
+[node name="DorsalFlame29" type="MeshInstance3D" parent="DragonBody" unique_id=1140563108]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("19_4tl1b")
+
+[node name="ElectricVein29" type="MeshInstance3D" parent="DragonBody" unique_id=2131451694]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("20_ixfsq")
+
+[node name="DorsalFlame33" type="MeshInstance3D" parent="DragonBody" unique_id=1535683450]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("21_4geep")
+
+[node name="ElectricVein33" type="MeshInstance3D" parent="DragonBody" unique_id=1782385480]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("22_kdxb8")
+
+[node name="DorsalFlame37" type="MeshInstance3D" parent="DragonBody" unique_id=206757659]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("23_77fms")
+
+[node name="ElectricVein37" type="MeshInstance3D" parent="DragonBody" unique_id=713100400]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("24_lcu1w")
+
+[node name="DragonHead" type="Node3D" parent="DragonBody" unique_id=696816104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 2.1, -0.05)
+
+[node name="OpenMouth" type="MeshInstance3D" parent="DragonBody/DragonHead" unique_id=651888796]
+transform = Transform3D(0.116, 0, 0, 0, 0.043, 0, 0, 0, 0.17, 0, -0.1, -0.24)
+material_override = ExtResource("25_wivvn")
+mesh = ExtResource("26_vox77")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="DragonBody/DragonHead" unique_id=1182039523]
+material_override = ExtResource("1_6emt8")
+mesh = ExtResource("27_cd34u")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="DragonBody/DragonHead" unique_id=1017434528]
+material_override = ExtResource("3_sygn0")
+mesh = ExtResource("28_nigbn")
+
+[node name="Combined_Material_2" type="MeshInstance3D" parent="DragonBody/DragonHead" unique_id=182423705]
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("29_h76de")
+
+[node name="Combined_Material_3" type="MeshInstance3D" parent="DragonBody/DragonHead" unique_id=1287193056]
+material_override = ExtResource("5_4s833")
+mesh = ExtResource("30_5me6b")
+
+[node name="StormMote0" type="MeshInstance3D" parent="." unique_id=788900836]
+transform = Transform3D(0.045, 0, 0, 0, 0.035, 0, 0, 0, 0.045, 0.48, 0.25, 0)
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("26_vox77")
+
+[node name="StormMote1" type="MeshInstance3D" parent="." unique_id=519216126]
+transform = Transform3D(0.045, 0, 0, 0, 0.035, 0, 0, 0, 0.045, 0.14832816, 0.3355951, 0.45650712)
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("26_vox77")
+
+[node name="StormMote2" type="MeshInstance3D" parent="." unique_id=898123291]
+transform = Transform3D(0.045, 0, 0, 0, 0.035, 0, 0, 0, 0.045, -0.38832816, 0.30290067, 0.28213692)
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("26_vox77")
+
+[node name="StormMote3" type="MeshInstance3D" parent="." unique_id=1930435162]
+transform = Transform3D(0.045, 0, 0, 0, 0.035, 0, 0, 0, 0.045, -0.38832816, 0.19709933, -0.28213692)
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("26_vox77")
+
+[node name="StormMote4" type="MeshInstance3D" parent="." unique_id=1962612267]
+transform = Transform3D(0.045, 0, 0, 0, 0.035, 0, 0, 0, 0.045, 0.14832816, 0.16440491, -0.45650712)
+material_override = ExtResource("7_ito1x")
+mesh = ExtResource("26_vox77")

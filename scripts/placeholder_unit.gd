@@ -8,7 +8,7 @@ const CombatEffects = preload("res://scripts/combat_effects.gd")
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
-enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND }
+enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND, CHAIN }
 
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS

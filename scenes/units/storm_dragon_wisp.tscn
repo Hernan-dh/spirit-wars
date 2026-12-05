@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/placeholder_unit.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/storm_dragon_wisp.gd" id="2_spirit"]
+[ext_resource type="PackedScene" path="res://scenes/units/storm_dragon_visual.tscn" id="3_visual"]
+
+[sub_resource type="CapsuleShape3D" id="DragonPick"]
+radius = 0.52
+height = 2.60
+
+[node name="StormDragonWisp" instance=ExtResource("1_base")]
+script = ExtResource("2_spirit")
+max_health = 3
+movement_range = 4
+
+[node name="Body" parent="." index="0"]
+visible = false
+
+[node name="Head" parent="." index="1"]
+visible = false
+
+[node name="PickShape" parent="." index="2"]
+position = Vector3(0, 1.30, 0)
+shape = SubResource("DragonPick")
+
+[node name="SelectionMarker" parent="." index="4"]
+position = Vector3(0, 2.80, 0)
+
+[node name="Badge" parent="." index="5"]
+position = Vector3(0, 3.20, 0)
+
+[node name="StormDragonVisual" parent="." instance=ExtResource("3_visual")]

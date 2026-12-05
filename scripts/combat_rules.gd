@@ -1,6 +1,7 @@
 extends RefCounted
 ## Ability rules and presentation text; the controller owns encounter state.
 
+const StormDragon = preload("res://scripts/storm_dragon_wisp.gd")
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
@@ -22,6 +23,16 @@ func can_target(unit: PlaceholderUnit, target: PlaceholderUnit, special: bool) -
 func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var feedback := ""
 	match unit.special_kind():
+		PlaceholderUnit.Special.CHAIN:
+			# Snapshot the jump and position before a lethal hit removes the target.
+			var jump := _chain_target(target)
+			var origin := target.global_position + Vector3.UP
+			var hits: PackedStringArray = []
+			hits.append(controller._damage_unit(target, controller.tuning.attack_damage))
+			if jump != null:
+				StormDragon.play_lightning(controller, origin, jump.global_position + Vector3.UP, true)
+				hits.append(controller._damage_unit(jump, controller.tuning.attack_damage))
+			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
 		PlaceholderUnit.Special.BIND:
 			var removed_ward := target.warded
 			target.warded = false
@@ -82,6 +93,8 @@ func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> Strin
 	if basic:
 		return "Deal %d damage to one enemy." % controller.tuning.attack_damage + range_note
 	match unit.special_kind():
+		PlaceholderUnit.Special.CHAIN:
+			return "Deal %d damage, then jump to the nearest other enemy within 2 hexes of the target." % controller.tuning.attack_damage + range_note
 		PlaceholderUnit.Special.BIND:
 			return "Remove an enemy ward and prevent movement on its next turn." + range_note
 		PlaceholderUnit.Special.KNOCKBACK:
@@ -93,3 +106,15 @@ func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> Strin
 		PlaceholderUnit.Special.SPLASH:
 			return "Deal %d damage to an enemy and adjacent enemies." % controller.tuning.attack_damage + range_note
 	return ""
+
+func _chain_target(target: PlaceholderUnit) -> PlaceholderUnit:
+	var nearest: PlaceholderUnit
+	var best_distance := 3
+	for candidate in controller.units:
+		if candidate == target or candidate.team != target.team or candidate.health <= 0:
+			continue
+		var distance: int = controller.hex_distance(controller.unit_tiles[target], controller.unit_tiles[candidate])
+		if distance < best_distance:
+			nearest = candidate
+			best_distance = distance
+	return nearest
