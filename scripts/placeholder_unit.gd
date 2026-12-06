@@ -60,6 +60,10 @@ var selected := false
 var has_moved := false
 var action_used := false
 var health := 0
+var miasma := false:
+	set(value):
+		miasma = value
+		_update_health()
 var warded := false:
 	set(value):
 		warded = value
@@ -173,9 +177,11 @@ func _update_health() -> void:
 		status += " M"
 	if bound:
 		status += " B"
+	if miasma:
+		status += " V"
 	$Badge.text = "%s %d%s" % [TEAM_SIGILS[team], health, status]
 	if _status_manifestations != null:
-		_status_manifestations.sync(warded and health > 0, marked and health > 0, bound and health > 0)
+		_status_manifestations.sync(warded and health > 0, marked and health > 0, bound and health > 0, miasma and health > 0)
 
 func _material_for_team(value: Team) -> StandardMaterial3D:
 	if _team_material == null or _team_material_team != value:

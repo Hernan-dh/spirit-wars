@@ -7,6 +7,7 @@ script = ExtResource("1")
 attack_range = 3
 attack_damage = 1
 mark_bonus = 1
+reaction_bonus = 1
 formation_spacing = 4.88
 front_rank_offset = 4.95
 back_rank_gap = 1.41

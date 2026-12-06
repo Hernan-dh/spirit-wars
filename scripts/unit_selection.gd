@@ -33,6 +33,7 @@ var selected_unit: PlaceholderUnit
 var active_team: PlaceholderUnit.Team = PlaceholderUnit.Team.JADE
 var turn_number := 1
 var feedback := ""
+var special_preview_hint := ""
 var units: Array[PlaceholderUnit] = []
 var tiles: Dictionary[Vector2i, Node3D] = {}
 var unit_tiles: Dictionary[PlaceholderUnit, Vector2i] = {}
@@ -59,7 +60,7 @@ func _ready() -> void:
 	add_child(_path_preview)
 	_path_preview.top_level = true
 	get_viewport().mouse_exited.connect(func() -> void:
-		_special_preview.clear()
+		_clear_special_preview()
 		_mouse_inside = false
 		_path_preview.clear()
 	)
@@ -225,7 +226,7 @@ func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> 
 	for target in units:
 		if (target.team == unit.team) != ally or target.health <= 0 or target.summoning:
 			continue
-		if (ally and target.warded) or (mark and target.marked) or not combat_rules.can_target(unit, target, action == Action.SPECIAL):
+		if (ally and target.warded and not target.miasma) or (mark and target.marked) or not combat_rules.can_target(unit, target, action == Action.SPECIAL):
 			continue
 		if hex_distance(unit_tiles[unit], unit_tiles[target]) <= tuning.attack_range:
 			result.append(target)
@@ -361,6 +362,7 @@ func end_turn() -> void:
 		unit.marked = false
 		if unit.team == outgoing_team:
 			unit.bound = false
+			unit.miasma = false
 		if unit.team == active_team:
 			unit.reset_actions()
 			unit.warded = false
@@ -431,17 +433,23 @@ func _update_hover_path() -> void:
 		points.append(tile_position(cell))
 	_path_preview.show_route(points)
 
+func _clear_special_preview() -> void:
+	_special_preview.clear()
+	if not special_preview_hint.is_empty():
+		special_preview_hint = ""
+		state_changed.emit()
+
 func _update_special_preview() -> void:
 	var viewport := get_viewport()
 	if not _mouse_inside or targeting != Action.SPECIAL or not can_use_action(selected_unit) or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(viewport.get_mouse_position()):
-		_special_preview.clear()
+		_clear_special_preview()
 		return
 	var collider := _pick_collider(viewport.get_mouse_position())
 	_show_special_preview(collider as PlaceholderUnit)
 
 func _show_special_preview(target: PlaceholderUnit) -> void:
 	if targeting != Action.SPECIAL or not can_use_action(selected_unit) or target == null or target not in available_targets(selected_unit, Action.SPECIAL):
-		_special_preview.clear()
+		_clear_special_preview()
 		return
 	var cell_positions := PackedVector3Array()
 	for cell in combat_rules.affected_cells(selected_unit, target):
@@ -450,6 +458,10 @@ func _show_special_preview(target: PlaceholderUnit) -> void:
 	for victim in combat_rules.affected_units(selected_unit, target):
 		unit_positions.append(victim.global_position)
 	_special_preview.show_effect(cell_positions, unit_positions)
+	var hint := combat_rules.reaction_hint(selected_unit, target)
+	if hint != special_preview_hint:
+		special_preview_hint = hint
+		state_changed.emit()
 
 func _fit_team_badges() -> void:
 	var camera := get_viewport().get_camera_3d()
@@ -490,7 +502,7 @@ func select_unit(unit: PlaceholderUnit) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	_special_preview.clear()
+	_clear_special_preview()
 	_path_preview.clear()
 	_preview_routes = _move_routes(selected_unit)
 	var moves := _preview_routes.keys()

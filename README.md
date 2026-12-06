@@ -351,3 +351,21 @@ damage normally, and a lethal first hit still allows the jump.
 
 Rebuild its baked visual with
 `godot --headless --path . --script tools/build_storm_dragon_wisp.gd`.
+
+## Elemental combinations
+
+Miasma Cloud coats unwarded survivors until the end of their next turn.
+Green orbiting motes and a V badge show this coating.
+
+- **Combustion** — Spirit Pulse ignites a coated target, hits adjacent enemies,
+  and gains the configured reaction bonus against each coated victim.
+- **Storm Surge** — Chain Lightning gains the reaction bonus against coated
+  victims. Both reactions consume the coating.
+- **Mirage Resonance** — Mirage Mark also boosts the next Spirit Pulse or
+  Chain Lightning hit and is consumed. Its bonus stacks with miasma reactions.
+- **Purification** — Lotus Ward cleanses an ally's miasma. An active ward
+  prevents Miasma Cloud from applying its coating.
+
+Special targeting previews include Combustion's expanded area and list
+the available reaction bonuses. Reaction damage is editable through
+`reaction_bonus` in `scenes/units/skirmish_tuning.tres`.

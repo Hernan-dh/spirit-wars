@@ -8,29 +8,36 @@ const WARD_SHADER = preload("res://materials/lotus_ward.gdshader")
 var _ward: Node3D
 var _mark: Node3D
 var _bind: Node3D
+var _miasma: Node3D
 var _time := 0.0
 
 func _init() -> void:
 	name = "StatusManifestations"
 	set_process(false)
 
-func sync(warded: bool, marked: bool, bound: bool) -> void:
+func sync(warded: bool, marked: bool, bound: bool, miasma: bool) -> void:
 	if warded and _ward == null:
 		_ward = _build_ward()
 	if marked and _mark == null:
 		_mark = _build_mark()
 	if bound and _bind == null:
 		_bind = _build_bind()
+	if miasma and _miasma == null:
+		_miasma = _build_miasma()
+	if _miasma != null:
+		_miasma.visible = miasma
 	if _ward != null:
 		_ward.visible = warded
 	if _mark != null:
 		_mark.visible = marked
 	if _bind != null:
 		_bind.visible = bound
-	set_process(warded or marked or bound)
+	set_process(warded or marked or bound or miasma)
 
 func _process(delta: float) -> void:
 	_time += delta
+	if is_instance_valid(_miasma) and _miasma.visible:
+		_miasma.rotation.y = _time * .7
 	if is_instance_valid(_ward) and _ward.visible:
 		var pulse := 1.0 + sin(_time * 2.0) * .025
 		_ward.scale = Vector3.ONE * pulse
@@ -117,4 +124,18 @@ func _build_bind() -> Node3D:
 			var crossbar := BoxMesh.new()
 			crossbar.size = Vector3(.11, .012, .016)
 			_mesh(charm, "SealStroke%d" % j, crossbar, ink, Vector3(0, (j-1)*.065, 0))
+	return group
+
+func _build_miasma() -> Node3D:
+	var group := _group("MiasmaCoating")
+	_ring(group, "VenomVortex", .69, .20, Palette.MIASMA)
+	var geometry := SphereMesh.new()
+	geometry.radius = .075
+	geometry.height = .18
+	geometry.radial_segments = 8
+	geometry.rings = 4
+	var material := CombatEffects.transparent_unshaded_material(Color(.46, .9, .22, .65))
+	for i in 8:
+		var angle := TAU * i / 8.0
+		_mesh(group, "MiasmaMote%d" % i, geometry, material, Vector3(cos(angle)*.64, .38 + (i%3)*.20, sin(angle)*.64))
 	return group

@@ -179,6 +179,8 @@ func _refresh_status() -> void:
 	_refresh_action_button(ability_button, unit, SkirmishController.Action.SPECIAL, HudStyle.SPECIAL_TEXT)
 	if unit_valid and skirmish.targeting != SkirmishController.Action.NONE:
 		action_hint.text = skirmish.action_description(unit, skirmish.targeting)
+		if not skirmish.special_preview_hint.is_empty():
+			action_hint.text += "\n" + skirmish.special_preview_hint
 	else:
 		action_hint.text = HudStyle.ACTION_HINT
 	if not unit_valid:
@@ -190,7 +192,7 @@ func _refresh_status() -> void:
 		if unit.bound:
 			move_status = "bound"
 		actions_label.text = HudStyle.ACTION_STATUS % [move_status, HudStyle.USED_STATE_TEXT if unit.action_used else HudStyle.READY_TEXT]
-	if unit_valid and (unit.warded or unit.marked or unit.bound):
+	if unit_valid and (unit.warded or unit.marked or unit.bound or unit.miasma):
 		var statuses: PackedStringArray = []
 		if unit.warded:
 			statuses.append("Warded")
@@ -198,6 +200,8 @@ func _refresh_status() -> void:
 			statuses.append("Marked")
 		if unit.bound:
 			statuses.append("Bound")
+		if unit.miasma:
+			statuses.append("Miasma")
 		selection_label.text += "\n" + " · ".join(statuses)
 	feedback_label.text = skirmish.feedback
 
