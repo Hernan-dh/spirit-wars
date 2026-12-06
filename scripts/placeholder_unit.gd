@@ -5,6 +5,8 @@ extends StaticBody3D
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 
+const StatusManifestations = preload("res://scripts/status_manifestations.gd")
+
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
@@ -48,6 +50,8 @@ static func other_team(value: Team) -> Team:
 @export_range(1, 99) var max_health := 3
 @export_range(1, 20) var movement_range := 3
 
+var _status_manifestations: Node3D
+
 var selected := false
 var has_moved := false
 var action_used := false
@@ -74,6 +78,9 @@ var casting_special := false
 
 func _ready() -> void:
 	health = max_health
+	if not Engine.is_editor_hint():
+		_status_manifestations = StatusManifestations.new()
+		add_child(_status_manifestations)
 	_update_identity()
 	set_selected(false)
 
@@ -151,6 +158,8 @@ func _update_health() -> void:
 	if bound:
 		status += " B"
 	$Badge.text = "%s %d%s" % [TEAM_SIGILS[team], health, status]
+	if _status_manifestations != null:
+		_status_manifestations.sync(warded and health > 0, marked and health > 0, bound and health > 0)
 
 func _material_for_team(value: Team) -> StandardMaterial3D:
 	if _team_material == null or _team_material_team != value:
