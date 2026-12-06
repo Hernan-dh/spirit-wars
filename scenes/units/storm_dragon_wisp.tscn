@@ -11,7 +11,7 @@ height = 2.60
 [node name="StormDragonWisp" instance=ExtResource("1_base")]
 script = ExtResource("2_spirit")
 max_health = 3
-special_cooldown_turns = 4
+special_cooldown_turns = 1
 movement_range = 4
 
 [node name="Body" parent="." index="0"]

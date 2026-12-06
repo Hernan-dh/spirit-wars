@@ -52,7 +52,7 @@ static func other_team(value: Team) -> Team:
 
 @export_range(1, 99) var max_health := 3
 @export_range(1, 20) var movement_range := 3
-@export_range(1, 9) var special_cooldown_turns := 2
+@export_range(1, 9) var special_cooldown_turns := 1
 
 var special_cooldown_remaining := 0
 
