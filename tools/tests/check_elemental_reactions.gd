@@ -5,6 +5,7 @@ func _initialize() -> void:
 
 func cast(controller: SkirmishController, unit: PlaceholderUnit, target: PlaceholderUnit) -> void:
 	unit.reset_actions()
+	unit.special_cooldown_remaining = 0
 	assert(controller.try_action(unit, target, controller.Action.SPECIAL))
 	while controller.animating:
 		await process_frame

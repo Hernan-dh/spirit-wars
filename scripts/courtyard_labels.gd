@@ -206,13 +206,20 @@ func _refresh_status() -> void:
 	feedback_label.text = skirmish.feedback
 
 func _refresh_action_button(button: Button, unit: PlaceholderUnit, action: SkirmishController.Action, label: String) -> void:
-	button.disabled = not skirmish.can_use_action(unit)
+	button.disabled = not skirmish.can_use_action(unit, action)
 	button.text = label
 	button.tooltip_text = ""
 	if is_instance_valid(unit):
 		var title := unit.basic_attack_name() if action == SkirmishController.Action.BASIC else unit.ability_name()
 		button.text = "%s · %s" % [label, title]
 		button.tooltip_text = skirmish.action_description(unit, action)
+		if action == SkirmishController.Action.SPECIAL:
+			if unit.special_cooldown_remaining > 0:
+				button.text += "\nRecharges in %d %s" % [unit.special_cooldown_remaining, "turn" if unit.special_cooldown_remaining == 1 else "turns"]
+			elif button.disabled:
+				button.text += "\nReady / action unavailable"
+			else:
+				button.text += "\nReady"
 	if skirmish.targeting == action:
 		button.text = "Cancel · " + button.text
 

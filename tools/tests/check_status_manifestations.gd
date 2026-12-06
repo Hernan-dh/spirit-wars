@@ -4,6 +4,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func cast(controller: SkirmishController, unit: PlaceholderUnit, target: PlaceholderUnit, action: SkirmishController.Action) -> void:
+	unit.special_cooldown_remaining = 0
 	assert(controller.try_action(unit, target, action))
 	while controller.animating:
 		await process_frame

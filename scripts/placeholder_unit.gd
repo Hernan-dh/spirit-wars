@@ -52,6 +52,9 @@ static func other_team(value: Team) -> Team:
 
 @export_range(1, 99) var max_health := 3
 @export_range(1, 20) var movement_range := 3
+@export_range(1, 9) var special_cooldown_turns := 2
+
+var special_cooldown_remaining := 0
 
 var _status_manifestations: Node3D
 
@@ -88,6 +91,7 @@ var casting_special := false
 
 func _ready() -> void:
 	health = max_health
+	special_cooldown_remaining = 0
 	if not Engine.is_editor_hint():
 		_status_manifestations = StatusManifestations.new()
 		add_child(_status_manifestations)
@@ -226,6 +230,10 @@ func set_selected(value: bool) -> void:
 	selected = value
 	$SelectionRing.visible = value
 	$SelectionMarker.visible = value
+
+func begin_turn() -> void:
+	special_cooldown_remaining = maxi(0, special_cooldown_remaining - 1)
+	reset_actions()
 
 func reset_actions() -> void:
 	has_moved = false

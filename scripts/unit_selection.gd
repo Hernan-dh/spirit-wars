@@ -212,8 +212,8 @@ func restart_encounter() -> void:
 		feedback = "Could not restart the encounter. Please try again."
 		state_changed.emit()
 
-func can_use_action(unit: PlaceholderUnit) -> bool:
-	return can_act(unit) and not unit.action_used
+func can_use_action(unit: PlaceholderUnit, action: Action = Action.BASIC) -> bool:
+	return can_act(unit) and not unit.action_used and action != Action.NONE and (action != Action.SPECIAL or unit.special_cooldown_remaining == 0)
 
 func hex_distance(a: Vector2i, b: Vector2i) -> int:
 	return HexGrid.distance(a, b)
@@ -223,7 +223,7 @@ func targets_ally(unit: PlaceholderUnit, action: Action) -> bool:
 
 func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> Array[PlaceholderUnit]:
 	var result: Array[PlaceholderUnit] = []
-	if not can_use_action(unit) or action == Action.NONE:
+	if not can_use_action(unit, action):
 		return result
 	var ally := targets_ally(unit, action)
 	var mark := combat_rules.targets_marked_enemy(unit, action == Action.SPECIAL)
@@ -240,7 +240,10 @@ func try_attack(unit: PlaceholderUnit, target: PlaceholderUnit) -> bool:
 	return try_action(unit, target, Action.BASIC)
 
 func try_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) -> bool:
-	if not can_use_action(unit):
+	if not can_use_action(unit, action):
+		if can_act(unit) and action == Action.SPECIAL and unit.special_cooldown_remaining > 0:
+			feedback = "%s recharges in %d of this unit's team turns." % [unit.ability_name(), unit.special_cooldown_remaining]
+			state_changed.emit()
 		return false
 	if target not in available_targets(unit, action):
 		feedback = "Choose a highlighted %s within %d hexes." % [
@@ -248,6 +251,8 @@ func try_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) 
 		state_changed.emit()
 		return false
 	unit.action_used = true
+	if action == Action.SPECIAL:
+		unit.special_cooldown_remaining = unit.special_cooldown_turns
 	feedback = "%s is attacking." % unit.display_name() if action == Action.BASIC else "%s is using %s." % [unit.display_name(), unit.ability_name()]
 	_begin_animation()
 	_resolve_action(unit, target, action)
@@ -346,7 +351,7 @@ func _animate_move(unit: PlaceholderUnit, route: PackedVector3Array) -> void:
 	_finish_animation()
 
 func aim_selected_action(action: Action) -> bool:
-	if not can_use_action(selected_unit) or action == Action.NONE:
+	if not can_use_action(selected_unit, action):
 		return false
 	targeting = Action.NONE if targeting == action else action
 	if targeting != Action.NONE:
@@ -360,7 +365,10 @@ func aim_selected_action(action: Action) -> bool:
 	return true
 
 func action_description(unit: PlaceholderUnit, action: Action) -> String:
-	return combat_rules.description(unit, action == Action.BASIC, tuning.attack_range)
+	var description := combat_rules.description(unit, action == Action.BASIC, tuning.attack_range)
+	if action == Action.SPECIAL:
+		description += "\nCooldown: %d team turns. Counts down at the start of this unit's team's turn." % unit.special_cooldown_turns
+	return description
 
 func end_turn() -> void:
 	if battle_over or animating:
@@ -376,7 +384,7 @@ func end_turn() -> void:
 			unit.bound = false
 			unit.miasma = false
 		if unit.team == active_team:
-			unit.reset_actions()
+			unit.begin_turn()
 			unit.warded = false
 	select_unit(null)
 	feedback = "%s's turn. Select a unit." % active_team_name()
@@ -453,14 +461,14 @@ func _clear_special_preview() -> void:
 
 func _update_special_preview() -> void:
 	var viewport := get_viewport()
-	if not _mouse_inside or targeting != Action.SPECIAL or not can_use_action(selected_unit) or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(viewport.get_mouse_position()):
+	if not _mouse_inside or targeting != Action.SPECIAL or not can_use_action(selected_unit, Action.SPECIAL) or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(viewport.get_mouse_position()):
 		_clear_special_preview()
 		return
 	var collider := _pick_collider(viewport.get_mouse_position())
 	_show_special_preview(collider as PlaceholderUnit)
 
 func _show_special_preview(target: PlaceholderUnit) -> void:
-	if targeting != Action.SPECIAL or not can_use_action(selected_unit) or target == null or target not in available_targets(selected_unit, Action.SPECIAL):
+	if targeting != Action.SPECIAL or not can_use_action(selected_unit, Action.SPECIAL) or target == null or target not in available_targets(selected_unit, Action.SPECIAL):
 		_clear_special_preview()
 		return
 	var cell_positions := PackedVector3Array()

@@ -369,3 +369,18 @@ Green orbiting motes and a V badge show this coating.
 Special targeting previews include Combustion's expanded area and list
 the available reaction bonuses. Reaction damage is editable through
 `reaction_bonus` in `scenes/units/skirmish_tuning.tres`.
+
+## Special ability cooldowns
+
+Each unit tracks its own cooldown. Specials begin ready and start recharging
+only after a valid cast. The counter decreases at the start of that unit's
+team's turn. A 2-turn cooldown becomes ready on the second following team turn.
+Basic attacks remain available while a special recharges.
+
+- Spirit Pulse and Mirage Rush recharge in 2 team turns.
+- Lotus Ward, Miasma Cloud, and Binding Seal recharge in 3 team turns.
+- Chain Lightning recharges in 4 team turns.
+
+The Special button displays Ready or its remaining recharge turns. The tooltip
+explains the cooldown duration. Durations are editable through
+`special_cooldown_turns` in each reusable unit scene.
