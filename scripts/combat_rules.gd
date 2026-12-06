@@ -25,7 +25,8 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	match unit.special_kind():
 		PlaceholderUnit.Special.CHAIN:
 			# Snapshot the jump and position before a lethal hit removes the target.
-			var jump := _chain_target(target)
+			var victims := affected_units(unit, target)
+			var jump: PlaceholderUnit = victims[1] if victims.size() > 1 else null
 			var origin := target.global_position + Vector3.UP
 			var hits: PackedStringArray = []
 			hits.append(controller._damage_unit(target, controller.tuning.attack_damage))
@@ -44,8 +45,8 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 			var damage: String = controller._damage_unit(target, controller.tuning.attack_damage)
 			feedback = "%s: %s." % [unit.ability_name(), damage]
 			if target.health > 0:
-				var cell: Vector2i = _knockback_cell(controller.unit_tiles[unit], controller.unit_tiles[target])
-				if controller.tiles.has(cell) and cell not in controller.unit_tiles.values():
+				var cell := knockback_destination(unit, target)
+				if cell != controller.unit_tiles[target]:
 					controller.unit_tiles[target] = cell
 					await target.play_move(PackedVector3Array([controller.tile_position(cell)]))
 					feedback += " Pushed back one hex."
@@ -59,7 +60,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 			feedback = "%s is warded against 1 damage." % target.display_name()
 		PlaceholderUnit.Special.SPLASH:
 			var hits: PackedStringArray = []
-			for victim in _splash_targets(target):
+			for victim in affected_units(unit, target):
 				if victim != target:
 					CombatEffects.play_impact_ring(controller, victim.global_position, SpiritPalette.MIASMA)
 				hits.append(controller._damage_unit(victim, controller.tuning.attack_damage))
@@ -118,3 +119,40 @@ func _chain_target(target: PlaceholderUnit) -> PlaceholderUnit:
 			nearest = candidate
 			best_distance = distance
 	return nearest
+
+func affected_units(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[PlaceholderUnit]:
+	if unit.special_kind() == PlaceholderUnit.Special.SPLASH:
+		return _splash_targets(target)
+	var result: Array[PlaceholderUnit] = [target]
+	if unit.special_kind() == PlaceholderUnit.Special.CHAIN:
+		var jump := _chain_target(target)
+		if jump != null:
+			result.append(jump)
+	return result
+
+func affected_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vector2i]:
+	var center: Vector2i = controller.unit_tiles[target]
+	var result: Array[Vector2i] = [center]
+	if unit.special_kind() == PlaceholderUnit.Special.SPLASH:
+		for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
+			if controller.tiles.has(center + offset):
+				result.append(center + offset)
+	elif unit.special_kind() == PlaceholderUnit.Special.CHAIN:
+		for victim in affected_units(unit, target):
+			var cell: Vector2i = controller.unit_tiles[victim]
+			if cell not in result:
+				result.append(cell)
+	elif unit.special_kind() == PlaceholderUnit.Special.KNOCKBACK:
+		var damage: int = maxi(0, controller.tuning.attack_damage - (1 if target.warded else 0))
+		if target.health > damage:
+			var destination := knockback_destination(unit, target)
+			if destination != center:
+				result.append(destination)
+	return result
+
+func knockback_destination(unit: PlaceholderUnit, target: PlaceholderUnit) -> Vector2i:
+	var origin: Vector2i = controller.unit_tiles[target]
+	var cell := _knockback_cell(controller.unit_tiles[unit], origin)
+	if controller.tiles.has(cell) and cell not in controller.unit_tiles.values():
+		return cell
+	return origin
