@@ -5,6 +5,7 @@ extends StaticBody3D
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 
+const DefeatEffect = preload("res://scripts/defeat_effect.gd")
 const StatusManifestations = preload("res://scripts/status_manifestations.gd")
 
 const BASIC_IMPACT_HEIGHT := 1.0
@@ -180,8 +181,11 @@ func take_damage(amount: int) -> int:
 	var previous_health := health
 	health = maxi(0, health - maxi(0, amount))
 	_update_health()
-	if health == 0:
+	if health == 0 and previous_health > 0:
 		collision_layer = 0
+		set_selected(false)
+		$Badge.hide()
+		DefeatEffect.play(self, team_color())
 		hide()
 	return previous_health - health
 
