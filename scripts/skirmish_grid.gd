@@ -34,3 +34,14 @@ static func move_routes(tiles: Dictionary, occupied: Array, origin: Vector2i, mo
 			frontier.append(cell)
 			previous[cell] = current
 	return previous
+
+static func route_cells(previous: Dictionary[Vector2i, Vector2i], origin: Vector2i, destination: Vector2i) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	if destination == origin or not previous.has(destination):
+		return result
+	var step := destination
+	while step != origin:
+		result.append(step)
+		step = previous[step]
+	result.reverse()
+	return result

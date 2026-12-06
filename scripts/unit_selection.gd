@@ -6,6 +6,7 @@ signal state_changed
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
+const MovementPathPreview = preload("res://scripts/movement_path_preview.gd")
 const GridRules = preload("res://scripts/skirmish_grid.gd")
 const DEFAULT_TUNING = preload("res://scenes/units/skirmish_tuning.tres")
 
@@ -39,6 +40,9 @@ var _highlight_mesh: TorusMesh
 var _highlight_move_material: StandardMaterial3D
 var _highlight_target_material: StandardMaterial3D
 var _highlight_ally_material: StandardMaterial3D
+var _mouse_inside := true
+var _path_preview := MovementPathPreview.new()
+var _preview_routes: Dictionary[Vector2i, Vector2i] = {}
 var _pending_clicks: Array[Vector2] = []
 var _badge_view_height := 0.0
 var targeting: Action = Action.NONE
@@ -49,6 +53,13 @@ var winner := NO_WINNER
 var _restarting := false
 
 func _ready() -> void:
+	add_child(_path_preview)
+	_path_preview.top_level = true
+	get_viewport().mouse_exited.connect(func() -> void:
+		_mouse_inside = false
+		_path_preview.clear()
+	)
+	get_viewport().mouse_entered.connect(func() -> void: _mouse_inside = true)
 	_build_highlight_resources()
 	var battlefield := get_node_or_null(battlefield_path)
 	if battlefield == null:
@@ -292,11 +303,8 @@ func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
 		state_changed.emit()
 		return false
 	var route := PackedVector3Array()
-	var step := cell
-	while step != origin:
+	for step in GridRules.route_cells(routes, origin, cell):
 		route.append(tile_position(step))
-		step = routes[step]
-	route.reverse()
 	unit_tiles[unit] = cell
 	unit.has_moved = true
 	feedback = "%s is moving." % unit.display_name()
@@ -361,14 +369,7 @@ func _physics_process(_delta: float) -> void:
 	# A lethal attack may clear the queue during this loop.
 	while not _pending_clicks.is_empty() and not battle_over and not animating:
 		var screen_position: Vector2 = _pending_clicks.pop_front()
-		var camera := get_viewport().get_camera_3d()
-		if camera == null:
-			continue
-		var origin := camera.project_ray_origin(screen_position)
-		var end := origin + camera.project_ray_normal(screen_position) * camera.far
-		var query := PhysicsRayQueryParameters3D.create(origin, end, PICK_MASK)
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		var collider := hit.get("collider") as Node
+		var collider := _pick_collider(screen_position)
 		if targeting != Action.NONE:
 			if collider is PlaceholderUnit:
 				try_action(selected_unit, collider, targeting)
@@ -382,6 +383,37 @@ func _physics_process(_delta: float) -> void:
 		else:
 			select_unit(null)
 	_pending_clicks.clear()
+	_update_hover_path()
+
+func _pick_collider(screen_position: Vector2) -> Node:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return null
+	var origin := camera.project_ray_origin(screen_position)
+	var end := origin + camera.project_ray_normal(screen_position) * camera.far
+	var query := PhysicsRayQueryParameters3D.create(origin, end, PICK_MASK)
+	return get_world_3d().direct_space_state.intersect_ray(query).get("collider") as Node
+
+func _update_hover_path() -> void:
+	var viewport := get_viewport()
+	var mouse := viewport.get_mouse_position()
+	if not _mouse_inside or targeting != Action.NONE or not can_act(selected_unit) or selected_unit.has_moved or selected_unit.bound or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(mouse):
+		_path_preview.clear()
+		return
+	var collider := _pick_collider(mouse)
+	if collider == null or not HexGrid.has_cell(collider.get_parent()):
+		_path_preview.clear()
+		return
+	var destination := HexGrid.cell_of(collider.get_parent())
+	var origin := unit_tiles[selected_unit]
+	var cells := GridRules.route_cells(_preview_routes, origin, destination)
+	if cells.is_empty():
+		_path_preview.clear()
+		return
+	var points := PackedVector3Array([tile_position(origin)])
+	for cell in cells:
+		points.append(tile_position(cell))
+	_path_preview.show_route(points)
 
 func _fit_team_badges() -> void:
 	var camera := get_viewport().get_camera_3d()
@@ -422,7 +454,10 @@ func select_unit(unit: PlaceholderUnit) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	var moves := available_moves(selected_unit)
+	_path_preview.clear()
+	_preview_routes = _move_routes(selected_unit)
+	var moves := _preview_routes.keys()
+	moves.erase(unit_tiles.get(selected_unit, Vector2i.ZERO))
 	var target_cells: Array[Vector2i] = []
 	if targeting != Action.NONE:
 		for target in available_targets(selected_unit, targeting):
