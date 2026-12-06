@@ -6,6 +6,8 @@ func _initialize() -> void:
 func run_checks() -> void:
 	var scene = load("res://scenes/battlefields/moonwell_courtyard.tscn").instantiate()
 	root.add_child(scene)
+	while scene.get_node("Skirmish").animating:
+		await process_frame
 	await process_frame
 	var controller = scene.get_node("Skirmish")
 	var hud = scene.get_node("CourtyardLabels")

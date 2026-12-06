@@ -5,6 +5,7 @@ extends StaticBody3D
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 
+const SummoningEffect = preload("res://scripts/summoning_effect.gd")
 const DefeatEffect = preload("res://scripts/defeat_effect.gd")
 const StatusManifestations = preload("res://scripts/status_manifestations.gd")
 
@@ -53,6 +54,8 @@ static func other_team(value: Team) -> Team:
 
 var _status_manifestations: Node3D
 
+var summoning := false
+
 var selected := false
 var has_moved := false
 var action_used := false
@@ -84,6 +87,18 @@ func _ready() -> void:
 		add_child(_status_manifestations)
 	_update_identity()
 	set_selected(false)
+	if not Engine.is_editor_hint():
+		summoning = true
+		$Badge.hide()
+		# Derived units finish creating their rigs before their materials are captured.
+		_summon.call_deferred()
+
+func _summon() -> void:
+	var effect := SummoningEffect.new()
+	await effect.play(self, team_color(), (unit_number - 1) * SummoningEffect.STAGGER)
+	summoning = false
+	if health > 0:
+		$Badge.show()
 
 func team_name() -> String:
 	return name_for(team)

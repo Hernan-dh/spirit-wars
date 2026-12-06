@@ -84,7 +84,18 @@ func _ready() -> void:
 	_fit_team_badges()
 	_check_battle_result()
 	if not battle_over:
-		_refresh()
+		_begin_summoning()
+
+func _begin_summoning() -> void:
+	animating = true
+	feedback = "Summoning spirits to the battlefield..."
+	_refresh()
+	while units.any(func(unit: PlaceholderUnit) -> bool: return unit.summoning):
+		await get_tree().process_frame
+	animating = false
+	_pending_clicks.clear()
+	feedback = "Select a %s unit to begin." % active_team_name()
+	_refresh()
 
 func _spawn_roster(center: Vector3) -> void:
 	var seen: Dictionary[Script, bool] = {}
@@ -156,7 +167,7 @@ func active_team_name() -> String:
 	return PlaceholderUnit.name_for(active_team)
 
 func can_act(unit: PlaceholderUnit) -> bool:
-	return not battle_over and not animating and is_instance_valid(unit) and unit in units and unit.health > 0 and unit.team == active_team
+	return not battle_over and not animating and is_instance_valid(unit) and unit in units and unit.health > 0 and not unit.summoning and unit.team == active_team
 
 func result_text() -> String:
 	if winner == NO_WINNER:
@@ -212,7 +223,7 @@ func available_targets(unit: PlaceholderUnit, action: Action = Action.BASIC) -> 
 	var ally := targets_ally(unit, action)
 	var mark := combat_rules.targets_marked_enemy(unit, action == Action.SPECIAL)
 	for target in units:
-		if (target.team == unit.team) != ally or target.health <= 0:
+		if (target.team == unit.team) != ally or target.health <= 0 or target.summoning:
 			continue
 		if (ally and target.warded) or (mark and target.marked) or not combat_rules.can_target(unit, target, action == Action.SPECIAL):
 			continue

@@ -7,6 +7,8 @@ func run() -> void:
 	controller.tuning = controller.tuning.duplicate()
 	controller.tuning.attack_range = 20
 	root.add_child(scene)
+	while scene.get_node("Skirmish").animating:
+		await process_frame
 	var caster: PlaceholderUnit = controller.units[10]
 	var target: PlaceholderUnit = controller.units[1]
 	var jump: PlaceholderUnit = controller.units[3]

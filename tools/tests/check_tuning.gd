@@ -11,6 +11,8 @@ func run_checks() -> void:
 	controller.tuning.attack_damage = 2
 	controller.tuning.mark_bonus = 2
 	root.add_child(scene)
+	while scene.get_node("Skirmish").animating:
+		await process_frame
 	await process_frame
 	var attacker = controller.units[0]
 	var target = controller.units[7]

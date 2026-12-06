@@ -6,6 +6,8 @@ func _initialize() -> void:
 func run() -> void:
 	var scene := preload("res://scenes/battlefields/moonwell_courtyard.tscn").instantiate()
 	root.add_child(scene)
+	while scene.get_node("Skirmish").animating:
+		await process_frame
 	var controller := scene.get_node("Skirmish") as SkirmishController
 	var victim := controller.units[1]
 	var cell: Vector2i = controller.unit_tiles[victim]

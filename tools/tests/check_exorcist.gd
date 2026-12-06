@@ -9,6 +9,8 @@ func _check_binding_seal() -> void:
 	controller.tuning = controller.tuning.duplicate()
 	controller.tuning.attack_range = 20
 	root.add_child(scene)
+	while scene.get_node("Skirmish").animating:
+		await process_frame
 	var exorcist: TalismanExorcist
 	var target: TalismanExorcist
 	for unit in controller.units:
