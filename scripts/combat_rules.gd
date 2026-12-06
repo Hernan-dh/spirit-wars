@@ -31,7 +31,8 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 			var hits: PackedStringArray = []
 			hits.append(_elemental_hit(unit, target))
 			if jump != null:
-				StormDragon.play_lightning(controller, origin, jump.global_position + Vector3.UP, true)
+				var jump_arrival := StormDragon.play_lightning(controller, origin, jump.global_position + Vector3.UP, true)
+				await jump_arrival.finished
 				hits.append(_elemental_hit(unit, jump))
 			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
 		PlaceholderUnit.Special.BIND:

@@ -64,33 +64,41 @@ func _process(delta: float) -> void:
 		_charms[i].position = Vector3(cos(angle) * radius, 1.36 + sin(angle * 2.0) * .32, sin(angle) * radius)
 		_charms[i].rotation = Vector3(.10, -angle, sin(angle) * .30)
 
-func _play_basic_effect(target_position: Vector3) -> float:
-	_launch_seal(target_position + Vector3.UP * BASIC_IMPACT_HEIGHT)
-	CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .20, .25, 24, 6, .08, CAST_TIME)
-	return CAST_TIME
+func _play_basic_effect(target_position: Vector3) -> Tween:
+	var arrival := _launch_seal(target_position + Vector3.UP * BASIC_IMPACT_HEIGHT)
+	arrival.tween_callback(func() -> void:
+		CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .20, .25, 24, 6, .08, 0.0)
+	)
+	return arrival
 
-func play_special_effect(target_position: Vector3) -> float:
+func play_special_effect(target_position: Vector3) -> Tween:
+	var arrival: Tween
 	for i in CHARM_COUNT:
 		var angle := TAU * i / CHARM_COUNT
 		var offset := Vector3(cos(angle), 0, sin(angle)) * .58
-		var charm := _launch_seal(target_position + offset + Vector3.UP * .48)
-		var fade := charm.create_tween()
-		fade.tween_interval(CAST_TIME + .12)
-		fade.tween_property(charm, "scale", Vector3.ZERO, .22)
-		fade.tween_callback(charm.queue_free)
-	CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .23, .27, 32, 6, .04, CAST_TIME, .46, Vector3(2.6, 1, 2.6), "BindingCircleInner")
-	CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .58, .62, 6, 6, .05, CAST_TIME, .46, Vector3(1.4, 1, 1.4), "BindingCircleOuter")
-	return CAST_TIME
+		arrival = _launch_seal(target_position + offset + Vector3.UP * .48, true)
+	arrival.tween_callback(func() -> void:
+		CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .23, .27, 32, 6, .04, 0.0, .46, Vector3(2.6, 1, 2.6), "BindingCircleInner")
+		CombatEffects.play_impact_ring(get_parent(), target_position, SEAL_LIGHT, .58, .62, 6, 6, .05, 0.0, .46, Vector3(1.4, 1, 1.4), "BindingCircleOuter")
+	)
+	return arrival
 
-func _launch_seal(destination: Vector3) -> Node3D:
+func _launch_seal(destination: Vector3, linger := false) -> Tween:
 	var charm := _seal_template.duplicate() as Node3D
 	get_parent().add_child(charm)
 	charm.global_position = basic_cast_origin()
 	var flight := charm.create_tween()
 	flight.tween_property(charm, "global_position", destination, CAST_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	if not casting_special:
+	if linger:
+		flight.tween_callback(func() -> void:
+			var fade := charm.create_tween()
+			fade.tween_interval(.12)
+			fade.tween_property(charm, "scale", Vector3.ZERO, .22)
+			fade.tween_callback(charm.queue_free)
+		)
+	else:
 		flight.tween_callback(charm.queue_free)
-	return charm
+	return flight
 
 func _build_seal() -> Node3D:
 	var seal := Node3D.new()

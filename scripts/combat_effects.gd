@@ -48,7 +48,7 @@ static func play_projectile(
 	arc := PROJECTILE_ARC_HEIGHT,
 	spin := PROJECTILE_SPIN,
 	effect_name := "SpiritBolt"
-) -> void:
+) -> Tween:
 	var bolt := MeshInstance3D.new()
 	bolt.name = effect_name
 	var sphere := SphereMesh.new()
@@ -68,6 +68,7 @@ static func play_projectile(
 			bolt.rotation.z = t * spin
 	, 0.0, 1.0, flight_time)
 	flight.tween_callback(bolt.queue_free)
+	return flight
 
 static func play_impact_ring(
 	parent: Node,

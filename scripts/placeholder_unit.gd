@@ -10,6 +10,10 @@ const SummoningEffect = preload("res://scripts/summoning_effect.gd")
 const DefeatEffect = preload("res://scripts/defeat_effect.gd")
 const StatusManifestations = preload("res://scripts/status_manifestations.gd")
 
+signal attack_released(special: bool)
+signal attack_impacted(special: bool)
+signal attack_completed(special: bool)
+
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
@@ -160,18 +164,24 @@ func _move_step(progress: float, origin: Vector3, destination: Vector3) -> void:
 	move_phase = progress * TAU
 	move_weight = sin(progress * PI)
 
-func play_attack(target_position: Vector3, special: bool) -> void:
+func play_attack(target_position: Vector3, special: bool, on_impact: Callable = Callable()) -> void:
 	_face(target_position - global_position)
 	casting_special = special
 	var strike := create_tween()
 	strike.tween_property(self, "attack_pose", -1.0, WINDUP_TIME).set_trans(Tween.TRANS_SINE)
 	strike.tween_property(self, "attack_pose", 1.0, RELEASE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await strike.finished
-	var impact_delay := play_special_effect(target_position) if special else _play_basic_effect(target_position)
+	var arrival := play_special_effect(target_position) if special else _play_basic_effect(target_position)
+	attack_released.emit(special)
+	await arrival.finished
+	attack_impacted.emit(special)
+	if on_impact.is_valid():
+		await on_impact.call()
 	var recover := create_tween()
-	recover.tween_property(self, "attack_pose", 0.0, impact_delay).set_trans(Tween.TRANS_SINE)
+	recover.tween_property(self, "attack_pose", 0.0, HitReaction.DURATION).set_trans(Tween.TRANS_SINE)
 	await recover.finished
 	casting_special = false
+	attack_completed.emit(special)
 
 func _face(direction: Vector3) -> void:
 	if motion_root != null and Vector2(direction.x, direction.z).length_squared() > .001:
@@ -242,18 +252,21 @@ func reset_actions() -> void:
 	has_moved = false
 	action_used = false
 
-func _play_basic_effect(target_position: Vector3) -> float:
+# Effect hooks return the projectile arrival tween that drives combat impact.
+func _play_basic_effect(target_position: Vector3) -> Tween:
 	var start := basic_cast_origin()
 	var end := target_position + Vector3.UP * BASIC_IMPACT_HEIGHT
 	var color := basic_attack_color()
 	const FLIGHT_TIME := .20
-	CombatEffects.play_projectile(get_parent(), start, end, color, .10, .26, FLIGHT_TIME, .08, 0.0, "BasicAttackBolt")
-	CombatEffects.play_impact_ring(get_parent(), target_position, color, .22, .27,
-		CombatEffects.IMPACT_RINGS, CombatEffects.IMPACT_RING_SEGMENTS, .08, FLIGHT_TIME, .25, Vector3(2, 1, 2), "BasicAttackHit")
-	return FLIGHT_TIME
+	var arrival := CombatEffects.play_projectile(get_parent(), start, end, color, .10, .26, FLIGHT_TIME, .08, 0.0, "BasicAttackBolt")
+	arrival.tween_callback(func() -> void:
+		CombatEffects.play_impact_ring(get_parent(), target_position, color, .22, .27,
+			CombatEffects.IMPACT_RINGS, CombatEffects.IMPACT_RING_SEGMENTS, .08, 0.0, .25, Vector3(2, 1, 2), "BasicAttackHit")
+	)
+	return arrival
 
 func basic_cast_origin() -> Vector3:
 	return global_position + Vector3.UP * BASIC_IMPACT_HEIGHT
 
-func play_special_effect(target_position: Vector3) -> float:
+func play_special_effect(target_position: Vector3) -> Tween:
 	return _play_basic_effect(target_position)

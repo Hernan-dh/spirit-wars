@@ -9,7 +9,6 @@ const PETAL_FLIGHT_TIME := .44
 const PETAL_STAGGER := .032
 const PETAL_ARC := .55
 const PETAL_SPREAD := .12
-const WARD_DELAY := .34
 const WARD_HEIGHT := .58
 const WARD_RADIUS := .82
 const WARD_BLOOM_TIME := .20
@@ -105,7 +104,7 @@ func _process(delta: float) -> void:
 		blossom.rotation.z = sin(_time * 1.2 + i) * .09
 	_light.light_energy = .42 + sin(_time * 2.3) * .05 + _flare + absf(attack_pose) * .55
 
-func play_special_effect(target_position: Vector3) -> float:
+func play_special_effect(target_position: Vector3) -> Tween:
 	_flare = .9
 	var direction := target_position - global_position
 	if direction.length_squared() > .001:
@@ -119,6 +118,7 @@ func play_special_effect(target_position: Vector3) -> float:
 	var origin := basic_cast_origin()
 	var target := target_position + Vector3.UP * .62
 	# Petals spiral from the guardian's hands toward the warded hex.
+	var arrival: Tween
 	for i in PETAL_COUNT:
 		var petal := MeshInstance3D.new()
 		petal.name = "LotusWardPetal%d" % (i + 1)
@@ -142,31 +142,26 @@ func play_special_effect(target_position: Vector3) -> float:
 			petal.scale = Vector3.ONE * (.8 + sin(t * PI) * .24)
 		, 0.0, 1.0, PETAL_FLIGHT_TIME)
 		flight.tween_callback(petal.queue_free)
-	# An encounter-owned bloom survives a lethal hit.
-	var bloom := Node3D.new()
-	bloom.name = "LotusWardBloom"
-	get_parent().add_child(bloom)
-	var bloom_tween := bloom.create_tween()
-	bloom_tween.tween_interval(WARD_DELAY)
-	bloom_tween.tween_callback(func() -> void:
+		arrival = flight
+	arrival.tween_callback(func() -> void:
 		_bloom_ward(target_position)
-		bloom.queue_free()
+		CombatEffects.play_impact_ring(
+			get_parent(),
+			target_position,
+			SpiritPalette.LOTUS_IMPACT,
+			IMPACT_INNER_RADIUS,
+			IMPACT_OUTER_RADIUS,
+			IMPACT_RINGS,
+			IMPACT_RING_SEGMENTS,
+			IMPACT_HEIGHT,
+			0.0,
+			WARD_FADE_TIME,
+			IMPACT_SCALE,
+			"LotusWardImpact"
+		)
 	)
-	CombatEffects.play_impact_ring(
-		get_parent(),
-		target_position,
-		SpiritPalette.LOTUS_IMPACT,
-		IMPACT_INNER_RADIUS,
-		IMPACT_OUTER_RADIUS,
-		IMPACT_RINGS,
-		IMPACT_RING_SEGMENTS,
-		IMPACT_HEIGHT,
-		WARD_DELAY,
-		WARD_FADE_TIME,
-		IMPACT_SCALE,
-		"LotusWardImpact"
-	)
-	return WARD_DELAY
+	return arrival
+
 
 func _bloom_ward(target_position: Vector3) -> void:
 	var dome := MeshInstance3D.new()

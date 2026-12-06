@@ -41,22 +41,24 @@ func _process(delta: float) -> void:
 	_body.rotation.x = -.12 * move_weight + attack_pose * .22
 	_head.rotation.x = attack_pose * -.20
 
-func _play_basic_effect(target_position: Vector3) -> float:
-	play_lightning(get_parent(), basic_cast_origin(), target_position + Vector3.UP)
-	return LIGHTNING_TIME
+func _play_basic_effect(target_position: Vector3) -> Tween:
+	return play_lightning(get_parent(), basic_cast_origin(), target_position + Vector3.UP)
 
-func play_special_effect(target_position: Vector3) -> float:
-	play_lightning(get_parent(), basic_cast_origin(), target_position + Vector3.UP, true)
-	CombatEffects.play_impact_ring(get_parent(), target_position, STORM_COLOR, .35, .40, 24, 6, .10, 0.0, LIGHTNING_TIME)
-	return LIGHTNING_TIME
+func play_special_effect(target_position: Vector3) -> Tween:
+	var arrival := play_lightning(get_parent(), basic_cast_origin(), target_position + Vector3.UP, true)
+	arrival.tween_callback(func() -> void:
+		CombatEffects.play_impact_ring(get_parent(), target_position, STORM_COLOR, .35, .40, 24, 6, .10, 0.0, LIGHTNING_TIME)
+	)
+	return arrival
 
-static func play_lightning(parent: Node, start: Vector3, end: Vector3, charged := false) -> void:
+static func play_lightning(parent: Node, start: Vector3, end: Vector3, charged := false) -> Tween:
 	var bolt := Node3D.new()
 	bolt.name = "StormLightning"
 	parent.add_child(bolt)
 	var material := CombatEffects.unshaded_material(STORM_COLOR)
 	var previous := start
 	const SEGMENTS := 9
+	var arrival := bolt.create_tween()
 	for i in range(1, SEGMENTS + 1):
 		var t := float(i) / SEGMENTS
 		var point := start.lerp(end, t)
@@ -73,6 +75,9 @@ static func play_lightning(parent: Node, start: Vector3, end: Vector3, charged :
 		segment.material_override = material
 		segment.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		bolt.add_child(segment)
+		segment.hide()
+		arrival.tween_interval(LIGHTNING_TIME / SEGMENTS)
+		arrival.tween_callback(segment.show)
 		segment.global_position = (previous + point) * .5
 		var direction := (point - previous).normalized()
 		if not direction.is_zero_approx():
@@ -81,5 +86,6 @@ static func play_lightning(parent: Node, start: Vector3, end: Vector3, charged :
 			segment.global_basis = Basis(right, direction, right.cross(direction))
 		previous = point
 	var flash := bolt.create_tween()
-	flash.tween_interval(LIGHTNING_TIME)
+	flash.tween_interval(LIGHTNING_TIME + .12)
 	flash.tween_callback(bolt.queue_free)
+	return arrival

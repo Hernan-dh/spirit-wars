@@ -19,7 +19,6 @@ const IMPACT_OUTER_RADIUS := .36
 const IMPACT_RINGS := 32
 const IMPACT_RING_SEGMENTS := 6
 const IMPACT_HEIGHT := .16
-const IMPACT_DELAY := .48
 const IMPACT_DURATION := .35
 const IMPACT_SCALE := Vector3(3, 1, 3)
 
@@ -90,7 +89,7 @@ func _process(delta: float) -> void:
 	_motes.rotation.y = sin(_time * .5) * .16
 	_spirit_light.light_energy = .35 + sin(_time * 2.4) * .06 + _flare
 
-func play_special_effect(target_position: Vector3) -> float:
+func play_special_effect(target_position: Vector3) -> Tween:
 	_flare = .7
 	var direction := (target_position - global_position).normalized()
 	var side := direction.cross(Vector3.UP)
@@ -99,6 +98,7 @@ func play_special_effect(target_position: Vector3) -> float:
 	# Three cheap fox silhouettes share one mesh and material per attack.
 	# Encounter-owned effects survive a lethal hit and disappear after their tweens.
 	_ensure_echo_assets()
+	var arrival: Tween
 	for echo_index in ECHO_COUNT:
 		var echo := MeshInstance3D.new()
 		echo.name = "MirageFox%d" % (echo_index + 1)
@@ -120,21 +120,25 @@ func play_special_effect(target_position: Vector3) -> float:
 			echo.scale = Vector3.ONE * (ECHO_SCALE - t * ECHO_SHRINK)
 		, 0.0, 1.0, ECHO_FLIGHT_TIME)
 		flight.tween_callback(echo.queue_free)
-	CombatEffects.play_impact_ring(
-		get_parent(),
-		target_position,
-		SpiritPalette.KITSUNE_IMPACT,
-		IMPACT_INNER_RADIUS,
-		IMPACT_OUTER_RADIUS,
-		IMPACT_RINGS,
-		IMPACT_RING_SEGMENTS,
-		IMPACT_HEIGHT,
-		IMPACT_DELAY,
-		IMPACT_DURATION,
-		IMPACT_SCALE,
-		"MirageImpact"
+		arrival = flight
+	arrival.tween_callback(func() -> void:
+		CombatEffects.play_impact_ring(
+			get_parent(),
+			target_position,
+			SpiritPalette.KITSUNE_IMPACT,
+			IMPACT_INNER_RADIUS,
+			IMPACT_OUTER_RADIUS,
+			IMPACT_RINGS,
+			IMPACT_RING_SEGMENTS,
+			IMPACT_HEIGHT,
+			0.0,
+			IMPACT_DURATION,
+			IMPACT_SCALE,
+			"MirageImpact"
+		)
 	)
-	return IMPACT_DELAY
+	return arrival
+
 
 func _ensure_echo_assets() -> void:
 	if _echo_material != null:

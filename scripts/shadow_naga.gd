@@ -10,7 +10,6 @@ const BOLT_FLIGHT_TIME := .32
 const BOLT_STAGGER := .055
 const BOLT_ARC := .38
 const BOLT_SPREAD := .16
-const CLOUD_DELAY := BOLT_FLIGHT_TIME + (BOLT_COUNT - 1) * BOLT_STAGGER
 const CLOUD_BLOOM_TIME := .36
 const CLOUD_HOLD_TIME := .34
 const CLOUD_FADE_TIME := .62
@@ -109,7 +108,7 @@ func _process(delta: float) -> void:
 		blossom.rotation.z = sin(_time * 1.1 + i) * .07
 	_light.light_energy = .46 + sin(_time * 2.2) * .06 + _flare + absf(attack_pose) * .62
 
-func play_special_effect(target_position: Vector3) -> float:
+func play_special_effect(target_position: Vector3) -> Tween:
 	_flare = 1.0
 	var direction := target_position - global_position
 	if direction.length_squared() > .001:
@@ -122,6 +121,7 @@ func play_special_effect(target_position: Vector3) -> float:
 	var mouth := basic_cast_origin()
 	var target := target_position + Vector3.UP * .46
 	# Venom motes arc from the maw before the cloud blooms.
+	var arrival: Tween
 	for i in BOLT_COUNT:
 		var bolt := MeshInstance3D.new()
 		bolt.name = "MiasmaBolt%d" % (i + 1)
@@ -143,32 +143,26 @@ func play_special_effect(target_position: Vector3) -> float:
 			bolt.scale = Vector3.ONE * (.75 - t * .35)
 		, 0.0, 1.0, BOLT_FLIGHT_TIME)
 		flight.tween_callback(bolt.queue_free)
-	# Bloom and damage resolve together when the last staggered bolt arrives.
-	# Encounter ownership lets the cloud survive a lethal hit.
-	var cloud := Node3D.new()
-	cloud.name = "MiasmaCloud"
-	get_parent().add_child(cloud)
-	var bloom := cloud.create_tween()
-	bloom.tween_interval(CLOUD_DELAY)
-	bloom.tween_callback(func() -> void:
+		arrival = flight
+	arrival.tween_callback(func() -> void:
 		_bloom_cloud(target_position)
-		cloud.queue_free()
+		CombatEffects.play_impact_ring(
+			get_parent(),
+			target_position,
+			SpiritPalette.MIASMA_IMPACT,
+			IMPACT_INNER_RADIUS,
+			IMPACT_OUTER_RADIUS,
+			IMPACT_RINGS,
+			IMPACT_RING_SEGMENTS,
+			IMPACT_HEIGHT,
+			0.0,
+			CLOUD_FADE_TIME,
+			IMPACT_SCALE,
+			"MiasmaImpact"
+		)
 	)
-	CombatEffects.play_impact_ring(
-		get_parent(),
-		target_position,
-		SpiritPalette.MIASMA_IMPACT,
-		IMPACT_INNER_RADIUS,
-		IMPACT_OUTER_RADIUS,
-		IMPACT_RINGS,
-		IMPACT_RING_SEGMENTS,
-		IMPACT_HEIGHT,
-		CLOUD_DELAY,
-		CLOUD_FADE_TIME,
-		IMPACT_SCALE,
-		"MiasmaImpact"
-	)
-	return CLOUD_DELAY
+	return arrival
+
 
 func _bloom_cloud(target_position: Vector3) -> void:
 	var cloud := Node3D.new()

@@ -263,16 +263,18 @@ func try_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) 
 
 func _resolve_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) -> void:
 	var special := action == Action.SPECIAL
-	await unit.play_attack(target.global_position, special)
-	if special:
+	await unit.play_attack(target.global_position, special, _apply_action_impact.bind(unit, target, action))
+	_finish_animation()
+
+func _apply_action_impact(unit: PlaceholderUnit, target: PlaceholderUnit, action: Action) -> void:
+	if action == Action.SPECIAL:
 		feedback = await combat_rules.resolve_special(unit, target)
 	else:
 		var bonus := tuning.mark_bonus if target.marked else 0
 		target.marked = false
 		var damage := _damage_unit(target, tuning.attack_damage + bonus, unit)
 		feedback = "%s: %s." % [unit.basic_attack_name(), damage]
-	await get_tree().create_timer(.28).timeout
-	_finish_animation()
+	_refresh()
 
 func _magic_impact(attacker: PlaceholderUnit, target: PlaceholderUnit, strength := 1.0) -> void:
 	var color := attacker.basic_attack_color()
