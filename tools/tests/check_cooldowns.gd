@@ -42,18 +42,26 @@ func run() -> void:
 	assert(not hud.attack_button.disabled)
 	assert(controller.units[2].special_cooldown_remaining == 0)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(lantern.special_cooldown_remaining == 1)
 	assert(controller.try_action(dragon, controller.units[4], special))
 	while controller.animating:
 		await process_frame
 	assert(dragon.special_cooldown_remaining == 1)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(lantern.special_cooldown_remaining == 0 and dragon.special_cooldown_remaining == 1)
 	controller.select_unit(lantern)
 	assert(not hud.ability_button.disabled and hud.ability_button.text.ends_with("Ready"))
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(lantern.special_cooldown_remaining == 0 and dragon.special_cooldown_remaining == 0)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(lantern.special_cooldown_remaining == 0 and dragon.special_cooldown_remaining == 0)
 	controller.select_unit(lantern)
 	assert(controller.can_use_action(lantern, special))

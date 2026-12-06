@@ -69,8 +69,12 @@ func run() -> void:
 	assert(not kitsune.miasma and kitsune.warded)
 	target.miasma = true
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(target.miasma)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(not target.miasma and not target._status_manifestations._miasma.visible)
 	print("Combustion splash, storm surge, Mirage Resonance, ward protection, purification, previews, and expiry verified")
 	quit()

@@ -34,6 +34,8 @@ func _check_binding_seal() -> void:
 	assert(target not in controller.available_targets(exorcist, special))
 
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	controller.select_unit(target)
 	var hud := scene.get_node("CourtyardLabels")
 	assert(hud.selection_label.text.contains("Bound"))
@@ -44,8 +46,12 @@ func _check_binding_seal() -> void:
 		await process_frame
 	assert(exorcist.health == exorcist.max_health - controller.tuning.attack_damage)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(not target.bound)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(not controller.available_moves(target).is_empty())
 	print("Exorcist deployment, Binding Seal, Talisman Bolt, and status UI verified")
 	quit()

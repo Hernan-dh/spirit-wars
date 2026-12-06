@@ -45,8 +45,12 @@ func run() -> void:
 	await cast(controller, guardian, ally, controller.Action.SPECIAL)
 	assert(ward.visible)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(not mark.visible and bind.visible and ward.visible)
 	controller.end_turn()
+	while controller.animating:
+		await process_frame
 	assert(not bind.visible and not ward.visible)
 	assert(not target._status_manifestations.is_processing())
 	target.warded = true

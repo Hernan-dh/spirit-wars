@@ -6,6 +6,7 @@ signal state_changed
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
+const TurnTransition = preload("res://scripts/turn_transition.gd")
 const EnvironmentImpacts = preload("res://scripts/environment_impacts.gd")
 const SpecialAbilityPreview = preload("res://scripts/special_ability_preview.gd")
 const MovementPathPreview = preload("res://scripts/movement_path_preview.gd")
@@ -29,6 +30,7 @@ const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 @export var roster: Array[PackedScene]
 @export var tuning: SkirmishTuning = DEFAULT_TUNING
 
+var _turn_transition := TurnTransition.new()
 var _environment_impacts := EnvironmentImpacts.new()
 var combat_rules := CombatRules.new(self)
 var selected_unit: PlaceholderUnit
@@ -58,6 +60,7 @@ var winner := NO_WINNER
 var _restarting := false
 
 func _ready() -> void:
+	add_child(_turn_transition)
 	add_child(_environment_impacts)
 	_environment_impacts.prepare(get_parent())
 	add_child(_special_preview)
@@ -387,7 +390,14 @@ func end_turn() -> void:
 			unit.begin_turn()
 			unit.warded = false
 	select_unit(null)
-	feedback = "%s's turn. Select a unit." % active_team_name()
+	animating = true
+	feedback = "Passing control to %s..." % active_team_name()
+	_refresh()
+	await _turn_transition.play(active_team, turn_number)
+	animating = false
+	_pending_clicks.clear()
+	if not battle_over:
+		feedback = "%s's turn. Select a unit." % active_team_name()
 	_refresh()
 
 func _unhandled_input(event: InputEvent) -> void:
