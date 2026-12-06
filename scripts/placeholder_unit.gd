@@ -5,6 +5,7 @@ extends StaticBody3D
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatEffects = preload("res://scripts/combat_effects.gd")
 
+const HitReaction = preload("res://scripts/hit_reaction.gd")
 const SummoningEffect = preload("res://scripts/summoning_effect.gd")
 const DefeatEffect = preload("res://scripts/defeat_effect.gd")
 const StatusManifestations = preload("res://scripts/status_manifestations.gd")
@@ -54,6 +55,7 @@ static func other_team(value: Team) -> Team:
 
 var _status_manifestations: Node3D
 
+var _hit_reaction: Node3D
 var summoning := false
 
 var selected := false
@@ -95,7 +97,17 @@ func _ready() -> void:
 		summoning = true
 		$Badge.hide()
 		# Derived units finish creating their rigs before their materials are captured.
+		_prepare_hit_reaction.call_deferred()
 		_summon.call_deferred()
+
+func _prepare_hit_reaction() -> void:
+	var visual := motion_root if motion_root != null else get_node("Body") as Node3D
+	_hit_reaction = HitReaction.new()
+	_hit_reaction.prepare(visual)
+
+func react_to_impact(origin: Vector3, color: Color, strength: float) -> void:
+	if _hit_reaction != null:
+		_hit_reaction.play_hit(global_position - origin, color, strength)
 
 func _summon() -> void:
 	var effect := SummoningEffect.new()

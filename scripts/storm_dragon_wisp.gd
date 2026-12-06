@@ -19,6 +19,9 @@ func _ready() -> void:
 func display_name() -> String:
 	return "%s Storm Dragon %02d" % [team_name(), unit_number]
 
+func basic_attack_color() -> Color:
+	return STORM_COLOR
+
 func basic_attack_name() -> String:
 	return "Spark Breath"
 

@@ -34,6 +34,9 @@ func _ready() -> void:
 func display_name() -> String:
 	return "%s Exorcist %02d" % [team_name(), unit_number]
 
+func basic_attack_color() -> Color:
+	return SEAL_LIGHT
+
 func basic_attack_name() -> String:
 	return "Talisman Bolt"
 

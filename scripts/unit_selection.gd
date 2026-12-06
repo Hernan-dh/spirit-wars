@@ -6,6 +6,7 @@ signal state_changed
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
+const EnvironmentImpacts = preload("res://scripts/environment_impacts.gd")
 const SpecialAbilityPreview = preload("res://scripts/special_ability_preview.gd")
 const MovementPathPreview = preload("res://scripts/movement_path_preview.gd")
 const GridRules = preload("res://scripts/skirmish_grid.gd")
@@ -28,6 +29,7 @@ const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 @export var roster: Array[PackedScene]
 @export var tuning: SkirmishTuning = DEFAULT_TUNING
 
+var _environment_impacts := EnvironmentImpacts.new()
 var combat_rules := CombatRules.new(self)
 var selected_unit: PlaceholderUnit
 var active_team: PlaceholderUnit.Team = PlaceholderUnit.Team.JADE
@@ -56,6 +58,8 @@ var winner := NO_WINNER
 var _restarting := false
 
 func _ready() -> void:
+	add_child(_environment_impacts)
+	_environment_impacts.prepare(get_parent())
 	add_child(_special_preview)
 	add_child(_path_preview)
 	_path_preview.top_level = true
@@ -257,12 +261,20 @@ func _resolve_action(unit: PlaceholderUnit, target: PlaceholderUnit, action: Act
 	else:
 		var bonus := tuning.mark_bonus if target.marked else 0
 		target.marked = false
-		var damage := _damage_unit(target, tuning.attack_damage + bonus)
+		var damage := _damage_unit(target, tuning.attack_damage + bonus, unit)
 		feedback = "%s: %s." % [unit.basic_attack_name(), damage]
+	await get_tree().create_timer(.28).timeout
 	_finish_animation()
 
-func _damage_unit(target: PlaceholderUnit, damage: int) -> String:
+func _magic_impact(attacker: PlaceholderUnit, target: PlaceholderUnit, strength := 1.0) -> void:
+	var color := attacker.basic_attack_color()
+	target.react_to_impact(attacker.global_position, color, strength)
+	_environment_impacts.play_impact(target.global_position, color, strength)
+
+func _damage_unit(target: PlaceholderUnit, damage: int, attacker: PlaceholderUnit = null) -> String:
 	var warded := target.warded
+	if attacker != null:
+		_magic_impact(attacker, target, .3 if warded and damage <= 1 else 1.0)
 	var dealt := target.take_damage(damage)
 	var description := "%s took %d damage" % [target.display_name(), dealt]
 	if warded:

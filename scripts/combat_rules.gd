@@ -35,6 +35,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 				hits.append(_elemental_hit(unit, jump))
 			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
 		PlaceholderUnit.Special.BIND:
+			controller._magic_impact(unit, target, .25)
 			var removed_ward := target.warded
 			target.warded = false
 			target.bound = true
@@ -58,9 +59,11 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 				else:
 					feedback += " Knockback blocked."
 		PlaceholderUnit.Special.MARK:
+			controller._magic_impact(unit, target, .25)
 			target.marked = true
 			feedback = "%s marked. The next allied basic attack or fire/lightning special this turn deals +%d damage." % [target.display_name(), controller.tuning.mark_bonus]
 		PlaceholderUnit.Special.WARD:
+			controller._magic_impact(unit, target, .25)
 			var cleansed := target.miasma
 			target.miasma = false
 			target.warded = true
@@ -73,7 +76,7 @@ func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 				if victim != target:
 					CombatEffects.play_impact_ring(controller, victim.global_position, SpiritPalette.MIASMA)
 				var protected := victim.warded
-				hits.append(controller._damage_unit(victim, controller.tuning.attack_damage))
+				hits.append(controller._damage_unit(victim, controller.tuning.attack_damage, unit))
 				if victim.health > 0 and not protected:
 					victim.miasma = true
 			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
@@ -191,7 +194,7 @@ func _elemental_hit(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 		target.marked = false
 	if not reactions.is_empty():
 		CombatEffects.play_impact_ring(controller, target.global_position, SpiritPalette.KITSUNE_IMPACT)
-	var result: String = controller._damage_unit(target, damage)
+	var result: String = controller._damage_unit(target, damage, unit)
 	if not reactions.is_empty():
 		result += " (" + ", ".join(reactions) + ")"
 	return result
