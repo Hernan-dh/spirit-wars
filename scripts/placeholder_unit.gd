@@ -50,6 +50,9 @@ static func other_team(value: Team) -> Team:
 		if is_node_ready():
 			_update_identity()
 
+@export var basic_attack_icon: Texture2D
+@export var special_ability_icon: Texture2D
+
 @export_range(1, 99) var max_health := 3
 @export_range(1, 20) var movement_range := 3
 @export_range(1, 9) var special_cooldown_turns := 1

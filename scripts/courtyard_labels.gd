@@ -108,6 +108,10 @@ func _build_status_panel() -> void:
 func _add_action_button(parent: Control, title: String, action: SkirmishController.Action) -> Button:
 	var button := Button.new()
 	button.name = title
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("icon_max_width", HudStyle.ABILITY_ICON_SIZE)
+	button.add_theme_constant_override("h_separation", 10)
 	button.custom_minimum_size.y = HudStyle.ABILITY_HEIGHT
 	button.pressed.connect(skirmish.aim_selected_action.bind(action))
 	parent.add_child(button)
@@ -208,10 +212,14 @@ func _refresh_status() -> void:
 func _refresh_action_button(button: Button, unit: PlaceholderUnit, action: SkirmishController.Action, label: String) -> void:
 	button.disabled = not skirmish.can_use_action(unit, action)
 	button.text = label
+	button.icon = null
 	button.tooltip_text = ""
 	if is_instance_valid(unit):
 		var title := unit.basic_attack_name() if action == SkirmishController.Action.BASIC else unit.ability_name()
-		button.text = "%s · %s" % [label, title]
+		button.text = title
+		button.icon = unit.basic_attack_icon if action == SkirmishController.Action.BASIC else unit.special_ability_icon
+		if action == SkirmishController.Action.BASIC:
+			button.text += "\nBasic attack"
 		button.tooltip_text = skirmish.action_description(unit, action)
 		if action == SkirmishController.Action.SPECIAL:
 			if unit.special_cooldown_remaining > 0:

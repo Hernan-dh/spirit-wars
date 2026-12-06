@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>Venom Fang</title>
+<rect x="1" y="1" width="62" height="62" rx="12" fill="#101e2c" stroke="#b092ef" stroke-opacity=".65" stroke-width="2"/>
+<g fill="#b092ef" stroke="#d7ff8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 24c6-13 32-13 38 0l-5 19-9-9H27l-9 9Z" fill="none"/><path d="m17 24 8 3-4 18-7-17m33-4-8 3 4 18 7-17"/><path d="M32 38c-9 10-7 16 0 16s9-6 0-16Z" fill="#a2ee7b" stroke="#d7ff8a"/><path d="m22 18 4 2m16-2-4 2" fill="none"/></g>
+</svg>
