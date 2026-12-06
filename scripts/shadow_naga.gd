@@ -10,7 +10,7 @@ const BOLT_FLIGHT_TIME := .32
 const BOLT_STAGGER := .055
 const BOLT_ARC := .38
 const BOLT_SPREAD := .16
-const CLOUD_DELAY := .26
+const CLOUD_DELAY := BOLT_FLIGHT_TIME + (BOLT_COUNT - 1) * BOLT_STAGGER
 const CLOUD_BLOOM_TIME := .36
 const CLOUD_HOLD_TIME := .34
 const CLOUD_FADE_TIME := .62
@@ -143,7 +143,8 @@ func play_special_effect(target_position: Vector3) -> float:
 			bolt.scale = Vector3.ONE * (.75 - t * .35)
 		, 0.0, 1.0, BOLT_FLIGHT_TIME)
 		flight.tween_callback(bolt.queue_free)
-	# Encounter-owned bloom survives a lethal hit.
+	# Bloom and damage resolve together when the last staggered bolt arrives.
+	# Encounter ownership lets the cloud survive a lethal hit.
 	var cloud := Node3D.new()
 	cloud.name = "MiasmaCloud"
 	get_parent().add_child(cloud)
@@ -173,6 +174,7 @@ func _bloom_cloud(target_position: Vector3) -> void:
 	var cloud := Node3D.new()
 	cloud.name = "MiasmaCloudBloom"
 	get_parent().add_child(cloud)
+	cloud.global_position = target_position
 	var material := ShaderMaterial.new()
 	material.shader = MIASMA_SHADER
 	material.set_shader_parameter("cloud_color", SpiritPalette.MIASMA)
