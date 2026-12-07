@@ -17,7 +17,7 @@ signal attack_completed(special: bool)
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
-enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND, CHAIN, CINDER }
+enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND, CHAIN, CINDER, FROST }
 
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS
@@ -72,6 +72,10 @@ var selected := false
 var has_moved := false
 var action_used := false
 var health := 0
+var frozen := false:
+	set(value):
+		frozen = value
+		_update_health()
 var miasma := false:
 	set(value):
 		miasma = value
@@ -208,9 +212,11 @@ func _update_health() -> void:
 		status += " B"
 	if miasma:
 		status += " V"
+	if frozen:
+		status += " F"
 	$Badge.text = "%s %d%s" % [TEAM_SIGILS[team], health, status]
 	if _status_manifestations != null:
-		_status_manifestations.sync(warded and health > 0, marked and health > 0, bound and health > 0, miasma and health > 0)
+		_status_manifestations.sync(warded and health > 0, marked and health > 0, bound and health > 0, miasma and health > 0, frozen and health > 0)
 
 func _material_for_team(value: Team) -> StandardMaterial3D:
 	if _team_material == null or _team_material_team != value:

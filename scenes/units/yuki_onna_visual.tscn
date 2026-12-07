@@ -1,0 +1,368 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_flowing_skirt_material.tres" id="1_7mtui"]
+[ext_resource type="CylinderMesh" path="res://generated/meshes/yuki_onna_visual_kimono_flowing_skirt.res" id="2_ffa5r"]
+[ext_resource type="SphereMesh" path="res://generated/meshes/yuki_onna_visual_kimono_bodice.res" id="3_7xls1"]
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_white_lapel_1_material.tres" id="4_vm4ar"]
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_sleeve_1_hand_material.tres" id="5_ca3u5"]
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_sleeve_1_snowflake_arm_0_material.tres" id="6_8hfkn"]
+[ext_resource type="BoxMesh" path="res://generated/meshes/yuki_onna_visual_kimono_sleeve_1_snowflake_arm_0.res" id="7_1x773"]
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_obi_material.tres" id="8_gf7hj"]
+[ext_resource type="Material" path="res://generated/materials/yuki_onna_visual_kimono_hair_material.tres" id="9_4rhnb"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/yuki_onna_visual_kimono_long_hair_1.res" id="10_qyss0"]
+[ext_resource type="BoxMesh" path="res://generated/meshes/yuki_onna_visual_kimono_snowflake_arm_0.res" id="11_5vkhi"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/yuki_onna_visual_kimono_long_hair_1_2.res" id="12_tkcff"]
+[ext_resource type="BoxMesh" path="res://generated/meshes/yuki_onna_visual_kimono_@node_3d@7_arm_0.res" id="13_567xs"]
+
+[node name="YukiOnnaVisual" type="Node3D" unique_id=402420601]
+
+[node name="Kimono" type="Node3D" parent="." unique_id=1073546644]
+
+[node name="FlowingSkirt" type="MeshInstance3D" parent="Kimono" unique_id=566177141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+material_override = ExtResource("1_7mtui")
+mesh = ExtResource("2_ffa5r")
+
+[node name="Bodice" type="MeshInstance3D" parent="Kimono" unique_id=1100842794]
+transform = Transform3D(0.26, 0, 0, 0, 0.33, 0, 0, 0, 0.2, 0, 1.48, 0)
+material_override = ExtResource("1_7mtui")
+mesh = ExtResource("3_7xls1")
+
+[node name="WhiteLapel-1" type="MeshInstance3D" parent="Kimono" unique_id=561752609]
+transform = Transform3D(0.027142549, -0.11074426, 0, 0.012778183, 0.23523542, 0, 0, 0, 0.025, -0.09, 1.5, -0.18)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("3_7xls1")
+
+[node name="Sleeve-1" type="Node3D" parent="Kimono" unique_id=165603451]
+transform = Transform3D(0.921061, 0.38941833, 0, -0.38941833, 0.921061, 0, 0, 0, 1, -0.34, 1.4, 0)
+
+[node name="Silk" type="MeshInstance3D" parent="Kimono/Sleeve-1" unique_id=1693707509]
+transform = Transform3D(0.2, 0, 0, 0, 0.35, 0, 0, 0, 0.18, 0, -0.17, 0)
+material_override = ExtResource("1_7mtui")
+mesh = ExtResource("3_7xls1")
+
+[node name="Cuff" type="MeshInstance3D" parent="Kimono/Sleeve-1" unique_id=995872881]
+transform = Transform3D(0.18, 0, 0, 0, 0.06, 0, 0, 0, 0.15, 0, -0.37, -0.07)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("3_7xls1")
+
+[node name="Hand" type="MeshInstance3D" parent="Kimono/Sleeve-1" unique_id=409427522]
+transform = Transform3D(0.065, 0, 0, 0, 0.09, 0, 0, 0, 0.065, 0, -0.39, -0.17)
+material_override = ExtResource("5_ca3u5")
+mesh = ExtResource("3_7xls1")
+
+[node name="Snowflake" type="Node3D" parent="Kimono/Sleeve-1" unique_id=1697752527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve-1/Snowflake" unique_id=1125617192]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve-1/Snowflake" unique_id=1221166911]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve-1/Snowflake" unique_id=367187785]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="@Node3D@2" type="Node3D" parent="Kimono/Sleeve-1" unique_id=1904481455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@2" unique_id=1264919506]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@2" unique_id=340872072]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@2" unique_id=823976601]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="@Node3D@3" type="Node3D" parent="Kimono/Sleeve-1" unique_id=1439052091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@3" unique_id=1862955344]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@3" unique_id=1028980034]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve-1/@Node3D@3" unique_id=1858895556]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="WhiteLapel1" type="MeshInstance3D" parent="Kimono" unique_id=990639085]
+transform = Transform3D(0.027142549, 0.11074426, 0, -0.012778183, 0.23523542, 0, 0, 0, 0.025, 0.09, 1.5, -0.18)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("3_7xls1")
+
+[node name="Sleeve1" type="Node3D" parent="Kimono" unique_id=1692750743]
+transform = Transform3D(0.921061, -0.38941833, 0, 0.38941833, 0.921061, 0, 0, 0, 1, 0.34, 1.4, 0)
+
+[node name="Silk" type="MeshInstance3D" parent="Kimono/Sleeve1" unique_id=791939929]
+transform = Transform3D(0.2, 0, 0, 0, 0.35, 0, 0, 0, 0.18, 0, -0.17, 0)
+material_override = ExtResource("1_7mtui")
+mesh = ExtResource("3_7xls1")
+
+[node name="Cuff" type="MeshInstance3D" parent="Kimono/Sleeve1" unique_id=322024076]
+transform = Transform3D(0.18, 0, 0, 0, 0.06, 0, 0, 0, 0.15, 0, -0.37, -0.07)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("3_7xls1")
+
+[node name="Hand" type="MeshInstance3D" parent="Kimono/Sleeve1" unique_id=2123796843]
+transform = Transform3D(0.065, 0, 0, 0, 0.09, 0, 0, 0, 0.065, 0, -0.39, -0.17)
+material_override = ExtResource("5_ca3u5")
+mesh = ExtResource("3_7xls1")
+
+[node name="Snowflake" type="Node3D" parent="Kimono/Sleeve1" unique_id=950077978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve1/Snowflake" unique_id=873103282]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve1/Snowflake" unique_id=271787575]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve1/Snowflake" unique_id=79385062]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="@Node3D@4" type="Node3D" parent="Kimono/Sleeve1" unique_id=2051995490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@4" unique_id=731620754]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@4" unique_id=652046370]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@4" unique_id=305483856]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="@Node3D@5" type="Node3D" parent="Kimono/Sleeve1" unique_id=1357839177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -0.18)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@5" unique_id=2030517417]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@5" unique_id=336484366]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Sleeve1/@Node3D@5" unique_id=419487063]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("7_1x773")
+
+[node name="Obi" type="MeshInstance3D" parent="Kimono" unique_id=1591882221]
+transform = Transform3D(0.28, 0, 0, 0, 0.085, 0, 0, 0, 0.22, 0, 1.23, -0.01)
+material_override = ExtResource("8_gf7hj")
+mesh = ExtResource("3_7xls1")
+
+[node name="ObiFlower" type="MeshInstance3D" parent="Kimono" unique_id=980093807]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.035, 0, 1.23, -0.22)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("3_7xls1")
+
+[node name="Hair" type="MeshInstance3D" parent="Kimono" unique_id=190616675]
+transform = Transform3D(0.22, 0, 0, 0, 0.25, 0, 0, 0, 0.19, 0, 1.9, 0.07)
+material_override = ExtResource("9_4rhnb")
+mesh = ExtResource("3_7xls1")
+
+[node name="Face" type="MeshInstance3D" parent="Kimono" unique_id=1314055149]
+transform = Transform3D(0.16, 0, 0, 0, 0.2, 0, 0, 0, 0.135, 0, 1.88, -0.08)
+material_override = ExtResource("5_ca3u5")
+mesh = ExtResource("3_7xls1")
+
+[node name="Eye-1" type="MeshInstance3D" parent="Kimono" unique_id=47366364]
+transform = Transform3D(0.027, 0, 0, 0, 0.012, 0, 0, 0, 0.014, -0.055, 1.9, -0.206)
+material_override = ExtResource("9_4rhnb")
+mesh = ExtResource("3_7xls1")
+
+[node name="LongHair-1" type="MeshInstance3D" parent="Kimono" unique_id=647809437]
+material_override = ExtResource("9_4rhnb")
+mesh = ExtResource("10_qyss0")
+
+[node name="Snowflake" type="Node3D" parent="Kimono" unique_id=1050311579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 2.03, -0.08)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/Snowflake" unique_id=974760382]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/Snowflake" unique_id=1272527275]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/Snowflake" unique_id=1896096271]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="Eye1" type="MeshInstance3D" parent="Kimono" unique_id=757121189]
+transform = Transform3D(0.027, 0, 0, 0, 0.012, 0, 0, 0, 0.014, 0.055, 1.9, -0.206)
+material_override = ExtResource("9_4rhnb")
+mesh = ExtResource("3_7xls1")
+
+[node name="LongHair1" type="MeshInstance3D" parent="Kimono" unique_id=1860339394]
+material_override = ExtResource("9_4rhnb")
+mesh = ExtResource("12_tkcff")
+
+[node name="@Node3D@6" type="Node3D" parent="Kimono" unique_id=916855623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 2.03, -0.08)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@6" unique_id=1479363548]
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@6" unique_id=1402840548]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@6" unique_id=1758035796]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("6_8hfkn")
+mesh = ExtResource("11_5vkhi")
+
+[node name="@Node3D@7" type="Node3D" parent="Kimono" unique_id=61245050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -0.4)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@7" unique_id=340142404]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@7" unique_id=751799066]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@7" unique_id=1496001651]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@8" type="Node3D" parent="Kimono" unique_id=432187176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27766615, 0.42, -0.382)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@8" unique_id=2125964018]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@8" unique_id=585558306]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@8" unique_id=1640868290]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@9" type="Node3D" parent="Kimono" unique_id=1547099587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07155151, 0.52, -0.364)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@9" unique_id=103583987]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@9" unique_id=1430369612]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@9" unique_id=1219083753]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@10" type="Node3D" parent="Kimono" unique_id=556494502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2592281, 0.62, -0.346)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@10" unique_id=1517067916]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@10" unique_id=2878614]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@10" unique_id=161027169]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@11" type="Node3D" parent="Kimono" unique_id=192026761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13835174, 0.72, -0.328)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@11" unique_id=130203611]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@11" unique_id=1006757139]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@11" unique_id=855981813]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@12" type="Node3D" parent="Kimono" unique_id=1830584884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2235764, 0.82, -0.31)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@12" unique_id=1431328793]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@12" unique_id=793926266]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@12" unique_id=707557719]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="@Node3D@13" type="Node3D" parent="Kimono" unique_id=784816574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19596492, 0.92, -0.292)
+
+[node name="Arm0" type="MeshInstance3D" parent="Kimono/@Node3D@13" unique_id=904720805]
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm1" type="MeshInstance3D" parent="Kimono/@Node3D@13" unique_id=649576194]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")
+
+[node name="Arm2" type="MeshInstance3D" parent="Kimono/@Node3D@13" unique_id=959516657]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("4_vm4ar")
+mesh = ExtResource("13_567xs")

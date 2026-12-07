@@ -11,8 +11,8 @@ func run_checks() -> void:
 	await process_frame
 	var controller = scene.get_node("Skirmish")
 	var hud = scene.get_node("CourtyardLabels")
-	assert(controller.units.size() == 14)
-	var profiles := {"LanternSpirit": [4, 3], "CelestialKitsune": [3, 4], "LotusGuardian": [5, 2], "ShadowNaga": [6, 3], "TalismanExorcist": [4, 3], "StormDragonWisp": [3, 4], "Wanyudo": [5, 3]}
+	assert(controller.units.size() == 16)
+	var profiles := {"LanternSpirit": [4, 3], "CelestialKitsune": [3, 4], "LotusGuardian": [5, 2], "ShadowNaga": [6, 3], "TalismanExorcist": [4, 3], "StormDragonWisp": [3, 4], "Wanyudo": [5, 3], "YukiOnna": [4, 3]}
 	for unit in controller.units:
 		var profile: Array = profiles[unit.get_script().get_global_name()]
 		assert(unit.max_health == profile[0] and unit.health == profile[0] and unit.movement_range == profile[1])

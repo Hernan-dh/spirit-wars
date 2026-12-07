@@ -6,6 +6,7 @@ signal state_changed
 const HexGrid = preload("res://scripts/hex_grid.gd")
 const SpiritPalette = preload("res://scripts/spirit_palette.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
+const FrostField = preload("res://scripts/frost_field.gd")
 const TurnTransition = preload("res://scripts/turn_transition.gd")
 const EnvironmentImpacts = preload("res://scripts/environment_impacts.gd")
 const SpecialAbilityPreview = preload("res://scripts/special_ability_preview.gd")
@@ -30,6 +31,7 @@ const HIGHLIGHT_HEIGHT_OFFSET := 0.04
 @export var roster: Array[PackedScene]
 @export var tuning: SkirmishTuning = DEFAULT_TUNING
 
+var frost_field := FrostField.new()
 var _turn_transition := TurnTransition.new()
 var _environment_impacts := EnvironmentImpacts.new()
 var combat_rules := CombatRules.new(self)
@@ -60,6 +62,7 @@ var winner := NO_WINNER
 var _restarting := false
 
 func _ready() -> void:
+	add_child(frost_field)
 	add_child(_turn_transition)
 	add_child(_environment_impacts)
 	_environment_impacts.prepare(get_parent())
@@ -317,9 +320,13 @@ func available_moves(unit: PlaceholderUnit) -> Array[Vector2i]:
 	return routes.keys()
 
 func _move_routes(unit: PlaceholderUnit) -> Dictionary[Vector2i, Vector2i]:
-	if not can_act(unit) or unit.has_moved or unit.bound:
+	if not can_act(unit) or unit.has_moved or unit.bound or unit.frozen:
 		return {}
-	return GridRules.move_routes(tiles, unit_tiles.values(), unit_tiles[unit], unit.movement_range)
+	var walkable := tiles.duplicate()
+	for cell in frost_field.cells:
+		if frost_field.cells[cell] != unit.team:
+			walkable.erase(cell)
+	return GridRules.move_routes(walkable, unit_tiles.values(), unit_tiles[unit], unit.movement_range)
 
 func tile_position(cell: Vector2i) -> Vector3:
 	return HexGrid.tile_position(tiles[cell])
@@ -332,8 +339,8 @@ func try_move(unit: PlaceholderUnit, cell: Vector2i) -> bool:
 	if not routes.has(cell) or cell == origin:
 		if not can_act(unit):
 			feedback = "Select a %s unit to act." % active_team_name()
-		elif unit.bound:
-			feedback = "%s is bound and cannot move this turn." % unit.display_name()
+		elif unit.bound or unit.frozen:
+			feedback = "%s is immobilized and cannot move this turn." % unit.display_name()
 		elif unit.has_moved:
 			feedback = "%s has already moved this turn." % unit.display_name()
 		else:
@@ -383,10 +390,12 @@ func end_turn() -> void:
 	var outgoing_team := active_team
 	active_team = PlaceholderUnit.other_team(active_team)
 	turn_number += 1
+	frost_field.expire(active_team)
 	for unit in units:
 		unit.marked = false
 		if unit.team == outgoing_team:
 			unit.bound = false
+			unit.frozen = false
 			unit.miasma = false
 		if unit.team == active_team:
 			unit.begin_turn()
@@ -447,7 +456,7 @@ func _pick_collider(screen_position: Vector2) -> Node:
 func _update_hover_path() -> void:
 	var viewport := get_viewport()
 	var mouse := viewport.get_mouse_position()
-	if not _mouse_inside or targeting != Action.NONE or not can_act(selected_unit) or selected_unit.has_moved or selected_unit.bound or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(mouse):
+	if not _mouse_inside or targeting != Action.NONE or not can_act(selected_unit) or selected_unit.has_moved or selected_unit.bound or selected_unit.frozen or viewport.gui_get_hovered_control() != null or not viewport.get_visible_rect().has_point(mouse):
 		_path_preview.clear()
 		return
 	var collider := _pick_collider(mouse)
@@ -521,8 +530,8 @@ func select_unit(unit: PlaceholderUnit) -> void:
 	if unit != null:
 		if not can_act(unit):
 			feedback = "This unit is waiting for its team's turn."
-		elif unit.bound:
-			feedback = "Bound for this turn. Attacks and specials are still available if unused."
+		elif unit.bound or unit.frozen:
+			feedback = "Immobilized for this turn. Attacks and specials are still available if unused."
 		elif unit.has_moved and unit.action_used:
 			feedback = "All actions used. Select another unit or end turn."
 		elif unit.has_moved:

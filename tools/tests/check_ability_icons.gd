@@ -32,8 +32,8 @@ func run() -> void:
 		assert(hud.ability_button.disabled and hud.ability_button.icon == special_icon)
 		assert(hud.ability_button.text.contains("Recharges in 1 turn"))
 		unit.special_cooldown_remaining = 0
-	assert(paths.size() == 14)
+	assert(paths.size() == 16)
 	controller.select_unit(null)
 	assert(hud.attack_button.icon == null and hud.ability_button.icon == null)
-	print("All fourteen unique ability icons, unit selection, targeting, cooldown states, and deselection verified")
+	print("All sixteen unique ability icons, unit selection, targeting, cooldown states, and deselection verified")
 	quit()

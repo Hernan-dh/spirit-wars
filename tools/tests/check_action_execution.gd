@@ -31,6 +31,7 @@ func run() -> void:
 			target.marked = false
 			target.bound = false
 			target.miasma = false
+			target.frozen = false
 			var health := target.health
 			var turn := controller.turn_number
 			var state := {"released": 0, "impacted": 0, "completed": 0}
@@ -106,7 +107,9 @@ func run() -> void:
 				assert(target.warded)
 			elif actor.special_kind() == PlaceholderUnit.Special.BIND:
 				assert(target.bound)
+			elif actor.special_kind() == PlaceholderUnit.Special.FROST:
+				assert(target.frozen)
 			if jump != null:
 				assert(jump_frame > primary_frame and jump.health == jump_health - controller.tuning.attack_damage)
-	print("All fourteen actions resolve once at impact, chain hits arrive sequentially, and input remains locked through recovery")
+	print("All sixteen actions resolve once at impact, chain hits arrive sequentially, and input remains locked through recovery")
 	quit()

@@ -392,3 +392,19 @@ can consume miasma and Mirage Marks for bonus damage.
 
 Rebuild the editable visual with
 `godot --headless --path . --script tools/build_wanyudo.gd`.
+
+## Yuki-onna
+
+Yuki-onna follows the blue kimono, pale face, dark hair, and snowflake ornaments
+in `references/sw_concept_3.png`. Both teams field one with 4 HP, 3-hex movement,
+and a 1-turn special cooldown.
+
+**Snowflake Dart** is her basic attack. **Frost Path** freezes the target's hex
+and the next two hexes away from the caster, limited by the battlefield edge.
+Enemies standing on the path cannot move through their next turn, but can
+still attack. Frozen ground blocks enemy movement until Yuki-onna's team's
+next turn. Allies can cross it freely. Icy ground, crystals, and ice bands
+show the effect, while the status panel and F badge identify frozen units.
+
+Rebuild her editable model with
+`godot --headless --path . --script tools/build_yuki_onna.gd`.

@@ -23,6 +23,13 @@ func can_target(unit: PlaceholderUnit, target: PlaceholderUnit, special: bool) -
 func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var feedback := ""
 	match unit.special_kind():
+		PlaceholderUnit.Special.FROST:
+			var footprint := _frost_cells(unit,target)
+			controller.frost_field.freeze(footprint,unit.team,controller.tile_position)
+			for victim in affected_units(unit,target):
+				controller._magic_impact(unit,victim,.25)
+				victim.frozen = true
+			feedback = "Frost Path freezes %d hexes and holds enemies in place through their next turn." % footprint.size()
 		PlaceholderUnit.Special.CINDER:
 			var hits: PackedStringArray = []
 			for victim in affected_units(unit,target):
@@ -115,6 +122,8 @@ func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> Strin
 	if basic:
 		return "Deal %d damage to one enemy." % controller.tuning.attack_damage + range_note
 	match unit.special_kind():
+		PlaceholderUnit.Special.FROST:
+			return "Freeze three hexes from the target away from the caster. Enemies cannot move on them until your next turn." + range_note
 		PlaceholderUnit.Special.CINDER:
 			return "Burn enemies along the path to the target. Consumes miasma and marks for bonus damage." + range_note
 		PlaceholderUnit.Special.CHAIN:
@@ -144,9 +153,9 @@ func _chain_target(target: PlaceholderUnit) -> PlaceholderUnit:
 	return nearest
 
 func affected_units(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[PlaceholderUnit]:
-	if unit.special_kind() == PlaceholderUnit.Special.CINDER:
+	if unit.special_kind() in [PlaceholderUnit.Special.CINDER,PlaceholderUnit.Special.FROST]:
 		var victims: Array[PlaceholderUnit] = []
-		var cells := _cinder_cells(unit,target)
+		var cells := _frost_cells(unit,target) if unit.special_kind() == PlaceholderUnit.Special.FROST else _cinder_cells(unit,target)
 		for candidate in controller.units:
 			if candidate.team == target.team and controller.unit_tiles[candidate] in cells:
 				victims.append(candidate)
@@ -163,6 +172,8 @@ func affected_units(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Pla
 func affected_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vector2i]:
 	var center: Vector2i = controller.unit_tiles[target]
 	var result: Array[Vector2i] = [center]
+	if unit.special_kind() == PlaceholderUnit.Special.FROST:
+		return _frost_cells(unit,target)
 	if unit.special_kind() == PlaceholderUnit.Special.CINDER:
 		return _cinder_cells(unit,target)
 	if _splash_footprint(unit, target):
@@ -240,5 +251,15 @@ func _cinder_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vect
 	for cell in controller.tiles:
 		var point: Vector3 = controller.tile_position(cell)
 		if Geometry2D.get_closest_point_to_segment(Vector2(point.x,point.z),Vector2(start.x,start.z),Vector2(end.x,end.z)).distance_to(Vector2(point.x,point.z)) < .72:
+			result.append(cell)
+	return result
+
+func _frost_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vector2i]:
+	var center: Vector2i = controller.unit_tiles[target]
+	var direction := _knockback_cell(controller.unit_tiles[unit],center)-center
+	var result: Array[Vector2i] = []
+	for i in 3:
+		var cell := center+direction*i
+		if controller.tiles.has(cell):
 			result.append(cell)
 	return result

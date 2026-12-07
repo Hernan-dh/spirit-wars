@@ -8,6 +8,7 @@ const WARD_SHADER = preload("res://materials/lotus_ward.gdshader")
 var _ward: Node3D
 var _mark: Node3D
 var _bind: Node3D
+var _frozen: Node3D
 var _miasma: Node3D
 var _time := 0.0
 
@@ -15,7 +16,7 @@ func _init() -> void:
 	name = "StatusManifestations"
 	set_process(false)
 
-func sync(warded: bool, marked: bool, bound: bool, miasma: bool) -> void:
+func sync(warded: bool, marked: bool, bound: bool, miasma: bool, frozen := false) -> void:
 	if warded and _ward == null:
 		_ward = _build_ward()
 	if marked and _mark == null:
@@ -26,6 +27,12 @@ func sync(warded: bool, marked: bool, bound: bool, miasma: bool) -> void:
 		_miasma = _build_miasma()
 	if _miasma != null:
 		_miasma.visible = miasma
+	if frozen and _frozen == null:
+		_frozen = _group("Frozen")
+		for i in 3:
+			_ring(_frozen,"IceBand%d"%i,.63,.2+i*.27,Color("b1edff"))
+	if _frozen != null:
+		_frozen.visible = frozen
 	if _ward != null:
 		_ward.visible = warded
 	if _mark != null:
