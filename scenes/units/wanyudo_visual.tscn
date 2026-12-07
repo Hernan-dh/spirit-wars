@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_wheel_rim_material.tres" id="1_xcvbo"]
+[ext_resource type="TorusMesh" path="res://generated/meshes/wanyudo_visual_wheel_rim.res" id="2_875oa"]
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_wheel_@mesh_instance_3d@2_material.tres" id="3_lvgpo"]
+[ext_resource type="TorusMesh" path="res://generated/meshes/wanyudo_visual_wheel_@mesh_instance_3d@2.res" id="4_h570b"]
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_wheel_@mesh_instance_3d@3_material.tres" id="5_ocs7l"]
+[ext_resource type="TorusMesh" path="res://generated/meshes/wanyudo_visual_wheel_@mesh_instance_3d@3.res" id="6_xt206"]
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_wheel_spoke_0_material.tres" id="7_s6kc7"]
+[ext_resource type="BoxMesh" path="res://generated/meshes/wanyudo_visual_wheel_spoke_0.res" id="8_afbxw"]
+[ext_resource type="SphereMesh" path="res://generated/meshes/wanyudo_visual_wheel_rivet_0.res" id="9_040we"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_0.res" id="10_kqfkk"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_1.res" id="11_2kp74"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_2.res" id="12_fdkt6"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_3.res" id="13_smebx"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_4.res" id="14_2c3oo"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_5.res" id="15_gibxc"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_6.res" id="16_qos8s"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_wheel_flame_7.res" id="17_wc1dw"]
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_face_combined_material_0_material.tres" id="18_cac1l"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_face_combined_material_0.res" id="19_hpim6"]
+[ext_resource type="Material" path="res://generated/materials/wanyudo_visual_face_combined_material_1_material.tres" id="20_8cj0l"]
+[ext_resource type="ArrayMesh" path="res://generated/meshes/wanyudo_visual_face_combined_material_1.res" id="21_gomce"]
+
+[node name="WanyudoVisual" type="Node3D" unique_id=1737857372]
+
+[node name="Wheel" type="Node3D" parent="." unique_id=571764237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="Rim" type="MeshInstance3D" parent="Wheel" unique_id=1744088957]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_xcvbo")
+mesh = ExtResource("2_875oa")
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Wheel" unique_id=770299716]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("4_h570b")
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Wheel" unique_id=474673887]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("6_xt206")
+
+[node name="Spoke0" type="MeshInstance3D" parent="Wheel" unique_id=831475361]
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet0" type="MeshInstance3D" parent="Wheel" unique_id=2685540]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, 0.99, 0, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame0" type="MeshInstance3D" parent="Wheel" unique_id=184272856]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("10_kqfkk")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Wheel" unique_id=861547054]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet1" type="MeshInstance3D" parent="Wheel" unique_id=14461372]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, 0.7000357, 0.7000357, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame1" type="MeshInstance3D" parent="Wheel" unique_id=276468585]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("11_2kp74")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Wheel" unique_id=1844381218]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet2" type="MeshInstance3D" parent="Wheel" unique_id=1328690484]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, 6.061801e-17, 0.99, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame2" type="MeshInstance3D" parent="Wheel" unique_id=63443751]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("12_fdkt6")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Wheel" unique_id=724910033]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet3" type="MeshInstance3D" parent="Wheel" unique_id=1042787827]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, -0.7000357, 0.7000357, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame3" type="MeshInstance3D" parent="Wheel" unique_id=319979775]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("13_smebx")
+
+[node name="Spoke4" type="MeshInstance3D" parent="Wheel" unique_id=1805170040]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet4" type="MeshInstance3D" parent="Wheel" unique_id=1540019621]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, -0.99, 1.2123602e-16, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame4" type="MeshInstance3D" parent="Wheel" unique_id=293477713]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("14_2c3oo")
+
+[node name="Spoke5" type="MeshInstance3D" parent="Wheel" unique_id=248245547]
+transform = Transform3D(-0.7071068, 0.7071067, 0, -0.7071067, -0.7071068, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet5" type="MeshInstance3D" parent="Wheel" unique_id=1977582928]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, -0.7000357, -0.7000357, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame5" type="MeshInstance3D" parent="Wheel" unique_id=698122228]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("15_gibxc")
+
+[node name="Spoke6" type="MeshInstance3D" parent="Wheel" unique_id=2130261003]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet6" type="MeshInstance3D" parent="Wheel" unique_id=1140519325]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, -1.8185404e-16, -0.99, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame6" type="MeshInstance3D" parent="Wheel" unique_id=1796735488]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("16_qos8s")
+
+[node name="Spoke7" type="MeshInstance3D" parent="Wheel" unique_id=118876999]
+transform = Transform3D(0.70710665, 0.7071069, 0, -0.7071069, 0.70710665, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("7_s6kc7")
+mesh = ExtResource("8_afbxw")
+
+[node name="Rivet7" type="MeshInstance3D" parent="Wheel" unique_id=103118751]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.045, 0.7000357, -0.7000357, -0.1)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Flame7" type="MeshInstance3D" parent="Wheel" unique_id=775759004]
+material_override = ExtResource("5_ocs7l")
+mesh = ExtResource("17_wc1dw")
+
+[node name="Face" type="Node3D" parent="." unique_id=349641415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.2)
+
+[node name="Nose" type="MeshInstance3D" parent="Face" unique_id=1705808061]
+transform = Transform3D(0.1, 0, 0, 0, 0.11, 0, 0, 0, 0.1, 0, -0.02, -0.23)
+material_override = ExtResource("3_lvgpo")
+mesh = ExtResource("9_040we")
+
+[node name="Mouth" type="MeshInstance3D" parent="Face" unique_id=1430737363]
+transform = Transform3D(0.15, 0, 0, 0, 0.07, 0, 0, 0, 0.055, 0, -0.22, -0.17)
+material_override = ExtResource("1_xcvbo")
+mesh = ExtResource("9_040we")
+
+[node name="Combined_Material_0" type="MeshInstance3D" parent="Face" unique_id=1734385066]
+material_override = ExtResource("18_cac1l")
+mesh = ExtResource("19_hpim6")
+
+[node name="Combined_Material_1" type="MeshInstance3D" parent="Face" unique_id=281533829]
+material_override = ExtResource("20_8cj0l")
+mesh = ExtResource("21_gomce")

@@ -17,7 +17,7 @@ signal attack_completed(special: bool)
 const BASIC_IMPACT_HEIGHT := 1.0
 
 enum Team { JADE, EMBER }
-enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND, CHAIN }
+enum Special { KNOCKBACK, MARK, WARD, SPLASH, BIND, CHAIN, CINDER }
 
 const TEAM_NAMES := ["Jade", "Ember"]
 const TEAM_COLORS := SpiritPalette.TEAM_COLORS

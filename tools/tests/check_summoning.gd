@@ -8,7 +8,7 @@ func run() -> void:
 	root.add_child(scene)
 	current_scene = scene
 	var controller := scene.get_node("Skirmish") as SkirmishController
-	assert(controller.animating and controller.units.size() == 12)
+	assert(controller.animating and controller.units.size() == 14)
 	var unit := controller.units[0]
 	assert(unit.summoning and not controller.can_act(unit))
 	var turn := controller.turn_number
@@ -44,6 +44,6 @@ func run() -> void:
 	assert(controller.animating)
 	while controller.animating:
 		await process_frame
-	assert(controller.units.size() == 12 and controller.turn_number == 1)
+	assert(controller.units.size() == 14 and controller.turn_number == 1)
 	print("Summoning locks, material restoration, late deployment, cleanup, and restart verified")
 	quit()

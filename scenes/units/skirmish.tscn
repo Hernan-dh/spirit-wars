@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/unit_selection.gd" id="1_selection"]
 [ext_resource type="PackedScene" path="res://scenes/units/lantern_spirit.tscn" id="2_unit"]
@@ -10,6 +10,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/units/storm_dragon_wisp.tscn" id="7_storm"]
 
+[ext_resource type="PackedScene" path="res://scenes/units/wanyudo.tscn" id="8_wanyudo"]
+
 [node name="Skirmish" type="Node3D"]
 script = ExtResource("1_selection")
-roster = Array[PackedScene]([ExtResource("2_unit"), ExtResource("3_kitsune"), ExtResource("4_lotus"), ExtResource("5_naga"), ExtResource("6_exorcist"), ExtResource("7_storm")])
+roster = Array[PackedScene]([ExtResource("2_unit"), ExtResource("3_kitsune"), ExtResource("4_lotus"), ExtResource("5_naga"), ExtResource("6_exorcist"), ExtResource("7_storm"), ExtResource("8_wanyudo")])

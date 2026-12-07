@@ -381,3 +381,14 @@ Basic attacks remain available while a special recharges.
 The Special button displays Ready or its remaining recharge turns. The tooltip
 explains the cooldown duration. Durations are editable through
 `special_cooldown_turns` in each reusable unit scene.
+
+## Wanyudo
+
+Wanyudo follows the flaming wheel and red mask in `references/sw_concept_3.png`.
+Both teams field one with 5 HP, 3-hex movement, and a 1-turn special cooldown.
+Cinder Bolt is its basic attack. Cinder Trail sends a burning wheel toward the
+target and damages enemies on the highlighted line when it arrives. Its fire
+can consume miasma and Mirage Marks for bonus damage.
+
+Rebuild the editable visual with
+`godot --headless --path . --script tools/build_wanyudo.gd`.

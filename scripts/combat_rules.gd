@@ -23,6 +23,11 @@ func can_target(unit: PlaceholderUnit, target: PlaceholderUnit, special: bool) -
 func resolve_special(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var feedback := ""
 	match unit.special_kind():
+		PlaceholderUnit.Special.CINDER:
+			var hits: PackedStringArray = []
+			for victim in affected_units(unit,target):
+				hits.append(_elemental_hit(unit,victim))
+			feedback = "%s: %s." % [unit.ability_name(), "; ".join(hits)]
 		PlaceholderUnit.Special.CHAIN:
 			# Snapshot the jump and position before a lethal hit removes the target.
 			var victims := affected_units(unit, target)
@@ -110,6 +115,8 @@ func description(unit: PlaceholderUnit, basic: bool, attack_range: int) -> Strin
 	if basic:
 		return "Deal %d damage to one enemy." % controller.tuning.attack_damage + range_note
 	match unit.special_kind():
+		PlaceholderUnit.Special.CINDER:
+			return "Burn enemies along the path to the target. Consumes miasma and marks for bonus damage." + range_note
 		PlaceholderUnit.Special.CHAIN:
 			return "Deal %d damage, then jump to the nearest other enemy within 2 hexes of the target. Miasma and Mirage Mark grant bonus damage." % controller.tuning.attack_damage + range_note
 		PlaceholderUnit.Special.BIND:
@@ -137,6 +144,13 @@ func _chain_target(target: PlaceholderUnit) -> PlaceholderUnit:
 	return nearest
 
 func affected_units(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[PlaceholderUnit]:
+	if unit.special_kind() == PlaceholderUnit.Special.CINDER:
+		var victims: Array[PlaceholderUnit] = []
+		var cells := _cinder_cells(unit,target)
+		for candidate in controller.units:
+			if candidate.team == target.team and controller.unit_tiles[candidate] in cells:
+				victims.append(candidate)
+		return victims
 	if _splash_footprint(unit, target):
 		return _splash_targets(target)
 	var result: Array[PlaceholderUnit] = [target]
@@ -149,6 +163,8 @@ func affected_units(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Pla
 func affected_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vector2i]:
 	var center: Vector2i = controller.unit_tiles[target]
 	var result: Array[Vector2i] = [center]
+	if unit.special_kind() == PlaceholderUnit.Special.CINDER:
+		return _cinder_cells(unit,target)
 	if _splash_footprint(unit, target):
 		for offset: Vector2i in HexGrid.AXIAL_NEIGHBORS:
 			if controller.tiles.has(center + offset):
@@ -188,7 +204,7 @@ func _elemental_hit(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var damage := _elemental_damage(target)
 	var reactions: PackedStringArray = []
 	if target.miasma:
-		reactions.append("Combustion" if unit.special_kind() == PlaceholderUnit.Special.KNOCKBACK else "Storm Surge")
+		reactions.append("Combustion" if unit.special_kind() in [PlaceholderUnit.Special.KNOCKBACK,PlaceholderUnit.Special.CINDER] else "Storm Surge")
 		target.miasma = false
 	if target.marked:
 		reactions.append("Mirage Resonance")
@@ -202,17 +218,27 @@ func _elemental_hit(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 
 func reaction_hint(unit: PlaceholderUnit, target: PlaceholderUnit) -> String:
 	var hints: PackedStringArray = []
-	if unit.special_kind() in [PlaceholderUnit.Special.KNOCKBACK, PlaceholderUnit.Special.CHAIN]:
+	if unit.special_kind() in [PlaceholderUnit.Special.KNOCKBACK, PlaceholderUnit.Special.CHAIN, PlaceholderUnit.Special.CINDER]:
 		var coated := 0
 		var marked := 0
 		for victim in affected_units(unit, target):
 			coated += int(victim.miasma)
 			marked += int(victim.marked)
 		if coated > 0:
-			var reaction := "Combustion" if unit.special_kind() == PlaceholderUnit.Special.KNOCKBACK else "Storm Surge"
+			var reaction := "Combustion" if unit.special_kind() in [PlaceholderUnit.Special.KNOCKBACK,PlaceholderUnit.Special.CINDER] else "Storm Surge"
 			hints.append("%s: +%d damage to %d coated target(s)." % [reaction, controller.tuning.reaction_bonus, coated])
 		if marked > 0:
 			hints.append("Mirage Resonance: +%d damage to %d marked target(s)." % [controller.tuning.mark_bonus, marked])
 	if unit.special_kind() == PlaceholderUnit.Special.WARD and target.miasma:
 		hints.append("Purification: cleanse miasma")
 	return "\n".join(hints)
+
+func _cinder_cells(unit: PlaceholderUnit, target: PlaceholderUnit) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	var start: Vector3 = unit.global_position
+	var end: Vector3 = target.global_position
+	for cell in controller.tiles:
+		var point: Vector3 = controller.tile_position(cell)
+		if Geometry2D.get_closest_point_to_segment(Vector2(point.x,point.z),Vector2(start.x,start.z),Vector2(end.x,end.z)).distance_to(Vector2(point.x,point.z)) < .72:
+			result.append(cell)
+	return result

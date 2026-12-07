@@ -98,7 +98,7 @@ func run() -> void:
 				await process_frame
 			assert(state == {"released": 1, "impacted": 1, "completed": 1})
 			assert(controller.can_act(actor) and controller.turn_number == turn)
-			if not special or actor.special_kind() in [PlaceholderUnit.Special.KNOCKBACK, PlaceholderUnit.Special.SPLASH, PlaceholderUnit.Special.CHAIN]:
+			if not special or actor.special_kind() in [PlaceholderUnit.Special.KNOCKBACK, PlaceholderUnit.Special.SPLASH, PlaceholderUnit.Special.CHAIN, PlaceholderUnit.Special.CINDER]:
 				assert(target.health == health - controller.tuning.attack_damage)
 			elif actor.special_kind() == PlaceholderUnit.Special.MARK:
 				assert(target.marked)
@@ -108,5 +108,5 @@ func run() -> void:
 				assert(target.bound)
 			if jump != null:
 				assert(jump_frame > primary_frame and jump.health == jump_health - controller.tuning.attack_damage)
-	print("All twelve actions resolve once at impact, chain hits arrive sequentially, and input remains locked through recovery")
+	print("All fourteen actions resolve once at impact, chain hits arrive sequentially, and input remains locked through recovery")
 	quit()
